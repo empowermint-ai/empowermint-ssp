@@ -655,5 +655,19 @@
     "bookSoonBody": "A book to grow your mindset and your marks, plus new chapters every term. We will let you know the moment it opens.",
     "careerSoonTitle": "Career explorer is coming",
     "careerSoonBody": "Find out what you could become, and what it takes to get there."
+  },
+  "profile": {
+    "title": "Profile",
+    "planTitle": "Your plan",
+    "planFree": "Free plan",
+    "planPriceFree": "R0 / month",
+    "planBody": "Your planner, timer, to-do list and calculator are free. The first book chapter is free too.",
+    "planSoon": "Learner Plus is on its way: the full book, a career explorer and new chapters every term.",
+    "paymentTitle": "Payment method",
+    "paymentNone": "No card on file",
+    "paymentBody": "You will only add one if you choose to subscribe.",
+    "notifications": "Notifications",
+    "account": "Account and parent updates",
+    "help": "Help & support"
   }
 }
