@@ -61,7 +61,7 @@ export default async function AccountPage() {
           <p className="text-text-body text-sm">
             {t.rich('contactBody', {
               link: (chunks) => (
-                <a href="mailto:ebrahim@empowermint.co.za" className="text-teal font-medium">
+                <a href="mailto:ebrahim@empowermint.co.za" className="text-orange-text font-medium">
                   {chunks}
                 </a>
               ),

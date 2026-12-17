@@ -23,11 +23,17 @@
   /* Page vs. surface - bg is the page itself (white everywhere), card is the
      cream fill used only inside cards/panels/inputs, never as a full-width
      page band. */
-  --color-bg: #FFFFFF;
-  --color-card: #F1EFE7;
-  --color-card-border: #E6E2D8;
-  --color-input-border: #D9D5CB;
-  --color-line: #E6E2D8;
+  --color-bg: #F5F5F3;
+  --color-card: #FFFFFF;
+  --color-card-border: #ECECE8;
+  --color-input-border: #DDDDD7;
+  --color-line: #ECECE8;
+  /* Fill for inputs, wells and unselected controls sitting on a card. */
+  --color-field: #F0F0ED;
+  /* The one card shadow: single, soft, no light/dark pair. */
+  --shadow-card: 0 2px 14px rgba(20, 20, 20, 0.07);
+  --shadow-nav: 0 -2px 14px rgba(20, 20, 20, 0.07);
+  --shadow-accent: 0 4px 12px rgba(243, 112, 33, 0.28);
 
   --color-text-primary: #000000;
   --color-text-body: #1A1A1A;
@@ -52,17 +58,9 @@
      in markup rather than through this token, since a handful of lg-radius
      panels (not buttons) share this value and must stay rectangular. */
   --neu-radius-lg: 20px;
-  --neu-radius-md: 20px;
-  --neu-radius-sm: 12px;
+  --neu-radius-md: 18px;
+  --neu-radius-sm: 14px;
 
-  /* Neumorphic shadow pair (the original soft-UI look, restored). Surfaces keep
-     the brand fills above; only depth comes from these two tones - a white
-     highlight top-left and a warm cream shade bottom-right. */
-  --neu-shadow-light: #FFFFFF;
-  --neu-shadow-dark: #DCD7CA;
-  /* Tinted pair for Hermes-orange surfaces so they emboss instead of glow. */
-  --neu-accent-shadow-light: rgba(255, 176, 122, 0.32);
-  --neu-accent-shadow-dark: rgba(178, 76, 8, 0.24);
 
   /* Exam/focus timer status colours - green maps to teal (on track), amber to
      orange (keep moving), red to the error colour (final stretch). */
@@ -75,16 +73,22 @@
   :root {
     color-scheme: dark;
 
-    --color-bg: #000000;
+    --color-bg: #0A0A0B;
     /* Two dark surface tones: a neutral near-black for plain hairline-bordered
        panels, and a warmer dark tone (this session's --color-card) for the
        cream-equivalent card fill, so dark mode keeps the same page/card
        distinction light mode has instead of collapsing both to pure black. */
     --color-surface: #121212;
-    --color-card: #1C1B18;
-    --color-card-border: #2A2925;
-    --color-input-border: #2A2925;
-    --color-line: #2A2925;
+    --color-card: #1A1A1D;
+    --color-card-border: #2A2A2E;
+    --color-input-border: #34343A;
+    --color-line: #2A2A2E;
+    --color-field: #26262B;
+    /* On near-black a drop shadow barely shows, so the same single shadow
+       is paired with a faint hairline to keep the card edge readable. */
+    --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --shadow-nav: 0 -2px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --shadow-accent: 0 4px 12px rgba(243, 112, 33, 0.22);
 
     --color-text-primary: #FFFFFF;
     --color-text-body: #E6E6E6;
@@ -102,12 +106,6 @@
     --glow-amber: #F37021;
     --glow-red: #E5564A;
 
-    /* On a black page a dark shadow cannot show, so depth comes mostly from a
-       soft highlight on the top-left edge. */
-    --neu-shadow-light: #2B2A26;
-    --neu-shadow-dark: #000000;
-    --neu-accent-shadow-light: rgba(255, 176, 122, 0.16);
-    --neu-accent-shadow-dark: rgba(0, 0, 0, 0.45);
   }
 
   ::placeholder {
@@ -163,67 +161,50 @@ h6 {
     font-feature-settings: 'tnum' 1;
   }
 
-  /* Neumorphic surfaces - single source of truth for the raised/pressed shadow
-     pairs. Fills are the brand tokens (cream card, white input); a transparent
-     1px border keeps the box exactly the size the flat version had, and still
-     lets the orange focus border show on inputs. A few session-style cards set
-     border-left via an inline style for their status stripe, which wins over
-     this shorthand. */
+  /* Surfaces - single source of truth for every card, input and accent control.
+     (The .neu-* names are historical: they now mean the flat, single-shadow look.)
+     Cards are white / dark grey with one soft drop shadow. A transparent 1px
+     border keeps every box the same size and lets the orange focus border show
+     on inputs. A few session-style cards set border-left inline for a status
+     stripe, which wins over this shorthand. */
   .neu-raised {
     background: var(--color-card);
     border: 1px solid transparent;
-    box-shadow:
-      6px 6px 14px var(--neu-shadow-dark),
-      -6px -6px 14px var(--neu-shadow-light);
+    box-shadow: var(--shadow-card);
   }
 
-  /* Today's Plan subject cards: white fill with a cream outline (the cream
-     now lives in the border, not the fill). Declared after .neu-raised so it
-     wins; the raised shadow pair is kept. --color-card is cream in light mode
-     and the dark card tone in dark mode. */
+  /* Today's Plan subject cards: same card, kept as its own name for the
+     places that already use it. */
   .neu-plan-card {
-    background: var(--color-bg);
-    border: 1.5px solid var(--color-card);
-  }
-
-  /* Pressed/inset surfaces (inputs, search fields, selected pills). */
-  .neu-pressed {
-    background: var(--color-bg);
+    background: var(--color-card);
     border: 1px solid transparent;
-    box-shadow:
-      inset 4px 4px 9px var(--neu-shadow-dark),
-      inset -4px -4px 9px var(--neu-shadow-light);
   }
 
-  /* Accent (orange) raised/pressed pair - primary buttons and any selected or
-     active control. Black text is set by the consuming component. */
+  /* Inputs, wells and unselected controls: a flat tinted fill, no shadow. */
+  .neu-pressed {
+    background: var(--color-field);
+    border: 1px solid var(--color-input-border);
+    box-shadow: none;
+  }
+
+  /* Accent (orange) - primary buttons and any selected or active control.
+     Black text is set by the consuming component. */
   .neu-raised-accent {
     background: var(--color-orange);
-    box-shadow:
-      4px 4px 8px var(--neu-accent-shadow-dark),
-      -4px -4px 8px var(--neu-accent-shadow-light);
+    box-shadow: var(--shadow-accent);
   }
 
-  .neu-pressed-accent {
-    background: var(--color-orange);
-    box-shadow:
-      inset 4px 4px 8px var(--neu-accent-shadow-dark),
-      inset -4px -4px 8px var(--neu-accent-shadow-light);
-  }
-
-  /* Same pair scaled down for small badges (confidence-score circles). */
+  .neu-pressed-accent,
   .neu-pressed-accent-sm {
     background: var(--color-orange);
-    box-shadow:
-      inset 2px 2px 3px var(--neu-accent-shadow-dark),
-      inset -2px -2px 3px var(--neu-accent-shadow-light);
+    box-shadow: none;
   }
 
-  /* Calm-destructive / secondary button: an orange outline on top of
-     .neu-raised, which supplies the fill and the shadows. */
+  /* Secondary emphasis: a plain card. The old orange outline competed with the
+     primary button, so it is gone; text and position carry the meaning. */
   .neu-outline-accent {
-    background: var(--color-bg);
-    border: 1.5px solid var(--color-orange);
+    background: var(--color-card);
+    border: 1px solid var(--color-card-border);
   }
 }
 
@@ -295,42 +276,21 @@ textarea:focus {
   }
 }
 
-/* --- Soft (neumorphic) surfaces, scoped to the language UI ---------------
-   The brand refresh flattened the app-wide .neu-* classes. These three are
-   used ONLY by the new language control, sheet, notice card and toast, so the
-   rest of the app is untouched. Raised = idle/unselected, pressed = selected. */
-:root {
-  --soft-shadow-dark: rgba(122, 112, 92, 0.3);
-  --soft-shadow-light: #FFFFFF;
-  --soft-accent-dark: rgba(150, 60, 0, 0.45);
-  --soft-accent-light: rgba(255, 190, 140, 0.55);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --soft-shadow-dark: rgba(0, 0, 0, 0.8);
-    --soft-shadow-light: rgba(255, 255, 255, 0.08);
-    --soft-accent-dark: rgba(0, 0, 0, 0.45);
-    --soft-accent-light: rgba(255, 175, 120, 0.3);
-  }
-}
+/* --- Language UI surfaces ------------------------------------------------
+   Used by the language control, sheet, notice card, toast and the bottom sheets.
+   Same flat card / field language as the rest of the app. */
 @layer utilities {
   .soft-raised {
     background: var(--color-card);
-    box-shadow:
-      4px 4px 10px var(--soft-shadow-dark),
-      -4px -4px 10px var(--soft-shadow-light);
+    box-shadow: var(--shadow-card);
   }
   .soft-pressed {
-    background: var(--color-bg);
-    box-shadow:
-      inset 3px 3px 7px var(--soft-shadow-dark),
-      inset -3px -3px 7px var(--soft-shadow-light);
+    background: var(--color-field);
+    box-shadow: none;
   }
   .soft-pressed-accent {
     background: var(--color-orange);
-    box-shadow:
-      inset 2px 2px 5px var(--soft-accent-dark),
-      inset -2px -2px 5px var(--soft-accent-light);
+    box-shadow: none;
   }
 }
 

@@ -294,7 +294,13 @@
     "adding": "Adding…",
     "addDate": "+ Add date",
     "updateRanking": "Want to update your subject ranking too? Manage my planner",
-    "addAnother": "+ Add another session"
+    "addAnother": "+ Add another session",
+    "cardTitle": "Today's plan",
+    "summaryNext": "{done} of {total} done · Next: {subject}",
+    "summaryDone": "All {total} sessions done. Well played.",
+    "summaryExamsDone": "All exams done. Tap to add your next dates",
+    "summaryNeedDates": "Some exams are finished. Tap to add new dates",
+    "summaryNone": "No sessions today"
   },
   "share": {
     "share": "Share",
@@ -355,7 +361,8 @@
     "plan": "Plan",
     "calendar": "Calendar",
     "manage": "Manage",
-    "calculator": "Calculator"
+    "calculator": "Calculator",
+    "learn": "Learn"
   },
   "settings": {
     "aria": "Settings",
@@ -634,5 +641,19 @@
       "c3": "Crossed off. Nicely done.",
       "c4": "Look at you, getting things done."
     }
+  },
+  "learn": {
+    "title": "Learn",
+    "subtitle": "Tools to help you get exam-ready.",
+    "calculatorSubtitle": "Scientific or financial, whichever fits your studies.",
+    "tabsLabel": "Learn sections",
+    "tabExam": "Exam Prep",
+    "tabBook": "Book",
+    "tabCareer": "Career",
+    "tabCalculator": "Calculator",
+    "bookSoonTitle": "Learner Plus is on its way",
+    "bookSoonBody": "A book to grow your mindset and your marks, plus new chapters every term. We will let you know the moment it opens.",
+    "careerSoonTitle": "Career explorer is coming",
+    "careerSoonBody": "Find out what you could become, and what it takes to get there."
   }
 }

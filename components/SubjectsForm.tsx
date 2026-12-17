@@ -148,7 +148,7 @@ export default function SubjectsForm({
             setDropdownOpen(true);
           }}
           onFocus={() => setDropdownOpen(true)}
-          className="neu-pressed w-full rounded-neu-md px-[14px] py-[13px] font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+          className="neu-pressed w-full rounded-neu-md px-[14px] py-[13px] font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
         />
         {dropdownOpen && filteredOptions.length > 0 && (
           <div className="neu-raised absolute z-10 mt-1 w-full max-h-56 overflow-y-auto rounded-neu-md">
@@ -201,7 +201,7 @@ export default function SubjectsForm({
                 handleAddCustom();
               }
             }}
-            className="neu-pressed flex-1 rounded-neu-md px-[14px] py-[13px] font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+            className="neu-pressed flex-1 rounded-neu-md px-[14px] py-[13px] font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
           />
           <button
             type="button"

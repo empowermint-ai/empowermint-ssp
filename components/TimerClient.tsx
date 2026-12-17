@@ -222,7 +222,7 @@ export default function TimerClient({
             />
 
             {/* Recessed dial face */}
-            <circle cx={CENTER} cy={CENTER} r={95} style={{ fill: 'var(--neu-shadow-dark)' }} />
+            <circle cx={CENTER} cy={CENTER} r={95} style={{ fill: 'var(--color-field)' }} />
             <circle cx={CENTER} cy={CENTER} r={92} style={{ fill: 'var(--color-bg)' }} />
 
             {/* Dial wordmark */}

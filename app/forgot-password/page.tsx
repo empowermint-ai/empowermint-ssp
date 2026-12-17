@@ -56,7 +56,7 @@ export default function ForgotPasswordPage() {
     return (
       <AuthCard title={t('checkTitle')} subtitle={t('checkSubtitle')}>
         <p className="text-text-body text-sm">{t('checkBody')}</p>
-        <Link href="/login" className="block mt-6 text-teal text-sm font-medium">
+        <Link href="/login" className="block mt-6 text-orange-text text-sm font-medium">
           {t('back')}
         </Link>
       </AuthCard>
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
         </Button>
       </form>
       <p className="text-center text-sm text-text-muted mt-5">
-        <Link href="/login" className="text-teal font-medium">
+        <Link href="/login" className="text-orange-text font-medium">
           {t('back')}
         </Link>
       </p>

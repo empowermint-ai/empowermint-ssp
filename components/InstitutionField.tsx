@@ -94,7 +94,7 @@ export default function InstitutionField({
               required
               value={institution}
               onChange={(e) => onInstitutionChange(e.target.value)}
-              className="neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+              className="neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
             />
           </div>
           <div>
@@ -109,7 +109,7 @@ export default function InstitutionField({
               value={grade}
               required
               onChange={(e) => onGradeChange(e.target.value)}
-              className="neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+              className="neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
             >
               <option value="" disabled>
                 {t('select')}

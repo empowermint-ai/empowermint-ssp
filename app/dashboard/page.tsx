@@ -10,6 +10,7 @@ import AppReviewPrompt from '@/components/AppReviewPrompt';
 import DeviceRecorder from '@/components/DeviceRecorder';
 import ReminderCard from '@/components/push/ReminderCard';
 import StreakStatus from '@/components/streak/StreakStatus';
+import TodoCard from '@/components/todo/TodoCard';
 import BottomNav from '@/components/BottomNav';
 import { NAV_HEIGHT } from '@/lib/layout';
 import { nextExamDate } from '@/lib/nextExamDate';
@@ -241,6 +242,12 @@ export default async function DashboardPage() {
         </div>
         <SettingsMenu />
       </div>
+
+      <TodoCard
+        userId={user.id}
+        sessionsDone={sessions.filter((s) => s.completed).length}
+        sessionsLeft={sessions.filter((s) => !s.completed).length}
+      />
 
       <InstallAppBanner />
 

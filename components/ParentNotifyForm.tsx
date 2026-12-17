@@ -61,7 +61,7 @@ export default function ParentNotifyForm({
           <span className="text-text-primary font-medium">{savedEmail}</span>
           {' — '}
           {confirmed ? (
-            <span className="text-teal font-medium">{t('confirmed')}</span>
+            <span className="text-orange-text font-medium">{t('confirmed')}</span>
           ) : (
             <span className="text-orange-text font-medium">{t('waiting')}</span>
           )}
@@ -74,7 +74,7 @@ export default function ParentNotifyForm({
           placeholder={t('placeholder')}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="neu-pressed w-full rounded-neu-md px-[14px] py-[13px] font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+          className="neu-pressed w-full rounded-neu-md px-[14px] py-[13px] font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
         />
         {error && <p className="text-sm text-red-600">{error}</p>}
         {success && (

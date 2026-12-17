@@ -122,7 +122,7 @@ export default function RegisterStep2Page() {
     return (
       <AuthCard title={t('checkTitle')} subtitle={t('checkSubtitle')}>
         <p className="text-text-body text-sm">{t('checkBody')}</p>
-        <Link href="/login" className="block mt-6 text-teal text-sm font-medium">
+        <Link href="/login" className="block mt-6 text-orange-text text-sm font-medium">
           {t('backToLogin')}
         </Link>
       </AuthCard>

@@ -139,10 +139,10 @@ export default function TodoCard({
   const allClear = todos !== null && todos.length > 0 && openCount === 0;
 
   return (
-    <section className="neu-raised neu-plan-card mt-4 rounded-neu-md px-[16px] py-[14px]" aria-labelledby="todo-heading">
+    <section className="neu-raised neu-plan-card mt-5 mb-4 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="todo-heading">
       <div className="flex items-center justify-between">
         <div className="min-w-0">
-          <h2 id="todo-heading" className="font-heading text-[16px] font-bold text-text-primary">
+          <h2 id="todo-heading" className="font-heading text-[22px] font-bold tracking-[-0.02em] text-text-primary">
             {t('title')}
           </h2>
           {openCount > 0 && <p className="font-body text-[11.5px] text-text-muted">{t('leftCount', { count: openCount })}</p>}
@@ -160,7 +160,7 @@ export default function TodoCard({
       {todos === null && <div className="mt-3 h-[44px] animate-pulse rounded-neu-sm bg-card" aria-hidden="true" />}
 
       {empty && (
-        <div className="py-4 text-center">
+        <div className="py-3 text-center">
           <p className="font-heading text-[14px] font-bold text-text-primary">{t('emptyTitle')}</p>
           <p className="mt-1 font-body text-[12.5px] text-text-muted">{t('emptyBody')}</p>
         </div>

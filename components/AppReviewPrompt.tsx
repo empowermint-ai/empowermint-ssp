@@ -93,14 +93,14 @@ export default function AppReviewPrompt({ userId }: { userId: string }) {
             onChange={(e) => setComment(e.target.value)}
             placeholder={t('commentPlaceholder')}
             rows={3}
-            className="neu-pressed w-full rounded-neu-sm px-[10px] py-[7px] font-body text-[12px] text-text-primary outline-none focus:ring-1 focus:ring-teal/40 resize-none mb-[10px]"
+            className="neu-pressed w-full rounded-neu-sm px-[10px] py-[7px] font-body text-[12px] text-text-primary outline-none focus:ring-1 focus:ring-orange/40 resize-none mb-[10px]"
           />
           {error && <p className="text-red-600 text-xs mb-2">{error}</p>}
           <button
             type="button"
             disabled={submitting}
             onClick={handleSubmit}
-            className="neu-raised font-body text-xs rounded-neu-sm px-[14px] py-[8px] text-teal font-bold disabled:opacity-50"
+            className="neu-raised font-body text-xs rounded-neu-sm px-[14px] py-[8px] text-orange-text font-bold disabled:opacity-50"
           >
             {submitting ? t('submitting') : t('submit')}
           </button>

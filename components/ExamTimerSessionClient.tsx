@@ -211,7 +211,7 @@ export default function ExamTimerSessionClient({
       durationMinutes,
       endedEarly: true,
     });
-    router.push('/dashboard');
+    router.push('/learn');
   }
 
   function handleFeedback(rating: 'up' | 'down') {
@@ -229,7 +229,7 @@ export default function ExamTimerSessionClient({
         <NavArrows showForward={false} />
       </div>
 
-      <p className="font-heading font-bold text-[10px] uppercase tracking-wide text-teal text-center mt-4">
+      <p className="font-heading font-bold text-[10px] uppercase tracking-wide text-text-muted text-center mt-4">
         {t('session.eyebrow')}
       </p>
 
@@ -280,7 +280,7 @@ export default function ExamTimerSessionClient({
             />
 
             {/* Recessed dial face */}
-            <circle cx={CENTER} cy={CENTER} r={95} style={{ fill: 'var(--neu-shadow-dark)' }} />
+            <circle cx={CENTER} cy={CENTER} r={95} style={{ fill: 'var(--color-field)' }} />
             <circle cx={CENTER} cy={CENTER} r={92} style={{ fill: 'var(--color-bg)' }} />
 
             <text
@@ -422,7 +422,7 @@ export default function ExamTimerSessionClient({
 
           <button
             type="button"
-            onClick={() => router.push('/dashboard')}
+            onClick={() => router.push('/learn')}
             className="neu-raised-accent w-full font-heading font-bold text-[14px] text-black rounded-full py-[15px] transition-all active:scale-[0.97]"
           >
             {t('session.back')}

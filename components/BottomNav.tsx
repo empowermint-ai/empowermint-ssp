@@ -48,17 +48,16 @@ function ManageIcon() {
   );
 }
 
-function CalculatorIcon() {
+function LearnIcon() {
   return (
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="5" y="3" width="14" height="18" rx="2.2" stroke="currentColor" strokeWidth="1.8" />
-      <rect x="8" y="6" width="8" height="3.4" rx="0.8" stroke="currentColor" strokeWidth="1.4" />
       <path
-        d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"
+        d="M12 6.5C10.2 5.2 7.6 4.6 4.5 4.8v12.4c3.1-.2 5.7.4 7.5 1.7 1.8-1.3 4.4-1.9 7.5-1.7V4.8c-3.1-.2-5.7.4-7.5 1.7z"
         stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
       />
+      <path d="M12 6.5v12.4" stroke="currentColor" strokeWidth="1.8" />
     </svg>
   );
 }
@@ -69,7 +68,12 @@ export default function BottomNav() {
 
   const isPlan = pathname === '/dashboard';
   const isCalendar = pathname.startsWith('/calendar');
-  const isCalculator = pathname.startsWith('/calculator');
+  // Learn holds the exam timer, past papers and the calculator.
+  const isLearn =
+    pathname.startsWith('/learn') ||
+    pathname.startsWith('/past-papers') ||
+    pathname.startsWith('/exam-timer') ||
+    pathname.startsWith('/calculator');
   const isManage = pathname.startsWith('/subjects/manage');
 
   function tabClass(active: boolean) {
@@ -82,12 +86,16 @@ export default function BottomNav() {
     <>
       <nav
         className="neu-raised fixed bottom-0 inset-x-0 z-30 flex rounded-t-neu-lg"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)', boxShadow: 'var(--shadow-nav)' }}
         aria-label={t('primary')}
       >
         <Link href="/dashboard" className={tabClass(isPlan)}>
           <HouseIcon />
           <span className="font-heading font-bold text-[10px]">{t('plan')}</span>
+        </Link>
+        <Link href="/learn" className={tabClass(isLearn)}>
+          <LearnIcon />
+          <span className="font-heading font-bold text-[10px]">{t('learn')}</span>
         </Link>
         <Link href="/calendar" className={tabClass(isCalendar)}>
           <CalendarIcon />
@@ -96,12 +104,6 @@ export default function BottomNav() {
         <Link href="/subjects/manage" className={tabClass(isManage)}>
           <ManageIcon />
           <span className="font-heading font-bold text-[10px]">{t('manage')}</span>
-        </Link>
-        {/* One entry point: /calculator picks the scientific or financial calculator
-            from the learner's stored education level. */}
-        <Link href="/calculator" className={tabClass(isCalculator)}>
-          <CalculatorIcon />
-          <span className="font-heading font-bold text-[10px]">{t('calculator')}</span>
         </Link>
       </nav>
 

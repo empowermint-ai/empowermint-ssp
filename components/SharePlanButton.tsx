@@ -102,8 +102,8 @@ export default function SharePlanButton({
         aria-label={sharing ? t('preparingAria') : t('shareAria')}
         className={
           iconOnly
-            ? 'flex items-center justify-center text-teal disabled:opacity-60'
-            : 'flex items-center gap-[6px] font-body text-[12.5px] font-medium text-teal disabled:opacity-60'
+            ? 'flex items-center justify-center text-text-muted disabled:opacity-60'
+            : 'flex items-center gap-[6px] font-body text-[12.5px] font-medium text-text-muted disabled:opacity-60'
         }
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">

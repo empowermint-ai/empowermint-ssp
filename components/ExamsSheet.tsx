@@ -270,7 +270,7 @@ export default function ExamsSheet({ userId, onClose }: { userId: string; onClos
                       )}
                     </div>
                     <div className="relative flex-shrink-0">
-                      <span className="font-body text-xs rounded-[8px] px-[10px] py-[5px] border-[1.3px] text-orange-text border-orange whitespace-nowrap">
+                      <span className="font-body text-xs rounded-[8px] px-[10px] py-[5px] bg-orange/10 text-orange-text whitespace-nowrap">
                         {addingId === subject.id ? t('adding') : t('addDate')}
                       </span>
                       <input

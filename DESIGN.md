@@ -1,5 +1,14 @@
 # SSP design system
 
+> **Update 2026-12-17 - flat reskin.** The app-wide look is now flat: near-white page (`#F5F5F3`),
+> white cards with ONE soft drop shadow (`--shadow-card`), dark-grey cards on near-black in dark mode,
+> radius 18px (cards) / 14px (inner rows). The `.neu-*` / `.soft-*` class names are unchanged but
+> mean this look now (see `app/globals.css`); the dual light/dark shadow pair is gone. Inputs and wells use
+> `--color-field`. Hermes Orange is the only accent (buttons, active nav, progress, links); teal is kept for
+> completed / positive states only, and outlined pill buttons became soft orange-tinted chips.
+> The calculators keep their own `.calc` theme. Details below describe the earlier brand refresh.
+
+
 This documents the brand refresh on `design/brand-refresh` — the tokens, type scale, and
 component rules introduced to replace the app's original neumorphic look with the flatter,
 white/cream/Hermes-orange language used on the new empowermint marketing site. This was a

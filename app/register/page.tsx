@@ -106,7 +106,7 @@ export default function RegisterStep1Page() {
         <NavArrows />
       </div>
 
-      <p className="font-heading font-bold text-[10px] uppercase tracking-[1.5px] text-teal">
+      <p className="font-heading font-bold text-[10px] uppercase tracking-[1.5px] text-text-muted">
         {t('step')}
       </p>
 
@@ -133,7 +133,7 @@ export default function RegisterStep1Page() {
             placeholder={t('usernamePlaceholder')}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="neu-pressed w-full rounded-neu-md px-4 py-3.5 font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+            className="neu-pressed w-full rounded-neu-md px-4 py-3.5 font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
           />
           {fieldErrors.username && (
             <p className="text-red-600 text-xs mt-1">{fieldErrors.username}</p>
@@ -168,7 +168,7 @@ export default function RegisterStep1Page() {
             placeholder={t('passwordPlaceholder')}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="neu-pressed w-full rounded-neu-md px-4 py-3.5 font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+            className="neu-pressed w-full rounded-neu-md px-4 py-3.5 font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
           />
           {fieldErrors.password && (
             <p className="text-red-600 text-xs mt-1">{fieldErrors.password}</p>

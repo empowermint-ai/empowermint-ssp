@@ -7,7 +7,7 @@ type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
 };
 
 export default function TextField({ label, id, className = '', type, ...props }: TextFieldProps) {
-  const inputClassName = `neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-teal/40 ${className}`;
+  const inputClassName = `neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-orange/40 ${className}`;
 
   return (
     <div className="text-start">

@@ -288,7 +288,7 @@ export default function CalendarGrid({
                     type="button"
                     disabled={adding}
                     onClick={() => handleAddSession(s)}
-                    className="font-body text-xs rounded-[8px] px-[10px] py-[6px] border-[1.3px] text-teal border-teal disabled:opacity-50"
+                    className="font-body text-xs rounded-[8px] px-[10px] py-[6px] bg-orange/10 text-orange-text disabled:opacity-50"
                   >
                     {subjectLabel(s.subject_name)}
                   </button>
@@ -298,7 +298,7 @@ export default function CalendarGrid({
               <button
                 type="button"
                 onClick={() => setPicking(true)}
-                className="font-body text-[12.5px] font-medium text-teal"
+                className="font-body text-[12.5px] font-medium text-orange-text"
               >
                 {t('addSession')}
               </button>

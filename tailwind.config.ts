@@ -14,6 +14,7 @@ const config: Config = {
         "card-border": "var(--color-card-border)",
         "input-border": "var(--color-input-border)",
         surface: "var(--color-surface)",
+        field: "var(--color-field)",
         "text-primary": "var(--color-text-primary)",
         "text-body": "var(--color-text-body)",
         "text-muted": "var(--color-text-muted)",

@@ -35,7 +35,7 @@ export default function ExamTimerSetupClient({
         <NavArrows showForward={false} />
       </div>
 
-      <p className="font-heading font-bold text-[10px] uppercase tracking-wide text-teal text-center mt-4">
+      <p className="font-heading font-bold text-[10px] uppercase tracking-wide text-text-muted text-center mt-4">
         {t('setup.eyebrow')}
       </p>
 
@@ -54,7 +54,7 @@ export default function ExamTimerSetupClient({
           id="examTimerSubject"
           value={subjectId}
           onChange={(e) => setSubjectId(e.target.value)}
-          className="neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+          className="neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
         >
           <option value="" disabled>
             {t('setup.select')}
@@ -78,7 +78,7 @@ export default function ExamTimerSetupClient({
           id="examTimerDuration"
           value={minutes}
           onChange={(e) => setMinutes(e.target.value)}
-          className="neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+          className="neu-pressed w-full rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
         >
           <option value="" disabled>
             {t('setup.select')}

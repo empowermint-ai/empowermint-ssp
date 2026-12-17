@@ -82,7 +82,7 @@ export default function AuthCallbackPage() {
   if (failed) {
     return (
       <AuthCard title={t('expiredTitle')} subtitle={t('expiredSubtitle')}>
-        <Link href="/forgot-password" className="block text-teal text-sm font-medium">
+        <Link href="/forgot-password" className="block text-orange-text text-sm font-medium">
           {t('requestNew')}
         </Link>
       </AuthCard>

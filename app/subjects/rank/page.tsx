@@ -32,7 +32,7 @@ export default async function RankSubjectsPage() {
         <NavArrows />
       </div>
 
-      <p className="font-heading font-bold text-[10px] uppercase text-teal">
+      <p className="font-heading font-bold text-[10px] uppercase text-text-muted">
         {t('eyebrow')}
       </p>
       <h1 className="font-heading font-bold text-[21px] tracking-[-0.025em] text-text-primary mt-3">

@@ -11,9 +11,6 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabaseClient';
 import ProgressStrip from '@/components/ProgressStrip';
 import SharePlanButton from '@/components/SharePlanButton';
-import ExamTimerEntryCard from '@/components/ExamTimerEntryCard';
-import TodoCard from '@/components/todo/TodoCard';
-import PastExamPapersCard from '@/components/PastExamPapersCard';
 import type { PlanPdfExam } from '@/lib/buildPlanPdf';
 import { openDatePicker } from '@/lib/openDatePicker';
 
@@ -86,6 +83,7 @@ export default function TodayPlanClient({
   const [needsNewDate, setNeedsNewDate] = useState(initialNeedsNewDate);
   const [adding, setAdding] = useState(false);
   const [picking, setPicking] = useState(false);
+  const [planOpen, setPlanOpen] = useState(false);
   const [addingDateId, setAddingDateId] = useState<string | null>(null);
   const [dateError, setDateError] = useState<string | null>(null);
   const [expandedTopics, setExpandedTopics] = useState<Set<string>>(
@@ -236,13 +234,52 @@ export default function TodayPlanClient({
     router.refresh();
   }
 
+  const doneCount = sessions.filter((x) => x.completed).length;
+  const nextSession = sessions.find((x) => !x.completed);
+  const summaryLine =
+    sessions.length > 0
+      ? nextSession
+        ? t('summaryNext', { done: doneCount, total: sessions.length, subject: subjectLabel(nextSession.subject_name) })
+        : t('summaryDone', { total: sessions.length })
+      : needsNewDate.length > 0
+        ? t(allExamsDone ? 'summaryExamsDone' : 'summaryNeedDates')
+        : t('summaryNone');
+
   return (
     <>
       {hasMultipleLanguages() && <LanguageNotice />}
       <CalculatorNotice grade={grade} />
 
+      <section className="neu-raised neu-plan-card mt-4 rounded-neu-md px-[16px] py-[14px]">
+        <button
+          type="button"
+          onClick={() => setPlanOpen((v) => !v)}
+          aria-expanded={planOpen}
+          aria-controls="today-plan-body"
+          className="flex w-full items-center justify-between gap-3 text-start"
+        >
+          <span className="min-w-0">
+            <span className="block font-heading text-[16px] font-bold text-text-primary">{t('cardTitle')}</span>
+            <span className="mt-[2px] block truncate font-body text-[12px] text-text-muted">{summaryLine}</span>
+          </span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+            className={`flex-shrink-0 text-text-muted transition-transform duration-200 ${planOpen ? 'rotate-180' : ''}`}
+          >
+            <path d="M2 4.2L6 8l4-3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        {sessions.length > 0 && <ProgressStrip completedFlags={sessions.map((x) => x.completed)} />}
+
+        {planOpen && (
+          <div id="today-plan-body" className="todo-in">
       <div className="mt-3 flex items-center gap-2">
-        <p className="font-heading font-bold text-[15px] uppercase tracking-[0.6px] text-teal">
+        <p className="font-heading font-bold text-[15px] uppercase tracking-[0.6px] text-text-muted">
           {t('heading')}
         </p>
         <SharePlanButton
@@ -267,7 +304,7 @@ export default function TodayPlanClient({
           return (
           <div
             key={session.id}
-            className="neu-raised neu-plan-card rounded-neu-sm px-[12px] py-[9px] mb-[8px]"
+            className="bg-field rounded-neu-sm px-[12px] py-[9px] mb-[8px]"
           >
             <div
               onClick={() => router.push(`/timer/${session.id}`)}
@@ -294,7 +331,7 @@ export default function TodayPlanClient({
                 }}
                 aria-label={topicOpen ? t('hideNotes') : t('addNotes')}
                 className={`flex items-center justify-center w-[24px] h-[24px] rounded-full flex-shrink-0 ${
-                  topicOpen || hasTopicContent ? 'text-teal' : 'text-text-muted'
+                  topicOpen || hasTopicContent ? 'text-orange-text' : 'text-text-muted'
                 }`}
               >
                 <NoteIcon />
@@ -382,7 +419,7 @@ export default function TodayPlanClient({
         {needsNewDate.length > 0 && (
           <div className="mt-2">
             {allExamsDone ? (
-              <div className="bg-teal/10 border-[1.5px] border-teal rounded-[10px] px-[14px] py-[13px] mb-[10px]">
+              <div className="bg-teal/10 rounded-neu-sm px-[12px] py-[10px] mb-[10px]">
                 <p className="font-heading font-bold text-[14px] text-text-primary">
                   {t('allDoneTitle')}
                 </p>
@@ -401,12 +438,12 @@ export default function TodayPlanClient({
             {needsNewDate.map((subject) => (
               <div
                 key={subject.id}
-                className="neu-raised neu-plan-card relative flex items-center justify-between rounded-neu-sm px-[14px] py-[11px] mb-[10px]"
+                className="bg-field relative flex items-center justify-between rounded-neu-sm px-[14px] py-[11px] mb-[10px]"
               >
                 <span className="font-body font-bold text-[13.5px] text-text-primary">
                   {subjectLabel(subject.subject_name)}
                 </span>
-                <span className="font-body text-xs rounded-[8px] px-[10px] py-[5px] border-[1.3px] text-orange-text border-orange whitespace-nowrap">
+                <span className="font-body text-xs rounded-[8px] px-[10px] py-[5px] bg-orange/10 text-orange-text whitespace-nowrap">
                   {addingDateId === subject.id ? t('adding') : t('addDate')}
                 </span>
                 <input
@@ -421,7 +458,7 @@ export default function TodayPlanClient({
             {allExamsDone && (
               <Link
                 href="/subjects/manage"
-                className="block font-body text-xs text-teal text-center underline mt-2"
+                className="block font-body text-xs text-orange-text text-center underline mt-2"
               >
                 {t('updateRanking')}
               </Link>
@@ -440,7 +477,7 @@ export default function TodayPlanClient({
                   type="button"
                   disabled={adding}
                   onClick={() => handleAddSession(subject)}
-                  className="font-body text-xs rounded-[8px] px-[10px] py-[7px] border-[1.3px] text-teal border-teal disabled:opacity-50"
+                  className="font-body text-xs rounded-[8px] px-[10px] py-[7px] bg-orange/10 text-orange-text disabled:opacity-50"
                 >
                   {subjectLabel(subject.subject_name)}
                 </button>
@@ -450,7 +487,7 @@ export default function TodayPlanClient({
             <button
               type="button"
               onClick={() => setPicking(true)}
-              className="font-body text-sm text-teal font-medium text-center mb-4"
+              className="font-body text-sm text-orange-text font-medium text-center mb-4"
             >
               {t('addAnother')}
             </button>
@@ -458,18 +495,9 @@ export default function TodayPlanClient({
         </>
       )}
 
-      <ProgressStrip completedFlags={sessions.map((s) => s.completed)} />
-
-      <TodoCard
-        userId={userId}
-        sessionsDone={sessions.filter((s) => s.completed).length}
-        sessionsLeft={sessions.filter((s) => !s.completed).length}
-      />
-
-      <div className="mt-4">
-        <ExamTimerEntryCard />
-        <PastExamPapersCard learnerId={userId} grade={grade} />
-      </div>
+          </div>
+        )}
+      </section>
     </>
   );
 }

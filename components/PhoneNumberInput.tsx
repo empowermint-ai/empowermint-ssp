@@ -61,7 +61,7 @@ export default function PhoneNumberInput({
           value={countryCode}
           onChange={handleCountryChange}
           aria-label={t('country')}
-          className="neu-pressed w-[112px] truncate rounded-neu-md px-2 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+          className="neu-pressed w-[112px] truncate rounded-neu-md px-2 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
         >
           {countries.map((c) => (
             <option key={c.code} value={c.code}>
@@ -79,7 +79,7 @@ export default function PhoneNumberInput({
           required={required}
           value={nationalNumber}
           onChange={handleNumberChange}
-          className="neu-pressed flex-1 min-w-0 rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+          className="neu-pressed flex-1 min-w-0 rounded-neu-md px-4 py-3.5 text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
         />
       </div>
     </div>

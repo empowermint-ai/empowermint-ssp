@@ -102,7 +102,7 @@ export default function ExamReflectionPrompt({
                 type="button"
                 disabled={submittingId === r.examDateId}
                 onClick={() => handleChoice(r, choice.delta)}
-                className="font-body text-xs rounded-[8px] px-[10px] py-[7px] border-[1.3px] text-teal border-teal disabled:opacity-50"
+                className="font-body text-xs rounded-[8px] px-[10px] py-[7px] bg-orange/10 text-orange-text disabled:opacity-50"
               >
                 {t(`choices.${choice.key}`)}
               </button>

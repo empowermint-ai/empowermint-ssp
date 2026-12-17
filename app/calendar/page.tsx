@@ -54,7 +54,7 @@ export default async function CalendarPage() {
       <div className="flex items-center gap-3">
         <NavArrows showForward={false} />
         <div>
-          <p className="font-heading font-bold text-[15px] uppercase tracking-[0.6px] text-teal">
+          <p className="font-heading font-bold text-[15px] uppercase tracking-[0.6px] text-text-muted">
             {t('title')}
           </p>
           <p className="font-body text-[12px] text-text-muted mt-[2px]">

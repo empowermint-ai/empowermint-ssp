@@ -37,7 +37,7 @@ export default function InstallInstructionsModal({
         {isIOS ? (
           <div className="mt-3 space-y-2">
             <p className="font-body text-[13.5px] text-text-body flex items-center gap-2">
-              <span className="text-teal flex-shrink-0">
+              <span className="text-orange-text flex-shrink-0">
                 <ShareIcon />
               </span>
               {t('iosStep1')}

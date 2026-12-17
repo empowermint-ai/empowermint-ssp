@@ -160,7 +160,7 @@ export default function StreakStatus({ userId, showBadge }: { userId: string; sh
                   onClick={share}
                   disabled={sharing}
                   aria-label={t('share')}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-teal disabled:opacity-60"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-text-muted disabled:opacity-60"
                 >
                   <ShareIcon />
                 </button>

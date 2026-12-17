@@ -117,7 +117,7 @@ function LoginForm() {
             placeholder={t('passwordPlaceholder')}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="neu-pressed w-full rounded-neu-md px-4 py-3.5 font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-teal/40"
+            className="neu-pressed w-full rounded-neu-md px-4 py-3.5 font-body text-[14px] text-text-primary outline-none focus:ring-1 focus:ring-orange/40"
           />
         </div>
 
@@ -135,7 +135,7 @@ function LoginForm() {
       </form>
 
       <div className="mt-6 text-center space-y-2">
-        <Link href="/forgot-password" className="block text-teal text-sm font-medium">
+        <Link href="/forgot-password" className="block text-orange-text text-sm font-medium">
           {t('forgot')}
         </Link>
         <Link
