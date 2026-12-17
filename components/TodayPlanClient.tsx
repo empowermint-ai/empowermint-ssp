@@ -12,6 +12,7 @@ import { supabase } from '@/lib/supabaseClient';
 import ProgressStrip from '@/components/ProgressStrip';
 import SharePlanButton from '@/components/SharePlanButton';
 import ExamTimerEntryCard from '@/components/ExamTimerEntryCard';
+import TodoCard from '@/components/todo/TodoCard';
 import PastExamPapersCard from '@/components/PastExamPapersCard';
 import type { PlanPdfExam } from '@/lib/buildPlanPdf';
 import { openDatePicker } from '@/lib/openDatePicker';
@@ -458,6 +459,12 @@ export default function TodayPlanClient({
       )}
 
       <ProgressStrip completedFlags={sessions.map((s) => s.completed)} />
+
+      <TodoCard
+        userId={userId}
+        sessionsDone={sessions.filter((s) => s.completed).length}
+        sessionsLeft={sessions.filter((s) => !s.completed).length}
+      />
 
       <div className="mt-4">
         <ExamTimerEntryCard />

@@ -431,3 +431,51 @@ html[lang='af'] h3 {
   .streak-toast.streak-toast-out { animation: streak-fade-out 200ms ease-out forwards !important; animation-duration: 200ms !important; }
   .streak-particle { display: none; }
 }
+
+/* --- To-do list ----------------------------------------------------------
+   The tick-off payoff: the circle pops and fills orange, the check draws
+   itself, a ring ripples out, a few sparks fly and the strikethrough sweeps
+   across the text. Reduced motion drops the sparks and ripple (the global
+   reduced-motion rule above already shortens the rest to an instant change). */
+@keyframes todo-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+@keyframes todo-draw {
+  from { stroke-dashoffset: 16; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes todo-ripple {
+  0% { opacity: 0.55; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+@keyframes todo-spark {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3); }
+}
+@keyframes todo-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes todo-listen {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+.todo-pop { animation: todo-pop 380ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.todo-check path { stroke-dasharray: 16; animation: todo-draw 300ms 90ms ease-out both; }
+.todo-ripple { animation: todo-ripple 600ms ease-out forwards; }
+.todo-spark { animation: todo-spark 560ms ease-out forwards; }
+.todo-in { animation: todo-in 260ms ease-out both; }
+.todo-listen { animation: todo-listen 1.3s ease-out infinite; }
+.todo-strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0% 1.5px;
+  transition: background-size 380ms ease-out 120ms, color 300ms ease-out 120ms;
+}
+.todo-strike-done {
+  background-size: 100% 1.5px;
+  color: var(--color-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .todo-ripple, .todo-spark, .todo-listen { display: none; }
+}

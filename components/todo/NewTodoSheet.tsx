@@ -1,0 +1,287 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { getLocaleConfig } from '@/config/locales';
+import { parseTodo, toDateStr } from '@/lib/todo/parseTodo';
+import { pickNudge, type NudgeInput } from '@/lib/todo/nudge';
+import { useSpeech } from '@/lib/todo/useSpeech';
+import { addTodo, shrinkPhoto, type Todo } from '@/lib/todo/todos';
+import { openDatePicker } from '@/lib/openDatePicker';
+
+const DEFAULT_TIME = '14:00';
+
+function MicIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function CameraIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <circle cx="12" cy="13" r="3.3" stroke="currentColor" strokeWidth="1.7" />
+    </svg>
+  );
+}
+
+/** The "New to-do" bottom sheet. Voice is the lead way in; typing is always there as the fallback. */
+export default function NewTodoSheet({
+  userId,
+  streak,
+  sessions,
+  onClose,
+  onAdded,
+}: {
+  userId: string;
+  streak: number;
+  sessions: Omit<NudgeInput, 'streak'>;
+  onClose: () => void;
+  onAdded: (todo: Todo) => void;
+}) {
+  const t = useTranslations('todo');
+  const locale = useLocale();
+  const intl = getLocaleConfig(locale).intl;
+  const [entered, setEntered] = useState(false);
+  const [raw, setRaw] = useState('');
+  const [dateOverride, setDateOverride] = useState<string | null>(null);
+  const [timeOverride, setTimeOverride] = useState<string | null | undefined>(undefined); // undefined = follow what was said
+  const [note, setNote] = useState('');
+  const [photo, setPhoto] = useState<Blob | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(false);
+  const textRef = useRef<HTMLInputElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const speech = useSpeech(intl.split('-u-')[0], setRaw, setRaw);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setEntered(true));
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
+  useEffect(() => {
+    // With no microphone to lead with, typing is the first thing to do.
+    if (speech.supported === false) {
+      const id = setTimeout(() => textRef.current?.focus(), 250);
+      return () => clearTimeout(id);
+    }
+  }, [speech.supported]);
+
+  useEffect(() => () => { if (photoPreview) URL.revokeObjectURL(photoPreview); }, [photoPreview]);
+
+  const now = new Date();
+  const todayStr = toDateStr(now);
+  const tomorrowStr = toDateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+  const parsed = useMemo(() => parseTodo(raw), [raw]);
+  const date = dateOverride ?? parsed.date ?? todayStr;
+  const time = timeOverride === undefined ? parsed.time ?? DEFAULT_TIME : timeOverride;
+  const understood = dateOverride === null && timeOverride === undefined && (parsed.date || parsed.time);
+
+  const dateLabel = (d: string) =>
+    d === todayStr
+      ? t('today')
+      : d === tomorrowStr
+        ? t('tomorrow')
+        : new Date(`${d}T12:00:00`).toLocaleDateString(intl, { weekday: 'short', day: 'numeric', month: 'short' });
+
+  const nudge = pickNudge({ streak, ...sessions });
+  const canSubmit = parsed.text.trim().length > 0 && !saving;
+
+  async function submit() {
+    if (!canSubmit) return;
+    setSaving(true);
+    setError(false);
+    const todo = await addTodo(userId, {
+      text: parsed.text.trim(),
+      due_date: date,
+      due_time: time || null,
+      note: note.trim() || null,
+      photo,
+    });
+    setSaving(false);
+    if (!todo) {
+      setError(true);
+      return;
+    }
+    onAdded(todo);
+  }
+
+  async function onPhoto(file: File | undefined) {
+    if (!file) return;
+    const blob = await shrinkPhoto(file);
+    if (!blob) return;
+    setPhoto(blob);
+    setPhotoPreview(URL.createObjectURL(blob));
+  }
+
+  function chip(active: boolean) {
+    return `rounded-full px-4 py-[9px] font-heading text-[13px] font-bold transition-colors ${
+      active ? 'bg-orange text-black' : 'border border-input-border text-text-primary'
+    }`;
+  }
+
+  const micMessage =
+    speech.error === 'denied' ? t('micBlocked') : speech.error === 'nothing' ? t('micNothing') : speech.error === 'failed' ? t('micFailed') : null;
+
+  return (
+    <>
+      <div
+        className="fixed inset-0 z-40 bg-black/40 transition-opacity duration-200"
+        style={{ opacity: entered ? 1 : 0 }}
+        onClick={onClose}
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('sheetTitle')}
+        className="soft-raised fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[94dvh] max-w-xl overflow-y-auto rounded-t-[28px] px-[22px] pb-[max(22px,env(safe-area-inset-bottom))] pt-3 transition-transform duration-300"
+        style={{ transform: entered ? 'translateY(0)' : 'translateY(100%)' }}
+      >
+        <div className="mb-2 flex justify-center">
+          <span className="h-[4px] w-10 rounded-full bg-line" />
+        </div>
+        <div className="mb-1 flex items-center justify-between">
+          <h2 className="font-heading text-[20px] font-semibold text-text-primary">{t('sheetTitle')}</h2>
+          <button type="button" onClick={onClose} aria-label={t('close')} className="flex h-9 w-9 items-center justify-center rounded-full text-[22px] leading-none text-text-muted">
+            ×
+          </button>
+        </div>
+
+        {speech.supported && (
+          <div className="flex flex-col items-center pb-2 pt-2">
+            <button
+              type="button"
+              onClick={speech.listening ? speech.stop : speech.start}
+              aria-label={t('speak')}
+              className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-orange text-black active:scale-95 transition-transform"
+            >
+              {speech.listening && <span aria-hidden="true" className="todo-listen absolute inset-0 rounded-full border-2 border-orange" />}
+              <MicIcon />
+            </button>
+            <p className="mt-2 font-body text-[13px] font-medium text-text-body" role="status">
+              {speech.listening ? t('listening') : t('speak')}
+            </p>
+            {micMessage && <p className="mt-1 text-center font-body text-[12.5px] text-text-muted">{micMessage}</p>}
+          </div>
+        )}
+
+        <label className="mt-2 block">
+          <span className="sr-only">{t('textLabel')}</span>
+          <input
+            ref={textRef}
+            type="text"
+            value={raw}
+            maxLength={300}
+            onChange={(e) => setRaw(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && submit()}
+            placeholder={t('textPlaceholder')}
+            enterKeyHint="done"
+            className="neu-pressed w-full rounded-neu-sm px-4 py-[13px] font-body text-text-primary outline-none"
+          />
+        </label>
+
+        {understood && (
+          <p key={`${date}${time}`} className="todo-in mt-2 font-body text-[12.5px] font-medium text-teal">
+            ✓ {t('gotIt', { when: `${dateLabel(date)}${time ? `, ${time}` : ''}` })}
+          </p>
+        )}
+
+        <p className="mt-4 mb-2 font-heading text-[12px] font-bold uppercase tracking-[0.5px] text-text-muted">{t('when')}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className={chip(date === todayStr)} onClick={() => setDateOverride(todayStr)}>
+            {t('today')}
+          </button>
+          <button type="button" className={chip(date === tomorrowStr)} onClick={() => setDateOverride(tomorrowStr)}>
+            {t('tomorrow')}
+          </button>
+          <span className="relative inline-block">
+            <span className={`block ${chip(date !== todayStr && date !== tomorrowStr)}`}>
+              {date !== todayStr && date !== tomorrowStr ? dateLabel(date) : t('pickDate')}
+            </span>
+            <input
+              type="date"
+              value={date}
+              min={todayStr}
+              aria-label={t('pickDate')}
+              onClick={openDatePicker}
+              onChange={(e) => e.target.value && setDateOverride(e.target.value)}
+              className="accent-orange absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            />
+          </span>
+          <span className="ml-auto flex items-center gap-2">
+            {time && (
+              <button type="button" onClick={() => setTimeOverride(null)} className="font-body text-[12px] text-text-muted underline">
+                {t('clearTime')}
+              </button>
+            )}
+            <input
+              type="time"
+              value={time ?? ''}
+              aria-label={t('time')}
+              onChange={(e) => setTimeOverride(e.target.value || null)}
+              className="neu-pressed rounded-neu-sm px-3 py-[8px] font-body text-text-primary outline-none"
+            />
+          </span>
+        </div>
+
+        <textarea
+          value={note}
+          maxLength={1000}
+          rows={2}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder={t('notePlaceholder')}
+          aria-label={t('noteLabel')}
+          className="neu-pressed mt-4 w-full resize-none rounded-neu-sm px-4 py-3 font-body text-text-primary outline-none"
+        />
+
+        <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
+        {photoPreview ? (
+          <div className="mt-3 flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photoPreview} alt="" className="h-[52px] w-[52px] rounded-[12px] object-cover" />
+            <span className="font-body text-[13px] text-text-body">{t('photoAdded')}</span>
+            <button
+              type="button"
+              onClick={() => { setPhoto(null); setPhotoPreview(null); if (fileRef.current) fileRef.current.value = ''; }}
+              className="ml-auto font-body text-[12.5px] text-text-muted underline"
+            >
+              {t('removePhoto')}
+            </button>
+          </div>
+        ) : (
+          <button type="button" onClick={() => fileRef.current?.click()} className="mt-3 flex items-center gap-2 py-2 font-body text-[13.5px] font-medium text-text-body">
+            <CameraIcon />
+            {t('attach')}
+          </button>
+        )}
+
+        {nudge && (
+          <p className="mt-3 text-center font-body text-[13px] font-medium text-orange-text">
+            {t(nudge.key, { count: nudge.count })}
+          </p>
+        )}
+        {error && <p className="mt-2 text-center font-body text-[12.5px] text-error">{t('saveError')}</p>}
+
+        <button
+          type="button"
+          disabled={!canSubmit}
+          onClick={submit}
+          className="neu-raised-accent mt-3 w-full rounded-full py-4 font-heading text-[14px] font-bold text-black disabled:opacity-50"
+        >
+          {saving ? t('saving') : t('submit')}
+        </button>
+      </div>
+    </>
+  );
+}
