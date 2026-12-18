@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "कैलेंडर दृश्य",
-    "subtitle": "क्या तय है, यह देखने के लिए किसी तारीख पर टैप करें।",
+    "subtitle": "तारीख़ पर टैप करके देखें कि क्या है, और जोड़ें।",
     "prevMonth": "पिछला महीना",
     "nextMonth": "अगला महीना",
     "legendExam": "परीक्षा का दिन",
@@ -454,7 +454,9 @@
     "empty": "इस दिन के लिए कुछ दर्ज नहीं है।",
     "examLine": "{subject} की परीक्षा",
     "sessionLine": "{status, select, done {{subject} अध्ययन सत्र · पूरा} missed {{subject} अध्ययन सत्र · छूटा} other {{subject} अध्ययन सत्र}}",
-    "addSession": "+ अध्ययन सत्र जोड़ें"
+    "addSession": "+ अध्ययन सत्र जोड़ें",
+    "legendTodo": "काम",
+    "addTodo": "+ काम जोड़ें"
   },
   "sessionComplete": {
     "title": "शाबाश।\nसत्र पूरा हुआ।",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "याद दिलाने के लिए सूचनाएँ चालू करें",
     "remindTurnOn": "चालू करें",
     "remindIos": "याद दिलाने के लिए पहले ऐप को अपनी होम स्क्रीन पर जोड़ें।",
-    "remindOn": "रिमाइंडर चालू है"
+    "remindOn": "रिमाइंडर चालू है",
+    "editTitle": "काम संपादित करें",
+    "saveChanges": "बदलाव सहेजें",
+    "savingChanges": "सहेजा जा रहा है…",
+    "deleteTodo": "काम हटाएँ",
+    "edit": "{task} संपादित करें"
   },
   "learn": {
     "title": "सीखें",

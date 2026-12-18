@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "Duban kalanda",
-    "subtitle": "Ku taɓa rana don ganin abin da aka tsara.",
+    "subtitle": "Taɓa rana don ganin abin da ke ciki, kuma ƙara.",
     "prevMonth": "Watan da ya gabata",
     "nextMonth": "Wata mai zuwa",
     "legendExam": "Ranar jarrabawa",
@@ -454,7 +454,9 @@
     "empty": "Babu abin da aka tsara a wannan rana.",
     "examLine": "Jarrabawar {subject}",
     "sessionLine": "{status, select, done {Zaman karatu na {subject} · an gama} missed {Zaman karatu na {subject} · an rasa} other {Zaman karatu na {subject}}}",
-    "addSession": "+ Ƙara zaman karatu"
+    "addSession": "+ Ƙara zaman karatu",
+    "legendTodo": "Aiki",
+    "addTodo": "+ Ƙara aiki"
   },
   "sessionComplete": {
     "title": "Aiki mai kyau.\nZama ya ƙare.",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "Kunna sanarwa don samun tunatarwa",
     "remindTurnOn": "Kunna",
     "remindIos": "Da farko ƙara manhajar a allon gidanka don samun tunatarwa.",
-    "remindOn": "An kunna tunatarwa"
+    "remindOn": "An kunna tunatarwa",
+    "editTitle": "Gyara aiki",
+    "saveChanges": "Adana canje-canje",
+    "savingChanges": "Ana adanawa…",
+    "deleteTodo": "Share aiki",
+    "edit": "Gyara {task}"
   },
   "learn": {
     "title": "Koyo",

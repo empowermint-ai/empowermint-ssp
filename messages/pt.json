@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "Vista de calendário",
-    "subtitle": "Toca numa data para ver o que está agendado.",
+    "subtitle": "Toca numa data para ver o que há, e acrescenta.",
     "prevMonth": "Mês anterior",
     "nextMonth": "Mês seguinte",
     "legendExam": "Dia de exame",
@@ -454,7 +454,9 @@
     "empty": "Nada registado para este dia.",
     "examLine": "Exame de {subject}",
     "sessionLine": "{status, select, done {Sessão de estudo de {subject} · concluída} missed {Sessão de estudo de {subject} · falhada} other {Sessão de estudo de {subject}}}",
-    "addSession": "+ Adicionar uma sessão de estudo"
+    "addSession": "+ Adicionar uma sessão de estudo",
+    "legendTodo": "Tarefa",
+    "addTodo": "+ Adicionar uma tarefa"
   },
   "sessionComplete": {
     "title": "Bom trabalho.\nSessão concluída.",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "Ativa as notificações para receberes lembretes",
     "remindTurnOn": "Ativar",
     "remindIos": "Adiciona primeiro a aplicação ao ecrã principal para receberes lembretes.",
-    "remindOn": "O lembrete está ativo"
+    "remindOn": "O lembrete está ativo",
+    "editTitle": "Editar tarefa",
+    "saveChanges": "Guardar alterações",
+    "savingChanges": "A guardar…",
+    "deleteTodo": "Eliminar tarefa",
+    "edit": "Editar {task}"
   },
   "learn": {
     "title": "Aprender",

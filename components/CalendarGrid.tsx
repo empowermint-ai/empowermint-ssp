@@ -5,6 +5,10 @@ import { useIntlTag } from '@/lib/i18n/intl';
 import { useSubjectLabel } from '@/lib/i18n/useSubjectLabel';
 import { useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
+import { toDateStr } from '@/lib/todo/parseTodo';
+import { removeTodo, setTodoCompleted, type Todo } from '@/lib/todo/todos';
+import TodoCheck from '@/components/todo/TodoCheck';
+import NewTodoSheet from '@/components/todo/NewTodoSheet';
 
 interface ExamEntry {
   date: string;
@@ -18,6 +22,8 @@ interface SessionEntry {
   subject_name: string;
   completed: boolean;
 }
+
+export type TodoEntry = Todo;
 
 interface SubjectOption {
   id: string;
@@ -35,17 +41,20 @@ export default function CalendarGrid({
   exams,
   sessions: initialSessions,
   subjects,
+  todos: initialTodos,
   userId,
 }: {
   exams: ExamEntry[];
   sessions: SessionEntry[];
   subjects: SubjectOption[];
+  todos: TodoEntry[];
   userId: string;
 }) {
   const t = useTranslations('calendar');
+  const tTodo = useTranslations('todo');
   const intlTag = useIntlTag();
   const subjectLabel = useSubjectLabel();
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = toDateStr(new Date()); // the learner's own today, not UTC's
   const today = new Date(`${todayStr}T00:00:00`);
 
   const [viewYear, setViewYear] = useState(today.getFullYear());
@@ -54,6 +63,10 @@ export default function CalendarGrid({
   const [sessions, setSessions] = useState(initialSessions);
   const [picking, setPicking] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [todos, setTodos] = useState(initialTodos);
+  const [celebrating, setCelebrating] = useState<string | null>(null);
+  const [todoSheet, setTodoSheet] = useState(false);
+  const [editingTodo, setEditingTodo] = useState<TodoEntry | null>(null);
 
   const byDate = useMemo(() => {
     const map = new Map<string, { exams: string[]; sessions: SessionEntry[] }>();
@@ -143,6 +156,35 @@ export default function CalendarGrid({
     setPicking(false);
   }
 
+  const todosByDate = useMemo(() => {
+    const map = new Map<string, TodoEntry[]>();
+    for (const x of todos) map.set(x.due_date, [...(map.get(x.due_date) ?? []), x]);
+    return map;
+  }, [todos]);
+  const selectedTodos = todosByDate.get(selectedDate) ?? [];
+
+  async function toggleTodo(todo: TodoEntry) {
+    const next = !todo.completed;
+    setTodos((prev) => prev.map((x) => (x.id === todo.id ? { ...x, completed: next } : x)));
+    setCelebrating(next ? todo.id : null);
+    if (!(await setTodoCompleted(userId, todo.id, next))) {
+      setTodos((prev) => prev.map((x) => (x.id === todo.id ? { ...x, completed: !next } : x)));
+    }
+  }
+
+  async function deleteTodo(todo: TodoEntry) {
+    setTodos((prev) => prev.filter((x) => x.id !== todo.id));
+    if (!(await removeTodo(todo))) setTodos((prev) => [...prev, todo]);
+  }
+
+  /** Show a to-do on the day it now belongs to, even if the learner moved it in the sheet. */
+  function showOnItsDay(date: string) {
+    setSelectedDate(date);
+    const d = new Date(`${date}T12:00:00`);
+    setViewYear(d.getFullYear());
+    setViewMonth(d.getMonth());
+  }
+
   const selected = byDate.get(selectedDate);
   const selectedLabel = new Date(`${selectedDate}T00:00:00`).toLocaleDateString(intlTag, {
     weekday: 'long',
@@ -150,6 +192,7 @@ export default function CalendarGrid({
     month: 'long',
   });
   const canAddSession = selectedDate >= todayStr;
+  const canAddTodo = selectedDate >= todayStr;
 
   return (
     <div className="flex flex-col flex-1">
@@ -193,6 +236,7 @@ export default function CalendarGrid({
           const isExam = Boolean(entry?.exams.length);
           const hasMissed = entry?.sessions.some((s) => !s.completed && s.date < todayStr);
           const hasStudy = entry?.sessions.length;
+          const hasTodo = Boolean(todosByDate.get(dateStr)?.length);
 
           return (
             <button
@@ -220,6 +264,7 @@ export default function CalendarGrid({
                 ) : hasStudy ? (
                   <span className="w-[5px] h-[5px] rounded-full bg-teal" />
                 ) : null}
+                {hasTodo && <span className="w-[5px] h-[5px] rounded-full bg-text-primary" />}
               </span>
             </button>
           );
@@ -238,6 +283,9 @@ export default function CalendarGrid({
           <span className="w-[7px] h-[7px] rounded-full bg-teal" /> {t('legendStudy')}
         </span>
         <span className="flex items-center gap-[6px] font-body text-[11px] text-text-muted">
+          <span className="w-[7px] h-[7px] rounded-full bg-text-primary" /> {t('legendTodo')}
+        </span>
+        <span className="flex items-center gap-[6px] font-body text-[11px] text-text-muted">
           <span className="w-[7px] h-[7px] rounded-full bg-red-600" /> {t('legendMissed')}
         </span>
       </div>
@@ -245,11 +293,11 @@ export default function CalendarGrid({
       <div className="neu-raised mt-5 rounded-neu-sm px-[14px] py-[14px] flex-1">
         <p className="font-heading font-bold text-[13px] text-text-primary mb-2">{selectedLabel}</p>
 
-        {!selected || (selected.exams.length === 0 && selected.sessions.length === 0) ? (
+        {(!selected || (selected.exams.length === 0 && selected.sessions.length === 0)) && selectedTodos.length === 0 ? (
           <p className="font-body text-[12px] text-text-muted mb-2">{t('empty')}</p>
         ) : (
           <div className="space-y-2 mb-2">
-            {selected.exams.map((name, i) => (
+            {selected?.exams.map((name, i) => (
               <div key={`exam-${i}`} className="flex items-center gap-2">
                 <span className="w-[8px] h-[8px] rounded-full bg-orange flex-shrink-0" />
                 <span className="font-body text-[13px] text-text-primary">
@@ -257,7 +305,7 @@ export default function CalendarGrid({
                 </span>
               </div>
             ))}
-            {selected.sessions.map((s, i) => {
+            {selected?.sessions.map((s, i) => {
               const missed = !s.completed && s.date < todayStr;
               return (
                 <div key={`session-${i}`} className="flex items-center gap-2">
@@ -276,6 +324,51 @@ export default function CalendarGrid({
               );
             })}
           </div>
+        )}
+
+        {selectedTodos.length > 0 && (
+          <ul className="mb-2">
+            {selectedTodos.map((todo) => (
+              <li key={todo.id} className="flex items-center gap-1">
+                <TodoCheck
+                  checked={todo.completed}
+                  celebrate={celebrating === todo.id}
+                  label={tTodo(todo.completed ? 'markNotDone' : 'markDone', { task: todo.text })}
+                  onToggle={() => toggleTodo(todo)}
+                />
+                <span className="min-w-0 flex-1 py-2">
+                  <span className={`todo-strike inline-block max-w-full truncate align-top font-body text-[13px] text-text-primary ${todo.completed ? 'todo-strike-done' : ''}`}>
+                    {todo.text}
+                  </span>
+                  {todo.due_time && <span className="ms-2 font-body text-[11.5px] text-text-muted">{todo.due_time.slice(0, 5)}</span>}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setEditingTodo(todo)}
+                  aria-label={tTodo('edit', { task: todo.text })}
+                  className="flex h-[36px] w-[32px] flex-shrink-0 items-center justify-center text-text-muted"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17l-1 3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteTodo(todo)}
+                  aria-label={tTodo('remove', { task: todo.text })}
+                  className="flex h-[36px] w-[30px] flex-shrink-0 items-center justify-center text-[20px] leading-none text-text-muted"
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {canAddTodo && (
+          <button type="button" onClick={() => setTodoSheet(true)} className="mb-2 block font-body text-[12.5px] font-medium text-orange-text">
+            {t('addTodo')}
+          </button>
         )}
 
         {canAddSession && (
@@ -306,6 +399,36 @@ export default function CalendarGrid({
           </>
         )}
       </div>
+
+      {todoSheet && (
+        <NewTodoSheet
+          userId={userId}
+          initialDate={selectedDate}
+          onClose={() => setTodoSheet(false)}
+          onAdded={(todo: Todo) => {
+            setTodos((prev) => [...prev, todo]);
+            showOnItsDay(todo.due_date);
+            setTodoSheet(false);
+          }}
+        />
+      )}
+
+      {editingTodo && (
+        <NewTodoSheet
+          userId={userId}
+          editing={editingTodo}
+          onClose={() => setEditingTodo(null)}
+          onAdded={(saved: Todo) => {
+            setTodos((prev) => prev.map((x) => (x.id === saved.id ? saved : x)));
+            showOnItsDay(saved.due_date);
+            setEditingTodo(null);
+          }}
+          onDeleted={(gone: Todo) => {
+            setTodos((prev) => prev.filter((x) => x.id !== gone.id));
+            setEditingTodo(null);
+          }}
+        />
+      )}
     </div>
   );
 }

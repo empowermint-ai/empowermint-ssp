@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "Calendar view",
-    "subtitle": "Tap a date to see what's on.",
+    "subtitle": "Tap a date to see what's on, and add to it.",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
     "legendExam": "Exam day",
@@ -454,7 +454,9 @@
     "empty": "Nothing on file for this day.",
     "examLine": "{subject} exam",
     "sessionLine": "{status, select, done {{subject} study session · done} missed {{subject} study session · missed} other {{subject} study session}}",
-    "addSession": "+ Add a study session"
+    "addSession": "+ Add a study session",
+    "legendTodo": "To-do",
+    "addTodo": "+ Add a to-do"
   },
   "sessionComplete": {
     "title": "Nice work.\nSession complete.",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "Turn on notifications to get reminders",
     "remindTurnOn": "Turn on",
     "remindIos": "Add the app to your home screen first to get reminders.",
-    "remindOn": "Reminder is on"
+    "remindOn": "Reminder is on",
+    "editTitle": "Edit to-do",
+    "saveChanges": "Save changes",
+    "savingChanges": "Saving…",
+    "deleteTodo": "Delete to-do",
+    "edit": "Edit {task}"
   },
   "learn": {
     "title": "Learn",

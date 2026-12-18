@@ -17,7 +17,8 @@ export default async function CalendarPage() {
     redirect('/login');
   }
 
-  const [{ data: subjects }, { data: planRows }] = await Promise.all([
+  const since = new Date(Date.now() - 120 * 86_400_000).toISOString().slice(0, 10);
+  const [{ data: subjects }, { data: planRows }, { data: todoRows }] = await Promise.all([
     supabase
       .from('subjects')
       .select('id, subject_name, exam_dates(exam_date)')
@@ -27,6 +28,13 @@ export default async function CalendarPage() {
       .from('daily_plans')
       .select('id, plan_date, completed, subject_id, subjects(subject_name)')
       .eq('user_id', user.id),
+    supabase
+      .from('todos')
+      .select('id, text, due_date, due_time, note, photo_url, completed, completed_at, remind')
+      .eq('learner_id', user.id)
+      .gte('due_date', since)
+      .order('due_time', { ascending: true, nullsFirst: false })
+      .limit(1000),
   ]);
 
   const exams = (subjects ?? []).flatMap((s) =>
@@ -67,6 +75,7 @@ export default async function CalendarPage() {
         exams={exams}
         sessions={sessions}
         subjects={subjectOptions}
+        todos={todoRows ?? []}
         userId={user.id}
       />
 

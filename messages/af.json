@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "Kalenderaansig",
-    "subtitle": "Tik op 'n datum om te sien wat aan die gang is.",
+    "subtitle": "Tik op ’n datum om te sien wat aan die gang is, en voeg by.",
     "prevMonth": "Vorige maand",
     "nextMonth": "Volgende maand",
     "legendExam": "Eksamendag",
@@ -454,7 +454,9 @@
     "empty": "Niks aangeteken vir hierdie dag nie.",
     "examLine": "Eksamen: {subject}",
     "sessionLine": "{status, select, done {Studiesessie: {subject} · klaar} missed {Studiesessie: {subject} · gemis} other {Studiesessie: {subject}}}",
-    "addSession": "+ Voeg 'n studiesessie by"
+    "addSession": "+ Voeg 'n studiesessie by",
+    "legendTodo": "Taak",
+    "addTodo": "+ Voeg ’n taak by"
   },
   "sessionComplete": {
     "title": "Mooi so.\nSessie voltooi.",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "Skakel kennisgewings aan om herinnerings te kry",
     "remindTurnOn": "Skakel aan",
     "remindIos": "Voeg eers die toepassing by jou tuisskerm om herinnerings te kry.",
-    "remindOn": "Herinnering is aan"
+    "remindOn": "Herinnering is aan",
+    "editTitle": "Wysig taak",
+    "saveChanges": "Stoor veranderinge",
+    "savingChanges": "Stoor tans…",
+    "deleteTodo": "Vee taak uit",
+    "edit": "Wysig {task}"
   },
   "learn": {
     "title": "Leer",

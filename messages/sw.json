@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "Mwonekano wa kalenda",
-    "subtitle": "Gusa tarehe kuona kilichopangwa.",
+    "subtitle": "Gusa tarehe kuona kilichopo, kisha ongeza.",
     "prevMonth": "Mwezi uliopita",
     "nextMonth": "Mwezi ujao",
     "legendExam": "Siku ya mtihani",
@@ -454,7 +454,9 @@
     "empty": "Hakuna kilichopangwa siku hii.",
     "examLine": "Mtihani wa {subject}",
     "sessionLine": "{status, select, done {Kipindi cha kusoma {subject} · kimekamilika} missed {Kipindi cha kusoma {subject} · kimekosa} other {Kipindi cha kusoma {subject}}}",
-    "addSession": "+ Ongeza kipindi cha kusoma"
+    "addSession": "+ Ongeza kipindi cha kusoma",
+    "legendTodo": "Kazi",
+    "addTodo": "+ Ongeza kazi"
   },
   "sessionComplete": {
     "title": "Kazi nzuri.\nKipindi kimekamilika.",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "Washa arifa ili upate vikumbusho",
     "remindTurnOn": "Washa",
     "remindIos": "Kwanza ongeza programu kwenye skrini yako ya mwanzo ili upate vikumbusho.",
-    "remindOn": "Kikumbusho kimewashwa"
+    "remindOn": "Kikumbusho kimewashwa",
+    "editTitle": "Hariri kazi",
+    "saveChanges": "Hifadhi mabadiliko",
+    "savingChanges": "Inahifadhi…",
+    "deleteTodo": "Futa kazi",
+    "edit": "Hariri {task}"
   },
   "learn": {
     "title": "Jifunze",

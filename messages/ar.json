@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "عرض التقويم",
-    "subtitle": "اضغط على تاريخ لترى ما هو مجدول.",
+    "subtitle": "اضغط على تاريخ لترى ما فيه، وأضف إليه.",
     "prevMonth": "الشهر السابق",
     "nextMonth": "الشهر التالي",
     "legendExam": "يوم الامتحان",
@@ -454,7 +454,9 @@
     "empty": "لا شيء مسجّل لهذا اليوم.",
     "examLine": "امتحان {subject}",
     "sessionLine": "{status, select, done {جلسة دراسة {subject} · مكتملة} missed {جلسة دراسة {subject} · فائتة} other {جلسة دراسة {subject}}}",
-    "addSession": "+ إضافة جلسة دراسة"
+    "addSession": "+ إضافة جلسة دراسة",
+    "legendTodo": "مهمة",
+    "addTodo": "+ إضافة مهمة"
   },
   "sessionComplete": {
     "title": "عمل رائع.\nاكتملت الجلسة.",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "فعّل الإشعارات لتصلك التذكيرات",
     "remindTurnOn": "تفعيل",
     "remindIos": "أضف التطبيق إلى الشاشة الرئيسية أولًا لتصلك التذكيرات.",
-    "remindOn": "التذكير مفعّل"
+    "remindOn": "التذكير مفعّل",
+    "editTitle": "تعديل المهمة",
+    "saveChanges": "حفظ التغييرات",
+    "savingChanges": "جارٍ الحفظ…",
+    "deleteTodo": "حذف المهمة",
+    "edit": "تعديل {task}"
   },
   "learn": {
     "title": "تعلّم",

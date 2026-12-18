@@ -11,9 +11,11 @@ export interface Todo {
   photo_url: string | null;
   completed: boolean;
   completed_at: string | null;
+  remind: boolean;
 }
 
-const COLUMNS = 'id, text, due_date, due_time, note, photo_url, completed, completed_at';
+export const TODO_COLUMNS = 'id, text, due_date, due_time, note, photo_url, completed, completed_at, remind';
+const COLUMNS = TODO_COLUMNS;
 
 /** Everything still open, plus whatever was ticked off today (so the day's wins stay visible). */
 export async function fetchTodos(userId: string): Promise<Todo[]> {
@@ -80,6 +82,36 @@ export async function addTodo(userId: string, input: NewTodo): Promise<Todo | nu
     has_reminder: input.remind && !!input.due_time,
     due_today: input.due_date === toDateStr(new Date()),
   });
+  return data as Todo;
+}
+
+export interface TodoEdit {
+  text: string;
+  due_date: string;
+  due_time: string | null;
+  note: string | null;
+  remind: boolean;
+}
+
+/** Saves changes to a to-do. A moved time (or a freshly switched-on reminder) is allowed to remind again. */
+export async function updateTodo(userId: string, before: Todo, edit: TodoEdit): Promise<Todo | null> {
+  const remind = edit.remind && !!edit.due_time;
+  const rescheduled = before.due_date !== edit.due_date || (before.due_time ?? null) !== edit.due_time || before.remind !== remind;
+  const { data, error } = await supabase
+    .from('todos')
+    .update({
+      text: edit.text,
+      due_date: edit.due_date,
+      due_time: edit.due_time,
+      note: edit.note,
+      remind,
+      ...(rescheduled ? { reminder_sent_at: null } : {}),
+    })
+    .eq('id', before.id)
+    .select(COLUMNS)
+    .single();
+  if (error || !data) return null;
+  void logActivity(userId, 'todo_edited', { rescheduled, has_reminder: remind });
   return data as Todo;
 }
 

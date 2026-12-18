@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "Ukujonga ikhalenda",
-    "subtitle": "Chukumisa umhla ukubona okukhoyo.",
+    "subtitle": "Cofa umhla ukuze ubone okuhleliweyo, uze wongeze.",
     "prevMonth": "Inyanga edlulileyo",
     "nextMonth": "Inyanga elandelayo",
     "legendExam": "Usuku lovavanyo",
@@ -454,7 +454,9 @@
     "empty": "Akukho nto icwangcisiweyo kolu suku.",
     "examLine": "{subject}: ivavanyo",
     "sessionLine": "{status, select, done {{subject}: ixesha lokufunda · ligqityiwe} missed {{subject}: ixesha lokufunda · liphosiwe} other {{subject}: ixesha lokufunda}}",
-    "addSession": "+ Yongeza ixesha lokufunda"
+    "addSession": "+ Yongeza ixesha lokufunda",
+    "legendTodo": "Umsebenzi",
+    "addTodo": "+ Yongeza umsebenzi"
   },
   "sessionComplete": {
     "title": "Umsebenzi omhle.\nIxesha liphelile.",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "Vula izaziso ukuze ufumane izikhumbuzo",
     "remindTurnOn": "Vula",
     "remindIos": "Okokuqala yongeza usetyenziso kwiscreen sakho sasekhaya ukuze ufumane izikhumbuzo.",
-    "remindOn": "Isikhumbuzo sivuliwe"
+    "remindOn": "Isikhumbuzo sivuliwe",
+    "editTitle": "Hlela umsebenzi",
+    "saveChanges": "Gcina utshintsho",
+    "savingChanges": "Iyagcina…",
+    "deleteTodo": "Cima umsebenzi",
+    "edit": "Hlela i-{task}"
   },
   "learn": {
     "title": "Funda",

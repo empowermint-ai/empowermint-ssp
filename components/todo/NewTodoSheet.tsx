@@ -6,7 +6,7 @@ import { getLocaleConfig } from '@/config/locales';
 import { parseTodo, toDateStr } from '@/lib/todo/parseTodo';
 import { pickNudge, type NudgeInput } from '@/lib/todo/nudge';
 import { useSpeech } from '@/lib/todo/useSpeech';
-import { addTodo, shrinkPhoto, type Todo } from '@/lib/todo/todos';
+import { addTodo, removeTodo, shrinkPhoto, updateTodo, type Todo } from '@/lib/todo/todos';
 import { openDatePicker } from '@/lib/openDatePicker';
 import { fetchReminderSettings, pushSupported } from '@/lib/push/client';
 import { isIOSDevice } from '@/lib/installPrompt';
@@ -35,31 +35,41 @@ function CameraIcon() {
 /** The "New to-do" bottom sheet. Voice is the lead way in; typing is always there as the fallback. */
 export default function NewTodoSheet({
   userId,
-  streak,
+  streak = 0,
   sessions,
+  initialDate,
+  editing,
   onClose,
   onAdded,
+  onDeleted,
 }: {
   userId: string;
-  streak: number;
-  sessions: Omit<NudgeInput, 'streak'>;
+  streak?: number;
+  /** Leave out (as the calendar does) to skip the streak line. */
+  sessions?: Omit<NudgeInput, 'streak'>;
+  /** The day to start on, e.g. the date picked in the calendar. */
+  initialDate?: string;
+  /** Edit this to-do instead of making a new one. */
+  editing?: Todo;
   onClose: () => void;
+  /** Called with the new to-do, or with the saved one when editing. */
   onAdded: (todo: Todo) => void;
+  onDeleted?: (todo: Todo) => void;
 }) {
   const t = useTranslations('todo');
   const locale = useLocale();
   const intl = getLocaleConfig(locale).intl;
   const [entered, setEntered] = useState(false);
-  const [raw, setRaw] = useState('');
+  const [raw, setRaw] = useState(editing?.text ?? '');
   const [dateOverride, setDateOverride] = useState<string | null>(null);
   const [timeOverride, setTimeOverride] = useState<string | null | undefined>(undefined); // undefined = follow what was said
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState(editing?.note ?? '');
   const [photo, setPhoto] = useState<Blob | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   const [pushOn, setPushOn] = useState<boolean | null>(null); // null = still checking
-  const [remindOverride, setRemindOverride] = useState<boolean | undefined>(undefined);
+  const [remindOverride, setRemindOverride] = useState<boolean | undefined>(editing ? editing.remind : undefined);
   const [notifySheet, setNotifySheet] = useState(false);
   const textRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -94,10 +104,12 @@ export default function NewTodoSheet({
   const now = new Date();
   const todayStr = toDateStr(now);
   const tomorrowStr = toDateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
-  const parsed = useMemo(() => parseTodo(raw), [raw]);
-  const date = dateOverride ?? parsed.date ?? todayStr;
-  const time = timeOverride === undefined ? parsed.time ?? DEFAULT_TIME : timeOverride;
-  const understood = dateOverride === null && timeOverride === undefined && (parsed.date || parsed.time);
+  // Editing keeps the words exactly as they are; only a new to-do is read for "tomorrow at 5pm".
+  const parsed = useMemo(() => (editing ? { text: raw, date: null, time: null } : parseTodo(raw)), [raw, editing]);
+  const date = dateOverride ?? parsed.date ?? editing?.due_date ?? initialDate ?? todayStr;
+  const time =
+    timeOverride === undefined ? (editing ? (editing.due_time?.slice(0, 5) ?? null) : (parsed.time ?? DEFAULT_TIME)) : timeOverride;
+  const understood = !editing && dateOverride === null && timeOverride === undefined && (parsed.date || parsed.time);
 
   const dateLabel = (d: string) =>
     d === todayStr
@@ -108,16 +120,28 @@ export default function NewTodoSheet({
 
   // A reminder is only offered for a time the learner actually chose (said it, or set it),
   // never for the 14:00 default, so it never becomes a reminder for everything.
-  const timeIsDefault = timeOverride === undefined && !parsed.time;
+  const timeIsDefault = !editing && timeOverride === undefined && !parsed.time;
   const remind = !!time && pushOn === true && (remindOverride ?? !timeIsDefault);
 
-  const nudge = pickNudge({ streak, ...sessions });
+  const nudge = sessions ? pickNudge({ streak, ...sessions }) : null;
   const canSubmit = parsed.text.trim().length > 0 && !saving;
 
   async function submit() {
     if (!canSubmit) return;
     setSaving(true);
     setError(false);
+    if (editing) {
+      const saved = await updateTodo(userId, editing, {
+        text: parsed.text.trim(),
+        due_date: date,
+        due_time: time || null,
+        note: note.trim() || null,
+        remind,
+      });
+      setSaving(false);
+      if (!saved) return setError(true);
+      return onAdded(saved);
+    }
     const todo = await addTodo(userId, {
       text: parsed.text.trim(),
       due_date: date,
@@ -132,6 +156,16 @@ export default function NewTodoSheet({
       return;
     }
     onAdded(todo);
+  }
+
+  async function deleteIt() {
+    if (!editing || saving) return;
+    setSaving(true);
+    if (await removeTodo(editing)) onDeleted?.(editing);
+    else {
+      setSaving(false);
+      setError(true);
+    }
   }
 
   async function onPhoto(file: File | undefined) {
@@ -161,7 +195,7 @@ export default function NewTodoSheet({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={t('sheetTitle')}
+        aria-label={editing ? t('editTitle') : t('sheetTitle')}
         className="soft-raised fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[94dvh] max-w-xl overflow-y-auto rounded-t-[28px] px-[22px] pb-[max(22px,env(safe-area-inset-bottom))] pt-3 transition-transform duration-300"
         style={{ transform: entered ? 'translateY(0)' : 'translateY(100%)' }}
       >
@@ -169,13 +203,13 @@ export default function NewTodoSheet({
           <span className="h-[4px] w-10 rounded-full bg-line" />
         </div>
         <div className="mb-1 flex items-center justify-between">
-          <h2 className="font-heading text-[20px] font-semibold text-text-primary">{t('sheetTitle')}</h2>
+          <h2 className="font-heading text-[20px] font-semibold text-text-primary">{editing ? t('editTitle') : t('sheetTitle')}</h2>
           <button type="button" onClick={onClose} aria-label={t('close')} className="flex h-9 w-9 items-center justify-center rounded-full text-[22px] leading-none text-text-muted">
             ×
           </button>
         </div>
 
-        {speech.supported && (
+        {speech.supported && !editing && (
           <div className="flex flex-col items-center pb-2 pt-2">
             <button
               type="button"
@@ -229,7 +263,7 @@ export default function NewTodoSheet({
             <input
               type="date"
               value={date}
-              min={todayStr}
+              min={editing && editing.due_date < todayStr ? editing.due_date : todayStr}
               aria-label={t('pickDate')}
               onClick={openDatePicker}
               onChange={(e) => e.target.value && setDateOverride(e.target.value)}
@@ -292,6 +326,8 @@ export default function NewTodoSheet({
           className="neu-pressed mt-4 w-full resize-none rounded-neu-sm px-4 py-3 font-body text-text-primary outline-none"
         />
 
+        {!editing && (
+          <>
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
         {photoPreview ? (
           <div className="mt-3 flex items-center gap-3">
@@ -313,6 +349,9 @@ export default function NewTodoSheet({
           </button>
         )}
 
+          </>
+        )}
+
         {nudge && (
           <p className="mt-3 text-center font-body text-[13px] font-medium text-orange-text">
             {t(nudge.key, { count: nudge.count })}
@@ -326,8 +365,13 @@ export default function NewTodoSheet({
           onClick={submit}
           className="neu-raised-accent mt-3 w-full rounded-full py-4 font-heading text-[14px] font-bold text-black disabled:opacity-50"
         >
-          {saving ? t('saving') : t('submit')}
+          {editing ? (saving ? t('savingChanges') : t('saveChanges')) : saving ? t('saving') : t('submit')}
         </button>
+        {editing && (
+          <button type="button" disabled={saving} onClick={deleteIt} className="mt-2 w-full py-3 font-body text-[13.5px] font-medium text-error disabled:opacity-50">
+            {t('deleteTodo')}
+          </button>
+        )}
       </div>
       {notifySheet && (
         <ReminderSheet

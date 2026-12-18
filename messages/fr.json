@@ -444,7 +444,7 @@
   },
   "calendar": {
     "title": "Vue calendrier",
-    "subtitle": "Touche une date pour voir ce qui est prévu.",
+    "subtitle": "Touche une date pour voir ce qui est prévu, et ajoute-y des choses.",
     "prevMonth": "Mois précédent",
     "nextMonth": "Mois suivant",
     "legendExam": "Jour d'examen",
@@ -454,7 +454,9 @@
     "empty": "Rien de prévu ce jour-là.",
     "examLine": "Examen de {subject}",
     "sessionLine": "{status, select, done {Séance d'étude de {subject} · terminée} missed {Séance d'étude de {subject} · manquée} other {Séance d'étude de {subject}}}",
-    "addSession": "+ Ajouter une séance d'étude"
+    "addSession": "+ Ajouter une séance d'étude",
+    "legendTodo": "Tâche",
+    "addTodo": "+ Ajouter une tâche"
   },
   "sessionComplete": {
     "title": "Beau travail.\nSéance terminée.",
@@ -654,7 +656,12 @@
     "remindNeedsOn": "Active les notifications pour recevoir des rappels",
     "remindTurnOn": "Activer",
     "remindIos": "Ajoute d’abord l’appli à ton écran d’accueil pour recevoir des rappels.",
-    "remindOn": "Le rappel est activé"
+    "remindOn": "Le rappel est activé",
+    "editTitle": "Modifier la tâche",
+    "saveChanges": "Enregistrer",
+    "savingChanges": "Enregistrement…",
+    "deleteTodo": "Supprimer la tâche",
+    "edit": "Modifier {task}"
   },
   "learn": {
     "title": "Apprendre",
