@@ -26,9 +26,18 @@ export interface GateProfile {
  * year (and whenever it is unknown) BEFORE the gated feature loads, then shows the
  * calculator that matches the confirmed level.
  */
-export default function AnnualDetailsGate({ profile }: { profile: GateProfile }) {
+export default function AnnualDetailsGate({
+  profile,
+  requestedKind = null,
+}: {
+  profile: GateProfile;
+  /** Set when the learner picked a specific calculator; otherwise their level decides. */
+  requestedKind?: CalculatorKind | null;
+}) {
   const t = useTranslations('calculator.annual');
-  const [kind, setKind] = useState<CalculatorKind | null>(calculatorFor(profile.studentType, profile.grade));
+  const [kind, setKind] = useState<CalculatorKind | null>(
+    requestedKind ?? calculatorFor(profile.studentType, profile.grade)
+  );
   const [checked, setChecked] = useState(false);
   const [needs, setNeeds] = useState(false);
 
@@ -89,7 +98,7 @@ export default function AnnualDetailsGate({ profile }: { profile: GateProfile })
     } catch {
       // ignore
     }
-    setKind(calculatorFor(type, grade));
+    setKind(requestedKind ?? calculatorFor(type, grade));
     setNeeds(false);
     setSaving(false);
   }

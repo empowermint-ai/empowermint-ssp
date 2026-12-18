@@ -206,7 +206,7 @@ export default function CalendarGrid({
                   isSelected
                     ? 'bg-navy text-white'
                     : isExam
-                      ? 'bg-orange text-black'
+                      ? 'bg-orange text-white'
                       : isToday
                         ? 'border-[1.5px] border-purple text-text-primary'
                         : 'text-text-primary'

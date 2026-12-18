@@ -127,7 +127,7 @@ export default function NewTodoSheet({
 
   function chip(active: boolean) {
     return `rounded-full px-4 py-[9px] font-heading text-[13px] font-bold transition-colors ${
-      active ? 'bg-orange text-black' : 'border border-input-border text-text-primary'
+      active ? 'bg-orange text-white' : 'border border-input-border text-text-primary'
     }`;
   }
 
@@ -164,7 +164,7 @@ export default function NewTodoSheet({
               type="button"
               onClick={speech.listening ? speech.stop : speech.start}
               aria-label={t('speak')}
-              className="relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-orange text-black active:scale-95 transition-transform"
+              className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full nm-accent ${speech.listening ? 'nm-accent-on' : ''} text-black`}
             >
               {speech.listening && <span aria-hidden="true" className="todo-listen absolute inset-0 rounded-full border-2 border-orange" />}
               <MicIcon />

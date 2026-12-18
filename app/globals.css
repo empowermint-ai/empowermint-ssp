@@ -34,6 +34,13 @@
   --shadow-card: 0 2px 14px rgba(20, 20, 20, 0.07);
   --shadow-nav: 0 -2px 14px rgba(20, 20, 20, 0.07);
   --shadow-accent: 0 4px 12px rgba(243, 112, 33, 0.28);
+  /* Neumorphic controls (ticks, mic, tab switchers, + Add buttons ONLY - cards,
+     text and inputs stay flat). A soft highlight top-left, a soft shade bottom-right. */
+  --nm-fill: #F2F2EF;
+  --nm-hi: #FFFFFF;
+  --nm-shade: rgba(120, 120, 105, 0.3);
+  --nm-accent-hi: rgba(255, 200, 160, 0.7);
+  --nm-accent-shade: rgba(170, 70, 5, 0.4);
 
   --color-text-primary: #000000;
   --color-text-body: #1A1A1A;
@@ -91,6 +98,11 @@
     --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
     --shadow-nav: 0 -2px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
     --shadow-accent: 0 4px 12px rgba(243, 112, 33, 0.22);
+    --nm-fill: #212125;
+    --nm-hi: rgba(255, 255, 255, 0.08);
+    --nm-shade: rgba(0, 0, 0, 0.7);
+    --nm-accent-hi: rgba(255, 170, 110, 0.35);
+    --nm-accent-shade: rgba(0, 0, 0, 0.55);
 
     --color-text-primary: #FFFFFF;
     --color-text-body: #E6E6E6;
@@ -207,6 +219,38 @@ h6 {
   .neu-outline-accent {
     background: var(--color-card);
     border: 1px solid var(--color-card-border);
+  }
+}
+
+/* --- Neumorphic controls --------------------------------------------------
+   Raised at rest, sinks in while pressed. Only used on a few touchable controls. */
+@layer utilities {
+  .nm-raised {
+    background: var(--nm-fill);
+    box-shadow: 4px 4px 9px var(--nm-shade), -4px -4px 9px var(--nm-hi);
+    transition: box-shadow 120ms ease-out;
+  }
+  .nm-raised:active:not(:disabled),
+  .nm-pressed {
+    background: var(--nm-fill);
+    box-shadow: inset 3px 3px 7px var(--nm-shade), inset -3px -3px 7px var(--nm-hi);
+  }
+  .nm-raised-sm {
+    background: var(--nm-fill);
+    box-shadow: 2px 2px 5px var(--nm-shade), -2px -2px 5px var(--nm-hi);
+    transition: box-shadow 120ms ease-out, background-color 200ms ease-out;
+  }
+  .nm-tap:active .nm-raised-sm {
+    box-shadow: inset 2px 2px 4px var(--nm-shade), inset -2px -2px 4px var(--nm-hi);
+  }
+  .nm-accent {
+    background: var(--color-orange);
+    box-shadow: 4px 4px 10px var(--nm-accent-shade), -3px -3px 8px var(--nm-accent-hi);
+    transition: box-shadow 120ms ease-out;
+  }
+  .nm-accent:active:not(:disabled),
+  .nm-accent-on {
+    box-shadow: inset 3px 3px 7px var(--nm-accent-shade), inset -3px -3px 7px var(--nm-accent-hi);
   }
 }
 

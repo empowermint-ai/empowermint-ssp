@@ -5,7 +5,7 @@ import { academicYear } from '@/lib/educationLevel';
 
 // All text on this screen is rendered in the browser (the calculator can change
 // its own language), so this page never calls getTranslations().
-export default async function CalculatorPage() {
+export default async function CalculatorPage({ searchParams }: { searchParams: { type?: string } }) {
   const supabase = createSupabaseServerClient();
   const {
     data: { user },
@@ -33,6 +33,7 @@ export default async function CalculatorPage() {
 
   return (
     <AnnualDetailsGate
+      requestedKind={searchParams.type === 'scientific' || searchParams.type === 'financial' ? searchParams.type : null}
       profile={{
         userId: user.id,
         studentType: profile?.student_type ?? null,

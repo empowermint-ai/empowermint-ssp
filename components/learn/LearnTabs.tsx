@@ -60,7 +60,7 @@ export default function LearnTabs({
 
   return (
     <>
-      <div role="tablist" aria-label={t('tabsLabel')} className="mb-5 flex gap-1 rounded-full bg-field p-1">
+      <div role="tablist" aria-label={t('tabsLabel')} className="nm-pressed mb-5 flex gap-1 rounded-full p-1">
         {TABS.map((id, i) => (
           <button
             key={id}
@@ -76,7 +76,7 @@ export default function LearnTabs({
             onClick={() => choose(id)}
             onKeyDown={(e) => onKey(e, i)}
             className={`min-w-0 flex-1 truncate rounded-full px-1 py-[9px] font-heading text-[12px] font-bold transition-colors ${
-              tab === id ? 'bg-orange text-black' : 'text-text-muted'
+              tab === id ? 'nm-accent text-white' : 'text-text-muted'
             }`}
           >
             {labels[id]}
@@ -93,7 +93,12 @@ export default function LearnTabs({
         )}
         {tab === 'book' && <SoonCard title={t('bookSoonTitle')} body={t('bookSoonBody')} />}
         {tab === 'career' && <SoonCard title={t('careerSoonTitle')} body={t('careerSoonBody')} />}
-        {tab === 'calculator' && <CalculatorEntryCard />}
+        {tab === 'calculator' && (
+          <>
+            <CalculatorEntryCard kind="scientific" />
+            <CalculatorEntryCard kind="financial" />
+          </>
+        )}
       </div>
     </>
   );

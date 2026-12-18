@@ -22,11 +22,11 @@ export default function TodoCheck({
       aria-checked={checked}
       aria-label={label}
       onClick={onToggle}
-      className="relative flex h-[44px] w-[44px] flex-shrink-0 items-center justify-center -ml-[10px]"
+      className="nm-tap relative flex h-[44px] w-[44px] flex-shrink-0 items-center justify-center -ml-[10px]"
     >
       <span
         className={`relative flex h-[24px] w-[24px] items-center justify-center rounded-full border-[1.8px] transition-colors duration-200 ${
-          checked ? 'border-done bg-done dark:border-[#3C8F6B]' : 'border-input-border bg-transparent'
+          checked ? 'border-done bg-done dark:border-[#3C8F6B]' : 'nm-raised-sm border-input-border'
         } ${checked && celebrate ? 'todo-pop' : ''}`}
       >
         {checked && (

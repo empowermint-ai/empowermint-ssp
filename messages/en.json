@@ -646,7 +646,6 @@
   "learn": {
     "title": "Learn",
     "subtitle": "Tools to help you get exam-ready.",
-    "calculatorSubtitle": "Scientific or financial, whichever fits your studies.",
     "tabsLabel": "Learn sections",
     "tabExam": "Exam Prep",
     "tabBook": "Book",
@@ -655,7 +654,9 @@
     "bookSoonTitle": "Learner Plus is on its way",
     "bookSoonBody": "A book to grow your mindset and your marks, plus new chapters every term. We will let you know the moment it opens.",
     "careerSoonTitle": "Career explorer is coming",
-    "careerSoonBody": "Find out what you could become, and what it takes to get there."
+    "careerSoonBody": "Find out what you could become, and what it takes to get there.",
+    "scientificSubtitle": "Maths and science: trig, logs, powers and more.",
+    "financialSubtitle": "Loans, savings, NPV and IRR for your commerce studies."
   },
   "profile": {
     "title": "Profile",

@@ -255,12 +255,12 @@ export default function ManageSubjectsForm({
 
   return (
     <div className="flex flex-col flex-1 mt-6">
-      <div className="neu-pressed flex rounded-neu-sm p-[4px] mb-5">
+      <div className="nm-pressed flex rounded-neu-sm p-[4px] mb-5">
         <button
           type="button"
           onClick={() => setTab('subjects')}
           className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
-            tab === 'subjects' ? 'neu-raised-accent text-black' : 'text-text-muted'
+            tab === 'subjects' ? 'nm-accent text-white' : 'text-text-muted'
           }`}
         >
           {t('tabSubjects')}
@@ -269,7 +269,7 @@ export default function ManageSubjectsForm({
           type="button"
           onClick={() => setTab('ranking')}
           className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
-            tab === 'ranking' ? 'neu-raised-accent text-black' : 'text-text-muted'
+            tab === 'ranking' ? 'nm-accent text-white' : 'text-text-muted'
           }`}
         >
           {t('tabRanking')}
@@ -278,7 +278,7 @@ export default function ManageSubjectsForm({
           type="button"
           onClick={() => setTab('dates')}
           className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
-            tab === 'dates' ? 'neu-raised-accent text-black' : 'text-text-muted'
+            tab === 'dates' ? 'nm-accent text-white' : 'text-text-muted'
           }`}
         >
           {t('tabDates')}
@@ -405,7 +405,7 @@ export default function ManageSubjectsForm({
                       disabled={savingId === subject.id}
                       onClick={() => handleRankChange(subject.id, score)}
                       className={`w-5 h-5 rounded-full flex items-center justify-center font-heading font-bold text-[10px] disabled:opacity-50 ${
-                        selected ? 'neu-pressed-accent-sm text-black' : 'neu-raised text-text-primary'
+                        selected ? 'neu-pressed-accent-sm text-white' : 'neu-raised text-text-primary'
                       }`}
                       aria-label={t('scoreAria', { subject: subjectLabel(subject.subject_name), score })}
                     >

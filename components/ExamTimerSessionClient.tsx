@@ -396,7 +396,7 @@ export default function ExamTimerSessionClient({
               onClick={() => handleFeedback('up')}
               aria-label={t('session.thumbsUp')}
               className={`flex items-center justify-center w-[60px] h-[60px] rounded-full transition-all disabled:opacity-40 ${
-                feedback === 'up' ? 'neu-pressed-accent text-black' : 'neu-raised text-text-primary'
+                feedback === 'up' ? 'neu-pressed-accent text-white' : 'neu-raised text-text-primary'
               }`}
             >
               <ThumbsUpIcon />
@@ -407,7 +407,7 @@ export default function ExamTimerSessionClient({
               onClick={() => handleFeedback('down')}
               aria-label={t('session.thumbsDown')}
               className={`flex items-center justify-center w-[60px] h-[60px] rounded-full transition-all disabled:opacity-40 ${
-                feedback === 'down' ? 'neu-pressed-accent text-black' : 'neu-raised text-text-primary'
+                feedback === 'down' ? 'neu-pressed-accent text-white' : 'neu-raised text-text-primary'
               }`}
             >
               <ThumbsDownIcon />

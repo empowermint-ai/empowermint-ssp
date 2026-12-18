@@ -280,7 +280,7 @@ export default function TodayPlanClient({
               onClick={() => setPicking((v) => !v)}
               aria-expanded={picking}
               aria-label={t('addAnother')}
-              className="rounded-full px-3 py-2 font-heading text-[14px] font-bold text-orange-text"
+              className="nm-raised rounded-full px-4 py-2 font-heading text-[14px] font-bold text-orange-text"
             >
               {t('addShort')}
             </button>

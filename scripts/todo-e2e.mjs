@@ -26,7 +26,7 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     await login(page, base, acct);
     await page.goto(`${base}/dashboard`, { waitUntil: 'networkidle' });
-    await page.getByRole('heading', { name: 'To-do' }).waitFor();
+    await page.getByRole('heading', { name: 'To Do List' }).waitFor();
     await page.screenshot({ path: `${out}/${scheme}-1-empty.png`, fullPage: true });
 
     await page.getByRole('button', { name: 'Add a to-do' }).click();

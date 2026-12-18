@@ -82,7 +82,7 @@ export default function LanguageSheet({
                 }}
                 className={`flex min-h-[56px] w-full flex-shrink-0 snap-center items-center justify-between gap-3 rounded-[18px] px-5 text-start font-body text-[16px] ${
                   selected
-                    ? 'soft-pressed-accent font-bold text-black'
+                    ? 'soft-pressed-accent font-bold text-white'
                     : 'soft-raised font-medium text-text-primary'
                 }`}
               >
