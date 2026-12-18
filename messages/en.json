@@ -300,7 +300,8 @@
     "summaryDone": "All {total} sessions done. Well played.",
     "summaryExamsDone": "All exams done. Tap to add your next dates",
     "summaryNeedDates": "Some exams are finished. Tap to add new dates",
-    "summaryNone": "No sessions today"
+    "summaryNone": "No sessions today",
+    "addShort": "+ Add"
   },
   "share": {
     "share": "Share",

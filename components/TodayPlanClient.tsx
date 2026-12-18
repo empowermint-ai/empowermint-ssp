@@ -251,28 +251,57 @@ export default function TodayPlanClient({
       <CalculatorNotice grade={grade} />
 
       <section className="neu-raised neu-plan-card mt-4 rounded-neu-md px-[16px] py-[14px]">
-        <button
-          type="button"
-          onClick={() => setPlanOpen((v) => !v)}
-          aria-expanded={planOpen}
-          aria-controls="today-plan-body"
-          className="flex w-full items-center justify-between gap-3 text-start"
-        >
-          <span className="min-w-0">
-            <span className="block font-heading text-[16px] font-bold text-text-primary">{t('cardTitle')}</span>
-            <span className="mt-[2px] block truncate font-body text-[12px] text-text-muted">{summaryLine}</span>
-          </span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 12 12"
-            fill="none"
-            aria-hidden="true"
-            className={`flex-shrink-0 text-text-muted transition-transform duration-200 ${planOpen ? 'rotate-180' : ''}`}
+        <div className="flex items-start justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setPlanOpen((v) => !v)}
+            aria-expanded={planOpen}
+            aria-controls="today-plan-body"
+            className="flex min-w-0 flex-1 items-center gap-3 text-start"
           >
-            <path d="M2 4.2L6 8l4-3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
+            <span className="min-w-0">
+              <span className="block font-heading text-[22px] font-bold tracking-[-0.02em] text-text-primary">{t('cardTitle')}</span>
+              <span className="block truncate font-body text-[11.5px] text-text-muted">{summaryLine}</span>
+            </span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 12 12"
+              fill="none"
+              aria-hidden="true"
+              className={`flex-shrink-0 text-text-muted transition-transform duration-200 ${planOpen ? 'rotate-180' : ''}`}
+            >
+              <path d="M2 4.2L6 8l4-3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          {initialAvailable.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setPicking((v) => !v)}
+              aria-expanded={picking}
+              aria-label={t('addAnother')}
+              className="rounded-full px-3 py-2 font-heading text-[14px] font-bold text-orange-text"
+            >
+              {t('addShort')}
+            </button>
+          )}
+        </div>
+
+        {picking && initialAvailable.length > 0 && (
+          <div className="todo-in mt-3 flex flex-wrap gap-[8px]">
+            {initialAvailable.map((subject) => (
+              <button
+                key={subject.id}
+                type="button"
+                disabled={adding}
+                onClick={() => handleAddSession(subject)}
+                className="font-body text-xs rounded-[8px] px-[10px] py-[7px] bg-orange/10 text-orange-text disabled:opacity-50"
+              >
+                {subjectLabel(subject.subject_name)}
+              </button>
+            ))}
+          </div>
+        )}
 
         {sessions.length > 0 && <ProgressStrip completedFlags={sessions.map((x) => x.completed)} />}
 
@@ -466,34 +495,6 @@ export default function TodayPlanClient({
           </div>
         )}
       </div>
-
-      {initialAvailable.length > 0 && (
-        <>
-          {picking ? (
-            <div className="flex flex-wrap gap-[8px] mb-4">
-              {initialAvailable.map((subject) => (
-                <button
-                  key={subject.id}
-                  type="button"
-                  disabled={adding}
-                  onClick={() => handleAddSession(subject)}
-                  className="font-body text-xs rounded-[8px] px-[10px] py-[7px] bg-orange/10 text-orange-text disabled:opacity-50"
-                >
-                  {subjectLabel(subject.subject_name)}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setPicking(true)}
-              className="font-body text-sm text-orange-text font-medium text-center mb-4"
-            >
-              {t('addAnother')}
-            </button>
-          )}
-        </>
-      )}
 
           </div>
         )}
