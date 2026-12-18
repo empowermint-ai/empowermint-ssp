@@ -37,6 +37,28 @@ function weekdayLabels(intlTag: string): string[] {
   );
 }
 
+/**
+ * The round marker at the start of every row in the day panel. Exams, study sessions and
+ * to-dos all use the same 24px circle, so the rows line up and read as one list.
+ */
+function RowMarker({ kind }: { kind: 'exam' | 'planned' | 'done' | 'missed' }) {
+  const ring = kind === 'exam' ? 'border-orange' : kind === 'missed' ? 'border-red-600' : kind === 'done' ? 'border-done bg-done dark:border-[#3C8F6B]' : 'border-teal';
+  const dot = kind === 'exam' ? 'bg-orange' : kind === 'missed' ? 'bg-red-600' : 'bg-teal';
+  return (
+    <span className="flex h-[44px] w-[34px] flex-shrink-0 items-center" aria-hidden="true">
+      <span className={`flex h-[24px] w-[24px] items-center justify-center rounded-full border-[1.8px] ${ring}`}>
+        {kind === 'done' ? (
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7.5L5.8 10.2L11 3.8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        ) : (
+          <span className={`h-[8px] w-[8px] rounded-full ${dot}`} />
+        )}
+      </span>
+    </span>
+  );
+}
+
 export default function CalendarGrid({
   exams,
   sessions: initialSessions,
@@ -296,11 +318,11 @@ export default function CalendarGrid({
         {(!selected || (selected.exams.length === 0 && selected.sessions.length === 0)) && selectedTodos.length === 0 ? (
           <p className="font-body text-[12px] text-text-muted mb-2">{t('empty')}</p>
         ) : (
-          <div className="space-y-2 mb-2">
+          <div className="mb-1">
             {selected?.exams.map((name, i) => (
-              <div key={`exam-${i}`} className="flex items-center gap-2">
-                <span className="w-[8px] h-[8px] rounded-full bg-orange flex-shrink-0" />
-                <span className="font-body text-[13px] text-text-primary">
+              <div key={`exam-${i}`} className="flex items-center gap-1">
+                <RowMarker kind="exam" />
+                <span className="min-w-0 flex-1 font-body text-[13px] text-text-primary">
                   {t('examLine', { subject: subjectLabel(name) })}
                 </span>
               </div>
@@ -308,13 +330,9 @@ export default function CalendarGrid({
             {selected?.sessions.map((s, i) => {
               const missed = !s.completed && s.date < todayStr;
               return (
-                <div key={`session-${i}`} className="flex items-center gap-2">
-                  <span
-                    className={`w-[8px] h-[8px] rounded-full flex-shrink-0 ${
-                      missed ? 'bg-red-600' : 'bg-teal'
-                    }`}
-                  />
-                  <span className="font-body text-[13px] text-text-primary">
+                <div key={`session-${i}`} className="flex items-center gap-1">
+                  <RowMarker kind={s.completed ? 'done' : missed ? 'missed' : 'planned'} />
+                  <span className="min-w-0 flex-1 font-body text-[13px] text-text-primary">
                     {t('sessionLine', {
                       subject: subjectLabel(s.subject_name),
                       status: s.completed ? 'done' : missed ? 'missed' : 'planned',
