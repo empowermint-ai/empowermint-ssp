@@ -35,6 +35,7 @@ export default function TodoCard({
   const { show } = useToast();
   const [todos, setTodos] = useState<Todo[] | null>(null);
   const [streak, setStreak] = useState(0);
+  const [editing, setEditing] = useState<Todo | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [celebrating, setCelebrating] = useState<Set<string>>(new Set());
@@ -203,6 +204,18 @@ export default function TodoCard({
                 {!todo.completed && (
                   <button
                     type="button"
+                    onClick={() => setEditing(todo)}
+                    aria-label={t('edit', { task: todo.text })}
+                    className="flex h-[36px] w-[32px] flex-shrink-0 items-center justify-center text-text-muted"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17l-1 3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                )}
+                {!todo.completed && (
+                  <button
+                    type="button"
                     onClick={() => remove(todo)}
                     aria-label={t('remove', { task: todo.text })}
                     className="flex h-[36px] w-[30px] flex-shrink-0 items-center justify-center text-text-muted"
@@ -231,6 +244,23 @@ export default function TodoCard({
         <button type="button" onClick={() => setShowAll((v) => !v)} className="mt-1 w-full py-2 font-body text-[12.5px] font-medium text-text-muted">
           {showAll ? t('showLess') : t('showAll', { count: ordered.length })}
         </button>
+      )}
+
+      {editing && (
+        <NewTodoSheet
+          userId={userId}
+          editing={editing}
+          onClose={() => setEditing(null)}
+          onAdded={(saved) => {
+            setTodos((prev) => (prev ?? []).map((x) => (x.id === saved.id ? saved : x)));
+            setEditing(null);
+          }}
+          onDeleted={(gone) => {
+            setTodos((prev) => (prev ?? []).filter((x) => x.id !== gone.id));
+            setEditing(null);
+            setOpenRow(null);
+          }}
+        />
       )}
 
       {sheetOpen && (
