@@ -9,6 +9,7 @@ import { PRESET_SUBJECTS, foldForSearch } from '@/lib/i18n/subjects';
 import { useSubjectLabel } from '@/lib/i18n/useSubjectLabel';
 import { openDatePicker } from '@/lib/openDatePicker';
 import { useSwipeTabs } from '@/lib/useSwipeTabs';
+import SegmentedTabs from '@/components/SegmentedTabs';
 
 const MANAGE_TABS = ['subjects', 'ranking', 'dates'] as const;
 
@@ -259,35 +260,18 @@ export default function ManageSubjectsForm({
 
   return (
     <div {...swipeBind} className="flex flex-col flex-1 mt-6">
-      <div className="nm-pressed flex rounded-neu-sm p-[4px] mb-5">
-        <button
-          type="button"
-          onClick={() => chooseTab('subjects')}
-          className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
-            tab === 'subjects' ? 'nm-accent text-white' : 'text-text-muted'
-          }`}
-        >
-          {t('tabSubjects')}
-        </button>
-        <button
-          type="button"
-          onClick={() => chooseTab('ranking')}
-          className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
-            tab === 'ranking' ? 'nm-accent text-white' : 'text-text-muted'
-          }`}
-        >
-          {t('tabRanking')}
-        </button>
-        <button
-          type="button"
-          onClick={() => chooseTab('dates')}
-          className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
-            tab === 'dates' ? 'nm-accent text-white' : 'text-text-muted'
-          }`}
-        >
-          {t('tabDates')}
-        </button>
-      </div>
+      <SegmentedTabs
+        tabs={[
+          { id: 'subjects', label: t('tabSubjects') },
+          { id: 'ranking', label: t('tabRanking') },
+          { id: 'dates', label: t('tabDates') },
+        ]}
+        value={tab}
+        onSelect={chooseTab}
+        rounded="rounded-neu-sm"
+        textSize="text-[11.5px]"
+        className="mb-5"
+      />
 
       {error && <p className="text-red-600 text-xs text-center mb-3">{error}</p>}
 

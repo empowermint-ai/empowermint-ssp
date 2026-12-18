@@ -494,3 +494,15 @@ html[lang='af'] h3 {
 [dir='rtl'] .tab-slide-next { animation-name: tab-slide-prev; }
 [dir='rtl'] .tab-slide-prev { animation-name: tab-slide-next; }
 @media (prefers-reduced-motion: reduce) { .tab-slide-next, .tab-slide-prev { animation: none; } }
+
+/* The orange pill behind the selected option of SegmentedTabs; it glides between options. */
+.seg-pill {
+  top: 4px;
+  bottom: 4px;
+  inset-inline-start: 4px;
+  width: calc((100% - 8px) / var(--n));
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[dir='rtl'] .seg-pill { transform: translateX(calc(var(--i) * -100%)); }
+@media (prefers-reduced-motion: reduce) { .seg-pill { transition: none; } }

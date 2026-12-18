@@ -2,8 +2,8 @@
 
 import { useCallback, useRef, useState } from 'react';
 
-const MIN_DISTANCE = 48; // px the finger must travel sideways
-const DIRECTION_BIAS = 1.6; // sideways must clearly beat up/down, so scrolling never switches tabs
+const MIN_DISTANCE = 40; // px the finger must travel sideways
+const DIRECTION_BIAS = 1.3; // sideways must clearly beat up/down, so scrolling never switches tabs
 const MAX_MS = 900;
 
 /** True if the touch began somewhere a sideways drag already means something. */
