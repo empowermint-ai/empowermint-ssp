@@ -21,6 +21,7 @@ const config: Config = {
         line: "var(--color-line)",
         orange: "var(--color-orange)",
         "orange-text": "var(--color-orange-text)",
+        done: "var(--color-done)",
         teal: "var(--color-teal)",
         "teal-tint": "var(--color-teal-tint)",
         navy: "var(--color-navy)",

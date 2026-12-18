@@ -295,7 +295,7 @@
     "addDate": "+ Add date",
     "updateRanking": "Want to update your subject ranking too? Manage my planner",
     "addAnother": "+ Add another session",
-    "cardTitle": "Today's plan",
+    "cardTitle": "Your Study Plan",
     "summaryNext": "{done} of {total} done · Next: {subject}",
     "summaryDone": "All {total} sessions done. Well played.",
     "summaryExamsDone": "All exams done. Tap to add your next dates",
@@ -586,7 +586,7 @@
     "offToast": "Daily reminder turned off"
   },
   "todo": {
-    "title": "To-do",
+    "title": "To Do List",
     "add": "+ Add",
     "addAria": "Add a to-do",
     "emptyTitle": "Nothing on your list yet",
@@ -604,7 +604,7 @@
     "remove": "Remove {task}",
     "removed": "Removed.",
     "photo": "Photo",
-    "sheetTitle": "New to-do",
+    "sheetTitle": "Let's do this",
     "speak": "Tap to speak your to-do",
     "listening": "Listening… take your time",
     "micBlocked": "The microphone is blocked. No problem, just type it below.",

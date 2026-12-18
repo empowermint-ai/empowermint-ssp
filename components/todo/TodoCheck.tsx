@@ -26,7 +26,7 @@ export default function TodoCheck({
     >
       <span
         className={`relative flex h-[24px] w-[24px] items-center justify-center rounded-full border-[1.8px] transition-colors duration-200 ${
-          checked ? 'border-orange bg-orange' : 'border-input-border bg-transparent'
+          checked ? 'border-done bg-done dark:border-[#3C8F6B]' : 'border-input-border bg-transparent'
         } ${checked && celebrate ? 'todo-pop' : ''}`}
       >
         {checked && (
@@ -38,7 +38,7 @@ export default function TodoCheck({
             aria-hidden="true"
             className={celebrate ? 'todo-check' : ''}
           >
-            <path d="M3 7.5L5.8 10.2L11 3.8" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M3 7.5L5.8 10.2L11 3.8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )}
         {checked && celebrate && (

@@ -339,7 +339,7 @@ export default function TodayPlanClient({
               <span
                 aria-hidden="true"
                 className={`flex items-center justify-center w-[30px] h-[30px] rounded-full flex-shrink-0 ${
-                  session.completed ? 'bg-teal' : 'bg-orange'
+                  session.completed ? 'bg-done ring-1 ring-transparent dark:ring-[#3C8F6B]' : 'bg-orange'
                 }`}
               >
                 {session.completed ? (
@@ -384,7 +384,7 @@ export default function TodayPlanClient({
                     onClick={() => handleToggleTopicCompleted(session)}
                     aria-label={session.topic_completed ? t('markNotDone') : t('markDone')}
                     className={`flex items-center justify-center w-[18px] h-[18px] rounded-[5px] border-[1.5px] flex-shrink-0 ${
-                      session.topic_completed ? 'bg-teal border-teal' : 'border-card-border'
+                      session.topic_completed ? 'bg-done border-done dark:border-[#3C8F6B]' : 'border-card-border'
                     }`}
                   >
                     {session.topic_completed && (

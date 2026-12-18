@@ -44,6 +44,8 @@
      not for small text. Use this darker shade for small orange text instead. */
   --color-orange-text: #C2540A;
 
+  /* Deep green for finished things: the tick on a completed to-do or session. */
+  --color-done: #003D20;
   --color-teal: #0A7968;
   --color-teal-tint: #E7F2F0;
   --color-navy: #163460;

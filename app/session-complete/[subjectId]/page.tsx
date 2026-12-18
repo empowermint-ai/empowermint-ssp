@@ -73,7 +73,7 @@ export default async function SessionCompletePage({
         <NavArrows />
       </div>
 
-      <div className="w-[54px] h-[54px] rounded-full bg-teal flex items-center justify-center mt-[6px] mb-[18px]">
+      <div className="w-[54px] h-[54px] rounded-full bg-done ring-1 ring-transparent dark:ring-[#3C8F6B] flex items-center justify-center mt-[6px] mb-[18px]">
         <span className="font-heading font-bold text-[24px] text-white">✓</span>
       </div>
 

@@ -13,7 +13,7 @@ const DEFAULT_TIME = '14:00';
 
 function MicIcon() {
   return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" strokeWidth="1.8" />
       <path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
@@ -164,7 +164,7 @@ export default function NewTodoSheet({
               type="button"
               onClick={speech.listening ? speech.stop : speech.start}
               aria-label={t('speak')}
-              className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-orange text-black active:scale-95 transition-transform"
+              className="relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-orange text-black active:scale-95 transition-transform"
             >
               {speech.listening && <span aria-hidden="true" className="todo-listen absolute inset-0 rounded-full border-2 border-orange" />}
               <MicIcon />
