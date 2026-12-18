@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import ExamTimerEntryCard from '@/components/ExamTimerEntryCard';
 import PastExamPapersCard from '@/components/PastExamPapersCard';
 import CalculatorEntryCard from '@/components/CalculatorEntryCard';
+import { useSwipeTabs } from '@/lib/useSwipeTabs';
 
 const TABS = ['exam', 'book', 'career', 'calculator'] as const;
 type Tab = (typeof TABS)[number];
@@ -36,10 +37,10 @@ export default function LearnTabs({
   const [tab, setTab] = useState<Tab>(isTab(initialTab) ? initialTab : 'exam');
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  function choose(next: Tab) {
+  const { select: choose, bind, slide } = useSwipeTabs(TABS, tab, (next) => {
     setTab(next);
     window.history.replaceState(null, '', `/learn?tab=${next}`);
-  }
+  });
 
   // Arrow keys move between tabs, as a tablist should.
   function onKey(event: React.KeyboardEvent, index: number) {
@@ -59,7 +60,8 @@ export default function LearnTabs({
   };
 
   return (
-    <>
+    // The whole page area listens, so a swipe works from anywhere, not only on the tab bar.
+    <div {...bind} className="min-h-[60vh]">
       <div role="tablist" aria-label={t('tabsLabel')} className="nm-pressed mb-5 flex gap-1 rounded-full p-1">
         {TABS.map((id, i) => (
           <button
@@ -84,7 +86,7 @@ export default function LearnTabs({
         ))}
       </div>
 
-      <div id="learn-panel" role="tabpanel" aria-labelledby={`learn-tab-${tab}`}>
+      <div key={tab} id="learn-panel" role="tabpanel" aria-labelledby={`learn-tab-${tab}`} className={slide}>
         {tab === 'exam' && (
           <>
             <ExamTimerEntryCard />
@@ -100,6 +102,6 @@ export default function LearnTabs({
           </>
         )}
       </div>
-    </>
+    </div>
   );
 }

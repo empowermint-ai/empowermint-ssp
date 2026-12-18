@@ -8,6 +8,9 @@ import { useIntlTag } from '@/lib/i18n/intl';
 import { PRESET_SUBJECTS, foldForSearch } from '@/lib/i18n/subjects';
 import { useSubjectLabel } from '@/lib/i18n/useSubjectLabel';
 import { openDatePicker } from '@/lib/openDatePicker';
+import { useSwipeTabs } from '@/lib/useSwipeTabs';
+
+const MANAGE_TABS = ['subjects', 'ranking', 'dates'] as const;
 
 interface ExamDate {
   id: string;
@@ -41,6 +44,7 @@ export default function ManageSubjectsForm({
   const intlTag = useIntlTag();
   const subjectLabel = useSubjectLabel();
   const [tab, setTab] = useState<'subjects' | 'ranking' | 'dates'>('ranking');
+  const { select: chooseTab, bind: swipeBind, slide: tabSlide } = useSwipeTabs(MANAGE_TABS, tab, setTab);
   const [subjects, setSubjects] = useState(
     initialSubjects.map((s) => ({ ...s, exam_dates: sortDates(s.exam_dates) }))
   );
@@ -254,11 +258,11 @@ export default function ManageSubjectsForm({
   }
 
   return (
-    <div className="flex flex-col flex-1 mt-6">
+    <div {...swipeBind} className="flex flex-col flex-1 mt-6">
       <div className="nm-pressed flex rounded-neu-sm p-[4px] mb-5">
         <button
           type="button"
-          onClick={() => setTab('subjects')}
+          onClick={() => chooseTab('subjects')}
           className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
             tab === 'subjects' ? 'nm-accent text-white' : 'text-text-muted'
           }`}
@@ -267,7 +271,7 @@ export default function ManageSubjectsForm({
         </button>
         <button
           type="button"
-          onClick={() => setTab('ranking')}
+          onClick={() => chooseTab('ranking')}
           className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
             tab === 'ranking' ? 'nm-accent text-white' : 'text-text-muted'
           }`}
@@ -276,7 +280,7 @@ export default function ManageSubjectsForm({
         </button>
         <button
           type="button"
-          onClick={() => setTab('dates')}
+          onClick={() => chooseTab('dates')}
           className={`flex-1 font-heading font-bold text-[11.5px] rounded-neu-sm py-[9px] transition-all ${
             tab === 'dates' ? 'nm-accent text-white' : 'text-text-muted'
           }`}
@@ -288,7 +292,7 @@ export default function ManageSubjectsForm({
       {error && <p className="text-red-600 text-xs text-center mb-3">{error}</p>}
 
       {tab === 'subjects' && (
-        <div>
+        <div key="subjects" className={tabSlide}>
           <div className="relative">
             <label className="block font-heading font-bold text-[10.5px] uppercase tracking-[0.6px] text-text-muted mb-1.5">
               {t('addSubjectLabel')}
@@ -383,7 +387,7 @@ export default function ManageSubjectsForm({
       )}
 
       {tab === 'ranking' && (
-        <div>
+        <div key="ranking" className={tabSlide}>
           <p className="font-body text-[10px] text-text-muted mb-[14px]">
             {t('scale')}
           </p>
@@ -420,7 +424,7 @@ export default function ManageSubjectsForm({
       )}
 
       {tab === 'dates' && (
-        <div>
+        <div key="dates" className={tabSlide}>
           {subjects.map((subject) => (
             <div
               key={subject.id}
