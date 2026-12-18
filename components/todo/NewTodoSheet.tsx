@@ -209,24 +209,6 @@ export default function NewTodoSheet({
           </button>
         </div>
 
-        {speech.supported && !editing && (
-          <div className="flex flex-col items-center pb-2 pt-2">
-            <button
-              type="button"
-              onClick={speech.listening ? speech.stop : speech.start}
-              aria-label={t('speak')}
-              className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full nm-accent ${speech.listening ? 'nm-accent-on' : ''} text-white`}
-            >
-              {speech.listening && <span aria-hidden="true" className="todo-listen absolute inset-0 rounded-full border-2 border-orange" />}
-              <MicIcon />
-            </button>
-            <p className="mt-2 font-body text-[13px] font-medium text-text-body" role="status">
-              {speech.listening ? t('listening') : t('speak')}
-            </p>
-            {micMessage && <p className="mt-1 text-center font-body text-[12.5px] text-text-muted">{micMessage}</p>}
-          </div>
-        )}
-
         <label className="mt-2 block">
           <span className="sr-only">{t('textLabel')}</span>
           <input
@@ -329,8 +311,10 @@ export default function NewTodoSheet({
         {!editing && (
           <>
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
+        <div className="mt-3 flex items-center gap-3">
+        <div className="min-w-0 flex-1">
         {photoPreview ? (
-          <div className="mt-3 flex items-center gap-3">
+          <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photoPreview} alt="" className="h-[52px] w-[52px] rounded-[12px] object-cover" />
             <span className="font-body text-[13px] text-text-body">{t('photoAdded')}</span>
@@ -343,11 +327,27 @@ export default function NewTodoSheet({
             </button>
           </div>
         ) : (
-          <button type="button" onClick={() => fileRef.current?.click()} className="mt-3 flex items-center gap-2 py-2 font-body text-[13.5px] font-medium text-text-body">
+          <button type="button" onClick={() => fileRef.current?.click()} className="flex items-center gap-2 py-2 font-body text-[13.5px] font-medium text-text-body">
             <CameraIcon />
             {t('attach')}
           </button>
         )}
+        </div>
+        {speech.supported && (
+          <button
+            type="button"
+            onClick={speech.listening ? speech.stop : speech.start}
+            aria-label={t('speak')}
+            className={`relative flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full nm-accent ${speech.listening ? 'nm-accent-on' : ''} text-white`}
+          >
+            {speech.listening && <span aria-hidden="true" className="todo-listen absolute inset-0 rounded-full border-2 border-orange" />}
+            <MicIcon />
+          </button>
+        )}
+        </div>
+        <p className="mt-1 text-center font-body text-[13px] font-medium text-text-body empty:hidden" role="status">
+          {speech.listening ? t('listening') : micMessage}
+        </p>
 
           </>
         )}
