@@ -456,7 +456,8 @@
     "sessionLine": "{status, select, done {{subject} अध्ययन सत्र · पूरा} missed {{subject} अध्ययन सत्र · छूटा} other {{subject} अध्ययन सत्र}}",
     "addSession": "+ अध्ययन सत्र जोड़ें",
     "legendTodo": "काम",
-    "addTodo": "+ काम जोड़ें"
+    "addTodo": "+ काम जोड़ें",
+    "startSession": "{subject} की पढ़ाई का सत्र शुरू करें"
   },
   "sessionComplete": {
     "title": "शाबाश।\nसत्र पूरा हुआ।",

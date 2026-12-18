@@ -456,7 +456,8 @@
     "sessionLine": "{status, select, done {Sessão de estudo de {subject} · concluída} missed {Sessão de estudo de {subject} · falhada} other {Sessão de estudo de {subject}}}",
     "addSession": "+ Adicionar uma sessão de estudo",
     "legendTodo": "Tarefa",
-    "addTodo": "+ Adicionar uma tarefa"
+    "addTodo": "+ Adicionar uma tarefa",
+    "startSession": "Iniciar a sessão de estudo de {subject}"
   },
   "sessionComplete": {
     "title": "Bom trabalho.\nSessão concluída.",

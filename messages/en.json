@@ -456,7 +456,8 @@
     "sessionLine": "{status, select, done {{subject} study session · done} missed {{subject} study session · missed} other {{subject} study session}}",
     "addSession": "+ Add a study session",
     "legendTodo": "To-do",
-    "addTodo": "+ Add a to-do"
+    "addTodo": "+ Add a to-do",
+    "startSession": "Start {subject} study session"
   },
   "sessionComplete": {
     "title": "Nice work.\nSession complete.",

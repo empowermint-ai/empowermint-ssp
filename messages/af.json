@@ -456,7 +456,8 @@
     "sessionLine": "{status, select, done {Studiesessie: {subject} · klaar} missed {Studiesessie: {subject} · gemis} other {Studiesessie: {subject}}}",
     "addSession": "+ Voeg 'n studiesessie by",
     "legendTodo": "Taak",
-    "addTodo": "+ Voeg ’n taak by"
+    "addTodo": "+ Voeg ’n taak by",
+    "startSession": "Begin {subject}-studiesessie"
   },
   "sessionComplete": {
     "title": "Mooi so.\nSessie voltooi.",

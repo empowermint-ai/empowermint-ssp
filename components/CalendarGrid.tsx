@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useIntlTag } from '@/lib/i18n/intl';
 import { useSubjectLabel } from '@/lib/i18n/useSubjectLabel';
 import { useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 import { toDateStr } from '@/lib/todo/parseTodo';
 import { removeTodo, setTodoCompleted, type Todo } from '@/lib/todo/todos';
@@ -41,20 +42,43 @@ function weekdayLabels(intlTag: string): string[] {
  * The round marker at the start of every row in the day panel. Exams, study sessions and
  * to-dos all use the same 24px circle, so the rows line up and read as one list.
  */
-function RowMarker({ kind }: { kind: 'exam' | 'planned' | 'done' | 'missed' }) {
+function RowMarker({
+  kind,
+  onStart,
+  startLabel,
+}: {
+  kind: 'exam' | 'planned' | 'done' | 'missed';
+  /** Today's unfinished session: the circle becomes a Start button that opens the study timer. */
+  onStart?: () => void;
+  startLabel?: string;
+}) {
   const ring = kind === 'exam' ? 'border-orange' : kind === 'missed' ? 'border-red-600' : kind === 'done' ? 'border-done bg-done dark:border-[#3C8F6B]' : 'border-teal';
   const dot = kind === 'exam' ? 'bg-orange' : kind === 'missed' ? 'bg-red-600' : 'bg-teal';
-  return (
-    <span className="flex h-[44px] w-[34px] flex-shrink-0 items-center" aria-hidden="true">
+  const circle = (
       <span className={`flex h-[24px] w-[24px] items-center justify-center rounded-full border-[1.8px] ${ring}`}>
         {kind === 'done' ? (
           <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
             <path d="M3 7.5L5.8 10.2L11 3.8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
+        ) : onStart ? (
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="ms-[1px] rtl:-scale-x-100">
+            <path d="M2 1.2L10.5 6L2 10.8V1.2Z" fill="currentColor" className="text-teal" />
+          </svg>
         ) : (
           <span className={`h-[8px] w-[8px] rounded-full ${dot}`} />
         )}
       </span>
+  );
+  if (onStart) {
+    return (
+      <button type="button" onClick={onStart} aria-label={startLabel} className="nm-tap -ms-[0px] flex h-[44px] w-[34px] flex-shrink-0 items-center">
+        {circle}
+      </button>
+    );
+  }
+  return (
+    <span className="flex h-[44px] w-[34px] flex-shrink-0 items-center" aria-hidden="true">
+      {circle}
     </span>
   );
 }
@@ -74,6 +98,7 @@ export default function CalendarGrid({
 }) {
   const t = useTranslations('calendar');
   const tTodo = useTranslations('todo');
+  const router = useRouter();
   const intlTag = useIntlTag();
   const subjectLabel = useSubjectLabel();
   const todayStr = toDateStr(new Date()); // the learner's own today, not UTC's
@@ -331,7 +356,11 @@ export default function CalendarGrid({
               const missed = !s.completed && s.date < todayStr;
               return (
                 <div key={`session-${i}`} className="flex items-center gap-1">
-                  <RowMarker kind={s.completed ? 'done' : missed ? 'missed' : 'planned'} />
+                  <RowMarker
+                    kind={s.completed ? 'done' : missed ? 'missed' : 'planned'}
+                    onStart={!s.completed && s.date === todayStr ? () => router.push(`/timer/${s.id}`) : undefined}
+                    startLabel={t('startSession', { subject: subjectLabel(s.subject_name) })}
+                  />
                   <span className="min-w-0 flex-1 font-body text-[13px] text-text-primary">
                     {t('sessionLine', {
                       subject: subjectLabel(s.subject_name),

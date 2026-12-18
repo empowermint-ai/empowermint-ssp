@@ -456,7 +456,8 @@
     "sessionLine": "{status, select, done {{subject}: ixesha lokufunda · ligqityiwe} missed {{subject}: ixesha lokufunda · liphosiwe} other {{subject}: ixesha lokufunda}}",
     "addSession": "+ Yongeza ixesha lokufunda",
     "legendTodo": "Umsebenzi",
-    "addTodo": "+ Yongeza umsebenzi"
+    "addTodo": "+ Yongeza umsebenzi",
+    "startSession": "Qala iseshini yokufunda ye-{subject}"
   },
   "sessionComplete": {
     "title": "Umsebenzi omhle.\nIxesha liphelile.",

@@ -456,7 +456,8 @@
     "sessionLine": "{status, select, done {Zaman karatu na {subject} · an gama} missed {Zaman karatu na {subject} · an rasa} other {Zaman karatu na {subject}}}",
     "addSession": "+ Ƙara zaman karatu",
     "legendTodo": "Aiki",
-    "addTodo": "+ Ƙara aiki"
+    "addTodo": "+ Ƙara aiki",
+    "startSession": "Fara zaman karatun {subject}"
   },
   "sessionComplete": {
     "title": "Aiki mai kyau.\nZama ya ƙare.",

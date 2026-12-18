@@ -456,7 +456,8 @@
     "sessionLine": "{status, select, done {جلسة دراسة {subject} · مكتملة} missed {جلسة دراسة {subject} · فائتة} other {جلسة دراسة {subject}}}",
     "addSession": "+ إضافة جلسة دراسة",
     "legendTodo": "مهمة",
-    "addTodo": "+ إضافة مهمة"
+    "addTodo": "+ إضافة مهمة",
+    "startSession": "ابدأ جلسة دراسة {subject}"
   },
   "sessionComplete": {
     "title": "عمل رائع.\nاكتملت الجلسة.",
