@@ -232,7 +232,7 @@ export default async function DashboardPage() {
     >
       <div className="flex justify-between items-start">
         <div>
-          <h1 className="font-heading font-bold text-[19px] tracking-[-0.025em] text-text-primary">
+          <h1 className="font-heading font-bold text-[22px] tracking-[-0.025em] text-text-primary">
             {greeting}
           </h1>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
