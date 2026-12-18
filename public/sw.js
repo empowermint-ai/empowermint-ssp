@@ -42,7 +42,7 @@ self.addEventListener("push", (event) => {
       body: data.body || "",
       icon: "/icons/push-logo-512.png",
       badge: "/icons/push-badge-96.png",
-      tag: "daily-plan",
+      tag: data.tag || "daily-plan",
       renotify: false,
       lang: data.lang,
       dir: data.dir,

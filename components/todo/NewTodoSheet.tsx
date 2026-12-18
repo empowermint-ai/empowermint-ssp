@@ -8,6 +8,9 @@ import { pickNudge, type NudgeInput } from '@/lib/todo/nudge';
 import { useSpeech } from '@/lib/todo/useSpeech';
 import { addTodo, shrinkPhoto, type Todo } from '@/lib/todo/todos';
 import { openDatePicker } from '@/lib/openDatePicker';
+import { fetchReminderSettings, pushSupported } from '@/lib/push/client';
+import { isIOSDevice } from '@/lib/installPrompt';
+import ReminderSheet from '@/components/push/ReminderSheet';
 
 const DEFAULT_TIME = '14:00';
 
@@ -55,6 +58,9 @@ export default function NewTodoSheet({
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
+  const [pushOn, setPushOn] = useState<boolean | null>(null); // null = still checking
+  const [remindOverride, setRemindOverride] = useState<boolean | undefined>(undefined);
+  const [notifySheet, setNotifySheet] = useState(false);
   const textRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -78,6 +84,11 @@ export default function NewTodoSheet({
     }
   }, [speech.supported]);
 
+  const refreshPush = () => fetchReminderSettings().then((s) => setPushOn(!!s?.enabled));
+  useEffect(() => {
+    refreshPush();
+  }, []);
+
   useEffect(() => () => { if (photoPreview) URL.revokeObjectURL(photoPreview); }, [photoPreview]);
 
   const now = new Date();
@@ -95,6 +106,11 @@ export default function NewTodoSheet({
         ? t('tomorrow')
         : new Date(`${d}T12:00:00`).toLocaleDateString(intl, { weekday: 'short', day: 'numeric', month: 'short' });
 
+  // A reminder is only offered for a time the learner actually chose (said it, or set it),
+  // never for the 14:00 default, so it never becomes a reminder for everything.
+  const timeIsDefault = timeOverride === undefined && !parsed.time;
+  const remind = !!time && pushOn === true && (remindOverride ?? !timeIsDefault);
+
   const nudge = pickNudge({ streak, ...sessions });
   const canSubmit = parsed.text.trim().length > 0 && !saving;
 
@@ -108,6 +124,7 @@ export default function NewTodoSheet({
       due_time: time || null,
       note: note.trim() || null,
       photo,
+      remind,
     });
     setSaving(false);
     if (!todo) {
@@ -164,7 +181,7 @@ export default function NewTodoSheet({
               type="button"
               onClick={speech.listening ? speech.stop : speech.start}
               aria-label={t('speak')}
-              className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full nm-accent ${speech.listening ? 'nm-accent-on' : ''} text-black`}
+              className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full nm-accent ${speech.listening ? 'nm-accent-on' : ''} text-white`}
             >
               {speech.listening && <span aria-hidden="true" className="todo-listen absolute inset-0 rounded-full border-2 border-orange" />}
               <MicIcon />
@@ -235,6 +252,36 @@ export default function NewTodoSheet({
           </span>
         </div>
 
+        {time && pushOn !== null && (
+          <div className="mt-3">
+            {pushOn ? (
+              <button
+                type="button"
+                role="switch"
+                aria-checked={remind}
+                onClick={() => setRemindOverride(!remind)}
+                className="flex w-full items-center justify-between gap-3 py-1 text-start font-body text-[13.5px] text-text-body"
+              >
+                <span>{t('remindLabel')}</span>
+                <span className={`relative h-[26px] w-[46px] flex-shrink-0 rounded-full transition-colors ${remind ? 'bg-orange' : 'nm-pressed'}`}>
+                  <span
+                    className={`absolute top-[3px] h-[20px] w-[20px] rounded-full bg-white shadow transition-all ${remind ? 'start-[23px]' : 'start-[3px]'}`}
+                  />
+                </span>
+              </button>
+            ) : pushSupported() ? (
+              <div className="flex items-center justify-between gap-3 font-body text-[13px] text-text-muted">
+                <span>{t('remindNeedsOn')}</span>
+                <button type="button" onClick={() => setNotifySheet(true)} className="nm-raised rounded-full px-4 py-[7px] font-heading text-[12.5px] font-bold text-orange-text">
+                  {t('remindTurnOn')}
+                </button>
+              </div>
+            ) : isIOSDevice() ? (
+              <p className="font-body text-[12.5px] text-text-muted">{t('remindIos')}</p>
+            ) : null}
+          </div>
+        )}
+
         <textarea
           value={note}
           maxLength={1000}
@@ -282,6 +329,14 @@ export default function NewTodoSheet({
           {saving ? t('saving') : t('submit')}
         </button>
       </div>
+      {notifySheet && (
+        <ReminderSheet
+          onClose={() => {
+            setNotifySheet(false);
+            refreshPush();
+          }}
+        />
+      )}
     </>
   );
 }

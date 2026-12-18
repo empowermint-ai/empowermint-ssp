@@ -45,6 +45,8 @@ export interface NewTodo {
   due_time: string | null;
   note: string | null;
   photo: Blob | null;
+  /** Opt-in push shortly before due_time. Only meaningful when due_time is set. */
+  remind: boolean;
 }
 
 export async function addTodo(userId: string, input: NewTodo): Promise<Todo | null> {
@@ -66,6 +68,7 @@ export async function addTodo(userId: string, input: NewTodo): Promise<Todo | nu
       due_time: input.due_time,
       note: input.note,
       photo_url: photoPath,
+      remind: input.remind && !!input.due_time,
     })
     .select(COLUMNS)
     .single();
@@ -74,6 +77,7 @@ export async function addTodo(userId: string, input: NewTodo): Promise<Todo | nu
     has_time: !!input.due_time,
     has_note: !!input.note,
     has_photo: !!photoPath,
+    has_reminder: input.remind && !!input.due_time,
     due_today: input.due_date === toDateStr(new Date()),
   });
   return data as Todo;

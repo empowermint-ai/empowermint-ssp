@@ -55,7 +55,7 @@ export async function GET(request: Request) {
     const markDone = () =>
       supabase.from('users').update({ push_last_sent_on: localDate }).eq('id', learner.id);
 
-    const [{ data: plan, error: planError }, { data: subjects }, { data: subs }] = await Promise.all([
+    const [{ data: plan, error: planError }, { data: subjects }, { data: subs }, { count: todoCount }] = await Promise.all([
       supabase
         .from('daily_plans')
         .select('completed, subjects(subject_name)')
@@ -68,6 +68,13 @@ export async function GET(request: Request) {
         .eq('user_id', learner.id)
         .is('archived_at', null),
       supabase.from('push_subscriptions').select('id, endpoint, p256dh, auth').eq('user_id', learner.id),
+      // Open to-dos due today (the learner's own today). Older leftovers are not counted: no nagging.
+      supabase
+        .from('todos')
+        .select('id', { count: 'exact', head: true })
+        .eq('learner_id', learner.id)
+        .eq('completed', false)
+        .eq('due_date', localDate),
     ]);
 
     // No device yet (for example they are turning reminders on right now): look again next hour.
@@ -77,16 +84,18 @@ export async function GET(request: Request) {
       continue;
     }
 
-    // Nothing to nudge about: no plan yet, or every session is already done.
+    // Nothing to nudge about: no plan (or every session done) AND nothing on today's to-do list.
     const rows = plan ?? [];
-    if (rows.length === 0 || rows.every((r) => r.completed)) {
+    const openTodos = todoCount ?? 0;
+    const studyDone = rows.length === 0 || rows.every((r) => r.completed);
+    if (studyDone && openTodos === 0) {
       reasons.push(rows.length === 0 ? `no-plan${planError ? ':' + planError.message : ''}` : 'all-done');
       await markDone();
       skipped++;
       continue;
     }
 
-    const subjectNames = rows.map((r) => {
+    const subjectNames = (studyDone ? [] : rows).map((r) => {
       const s = Array.isArray(r.subjects) ? r.subjects[0] : r.subjects;
       return s?.subject_name ?? '';
     });
@@ -105,8 +114,9 @@ export async function GET(request: Request) {
     const message = await buildDailyMessage({
       locale,
       subjectNames,
-      nextExam: exams[0] ?? null,
+      nextExam: studyDone ? null : (exams[0] ?? null),
       dayNumber,
+      todoCount: openTodos,
     });
 
     let delivered = false;

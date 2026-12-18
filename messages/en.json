@@ -584,7 +584,15 @@
     "iosHint": "Add the app to your home screen first, then come back here to turn on reminders.",
     "error": "Could not turn on reminders. Try again.",
     "savedToast": "Daily reminder set for {time}. Change it any time in Settings.",
-    "offToast": "Daily reminder turned off"
+    "offToast": "Daily reminder turned off",
+    "todoLine": "{count, plural, one {You also have # thing on your list today.} other {You also have # things on your list today.}}",
+    "todoOnlyBody": "{count, plural, one {You have # thing on your list today. Nice and manageable.} other {You have # things on your list today. One at a time.}}",
+    "todoTitle1": "Heads up, you've got this",
+    "todoTitle2": "Almost time",
+    "todoBodyOne": "{task} is coming up at {time}.",
+    "todoBodyMany": "{count} things coming up: {list}.",
+    "actionTodos": "Open my list",
+    "todoNote": "This also lets us remind you about the to-dos you choose."
   },
   "todo": {
     "title": "To Do List",
@@ -641,7 +649,12 @@
       "c2": "One down. You are on a roll.",
       "c3": "Crossed off. Nicely done.",
       "c4": "Look at you, getting things done."
-    }
+    },
+    "remindLabel": "Remind me 30 minutes before",
+    "remindNeedsOn": "Turn on notifications to get reminders",
+    "remindTurnOn": "Turn on",
+    "remindIos": "Add the app to your home screen first to get reminders.",
+    "remindOn": "Reminder is on"
   },
   "learn": {
     "title": "Learn",

@@ -15,6 +15,8 @@ export interface DailyMessageInput {
   nextExam: { subjectName: string; daysUntil: number } | null;
   /** Rotates the headline day to day. */
   dayNumber: number;
+  /** Open to-dos due today. 0 or missing: the message is about study only. */
+  todoCount?: number;
 }
 
 export async function buildDailyMessage(input: DailyMessageInput) {
@@ -36,9 +38,17 @@ export async function buildDailyMessage(input: DailyMessageInput) {
   const subjects = shown.join(separator) + (unique.length > shown.length ? ` +${unique.length - shown.length}` : '');
 
   const count = input.subjectNames.length;
-  let body = t('bodyPlan', { count, minutes: count * SESSION_MINUTES, subjects });
-  if (input.nextExam) {
-    body += ` ${t('examLine', { subject: label(input.nextExam.subjectName), days: input.nextExam.daysUntil })}`;
+  const todoCount = input.todoCount ?? 0;
+  let body: string;
+  if (count === 0 && todoCount > 0) {
+    // Study is done (or there is no plan today) but the learner has to-dos: a short, calm nudge about those.
+    body = t('todoOnlyBody', { count: todoCount });
+  } else {
+    body = t('bodyPlan', { count, minutes: count * SESSION_MINUTES, subjects });
+    if (input.nextExam) {
+      body += ` ${t('examLine', { subject: label(input.nextExam.subjectName), days: input.nextExam.daysUntil })}`;
+    }
+    if (todoCount > 0) body += ` ${t('todoLine', { count: todoCount })}`;
   }
 
   return {

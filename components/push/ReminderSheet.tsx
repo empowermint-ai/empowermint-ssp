@@ -98,7 +98,8 @@ export default function ReminderSheet({ onClose }: { onClose: () => void }) {
           <span className="h-[4px] w-10 rounded-full bg-line" />
         </div>
         <h2 className="mb-1 font-heading text-[18px] font-semibold text-text-primary">{t('sheetTitle')}</h2>
-        <p className="mb-4 font-body text-[12.5px] text-text-muted">{t('cardBody')}</p>
+        <p className="mb-1 font-body text-[12.5px] text-text-muted">{t('cardBody')}</p>
+        <p className="mb-4 font-body text-[12.5px] text-text-muted">{t('todoNote')}</p>
 
         {!supported ? (
           <p className="font-body text-[13px] text-text-body pb-2">{isIOSDevice() ? t('iosHint') : t('blocked')}</p>
