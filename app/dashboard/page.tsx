@@ -99,9 +99,9 @@ export default async function DashboardPage() {
   if (subjects.some((s) => s.confidence_score === null)) {
     redirect('/subjects/rank');
   }
-  if (subjects.some((s) => s.exam_dates.length === 0)) {
-    redirect('/subjects/dates');
-  }
+  // A subject with no exam dates (all finished, next year's not known yet) is
+  // fine: the plan page still opens, with the to-do list and an empty plan,
+  // and gently offers to add dates when the learner has them.
 
   const subjectsWithNextExam = subjects.map((s) => ({
     ...s,
