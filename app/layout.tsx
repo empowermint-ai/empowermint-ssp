@@ -3,6 +3,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import "./globals.css";
 import ServiceWorkerRegister from "./service-worker-register";
+import UpdateBanner from "@/components/UpdateBanner";
 import InstallPromptCapture from "./install-prompt-capture";
 import IntlProvider from "@/components/i18n/IntlProvider";
 import ToastProvider from "@/components/i18n/ToastProvider";
@@ -66,6 +67,7 @@ export default async function RootLayout({
           <ToastProvider>
             <LanguageProvider>
               <ServiceWorkerRegister />
+              <UpdateBanner />
               <InstallPromptCapture />
               <LanguageSync />
               {children}

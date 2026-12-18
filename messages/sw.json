@@ -683,6 +683,14 @@
     "paymentBody": "Utaongeza moja tu ukichagua kujisajili.",
     "notifications": "Arifa",
     "account": "Akaunti na taarifa za mzazi",
-    "help": "Msaada na usaidizi"
+    "help": "Msaada na usaidizi",
+    "checkUpdates": "Angalia masasisho",
+    "checking": "Inaangalia…",
+    "upToDate": "Una toleo jipya zaidi"
+  },
+  "update": {
+    "ready": "Toleo jipya liko tayari.",
+    "refresh": "Onyesha upya",
+    "refreshing": "Inaonyesha upya…"
   }
 }

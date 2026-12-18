@@ -683,6 +683,14 @@
     "paymentBody": "Uzofaka elilodwa kuphela uma ukhetha ukubhalisela.",
     "notifications": "Izaziso",
     "account": "I-akhawunti nezibuyekezo zabazali",
-    "help": "Usizo nokwesekwa"
+    "help": "Usizo nokwesekwa",
+    "checkUpdates": "Hlola izibuyekezo",
+    "checking": "Iyahlola…",
+    "upToDate": "Unenguqulo yamuva"
+  },
+  "update": {
+    "ready": "Inguqulo entsha isilungile.",
+    "refresh": "Vuselela",
+    "refreshing": "Iyavuselela…"
   }
 }

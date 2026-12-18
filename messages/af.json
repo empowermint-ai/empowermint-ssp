@@ -683,6 +683,14 @@
     "paymentBody": "Jy sal net een byvoeg as jy kies om in te teken.",
     "notifications": "Kennisgewings",
     "account": "Rekening en oueropdaterings",
-    "help": "Hulp en ondersteuning"
+    "help": "Hulp en ondersteuning",
+    "checkUpdates": "Kyk vir opdaterings",
+    "checking": "Kyk tans…",
+    "upToDate": "Jy het die nuutste"
+  },
+  "update": {
+    "ready": "’n Nuwe weergawe is gereed.",
+    "refresh": "Verfris",
+    "refreshing": "Verfris tans…"
   }
 }

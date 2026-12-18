@@ -9,6 +9,7 @@ import LanguageSheet from '@/components/i18n/LanguageSheet';
 import ReminderSheet from '@/components/push/ReminderSheet';
 import InstallInstructionsModal from '@/components/InstallInstructionsModal';
 import NavArrows from '@/components/NavArrows';
+import { applyUpdate, newerVersionAvailable } from '@/lib/appUpdate';
 import { useInstallPromptState } from '@/lib/installPrompt';
 import { supabase } from '@/lib/supabaseClient';
 
@@ -70,6 +71,14 @@ export default function ProfileClient({ name, grade }: { name: string; grade: st
   const [languageOpen, setLanguageOpen] = useState(false);
   const [reminderOpen, setReminderOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
+
+  const [updateStatus, setUpdateStatus] = useState<'idle' | 'checking' | 'latest'>('idle');
+  async function checkUpdates() {
+    setUpdateStatus('checking');
+    if (await newerVersionAvailable()) return applyUpdate();
+    setUpdateStatus('latest');
+    setTimeout(() => setUpdateStatus('idle'), 3000);
+  }
 
   async function logout() {
     await supabase.auth.signOut();
@@ -133,6 +142,7 @@ export default function ProfileClient({ name, grade }: { name: string; grade: st
         {!isStandalone && <Row label={tSettings('addToHome')} onClick={install} />}
         <Row label={tSettings('manage')} onClick={() => router.push('/subjects/manage')} />
         <Row label={t('account')} onClick={() => router.push('/account')} />
+        <Row label={t('checkUpdates')} value={updateStatus === 'checking' ? t('checking') : updateStatus === 'latest' ? t('upToDate') : undefined} onClick={checkUpdates} />
         <Row label={t('help')} href="mailto:ebrahim@empowermint.co.za" />
         <Row label={tSettings('logout')} onClick={logout} danger last />
       </section>

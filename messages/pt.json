@@ -683,6 +683,14 @@
     "paymentBody": "Só adicionas um se escolheres subscrever.",
     "notifications": "Notificações",
     "account": "Conta e atualizações para os pais",
-    "help": "Ajuda e suporte"
+    "help": "Ajuda e suporte",
+    "checkUpdates": "Procurar atualizações",
+    "checking": "A procurar…",
+    "upToDate": "Tens a versão mais recente"
+  },
+  "update": {
+    "ready": "Uma nova versão está pronta.",
+    "refresh": "Atualizar",
+    "refreshing": "A atualizar…"
   }
 }

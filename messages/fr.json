@@ -683,6 +683,14 @@
     "paymentBody": "Tu n’en ajouteras une que si tu choisis de t’abonner.",
     "notifications": "Notifications",
     "account": "Compte et informations aux parents",
-    "help": "Aide et assistance"
+    "help": "Aide et assistance",
+    "checkUpdates": "Vérifier les mises à jour",
+    "checking": "Vérification…",
+    "upToDate": "Tu as la dernière version"
+  },
+  "update": {
+    "ready": "Une nouvelle version est prête.",
+    "refresh": "Actualiser",
+    "refreshing": "Actualisation…"
   }
 }

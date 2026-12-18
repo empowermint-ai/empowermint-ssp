@@ -683,6 +683,14 @@
     "paymentBody": "Za ka ƙara ɗaya ne kawai idan ka zaɓi yin rajista.",
     "notifications": "Sanarwa",
     "account": "Asusu da sabbin bayanai ga iyaye",
-    "help": "Taimako da tallafi"
+    "help": "Taimako da tallafi",
+    "checkUpdates": "Duba sabuntawa",
+    "checking": "Ana dubawa…",
+    "upToDate": "Kana da sabuwar sigar"
+  },
+  "update": {
+    "ready": "Sabon sigar ya shirya.",
+    "refresh": "Wartsake",
+    "refreshing": "Ana wartsakewa…"
   }
 }

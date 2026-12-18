@@ -683,6 +683,14 @@
     "paymentBody": "Uya kongeza elinye kuphela ukuba ukhetha ukubhalisela.",
     "notifications": "Izaziso",
     "account": "I-akhawunti nezihlaziyo zabazali",
-    "help": "Uncedo nenkxaso"
+    "help": "Uncedo nenkxaso",
+    "checkUpdates": "Khangela izihlaziyo",
+    "checking": "Iyakhangela…",
+    "upToDate": "Unoguqulelo lwamva nje"
+  },
+  "update": {
+    "ready": "Uguqulelo olutsha lukulungile.",
+    "refresh": "Hlaziya",
+    "refreshing": "Iyahlaziya…"
   }
 }

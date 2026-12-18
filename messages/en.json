@@ -683,6 +683,14 @@
     "paymentBody": "You will only add one if you choose to subscribe.",
     "notifications": "Notifications",
     "account": "Account and parent updates",
-    "help": "Help & support"
+    "help": "Help & support",
+    "checkUpdates": "Check for updates",
+    "checking": "Checking…",
+    "upToDate": "You have the latest"
+  },
+  "update": {
+    "ready": "A fresh version is ready.",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…"
   }
 }
