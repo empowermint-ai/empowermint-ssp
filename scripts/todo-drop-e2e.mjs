@@ -20,7 +20,7 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await login(page, base, acct);
   await page.goto(`${base}/dashboard`, { waitUntil: 'networkidle' });
-  const head = page.getByRole('button', { name: /^Your To Do List/ });
+  const head = page.getByRole('button', { name: /^Your To Do List/ }).first();
   check(await head.isVisible() && /2 things left/.test(await head.innerText()), `collapsed with summary (${(await head.innerText()).replace(/\n/g, ' | ')})`);
   check(!(await page.getByText('Buy a calculator').isVisible().catch(() => false)), 'the list is hidden while collapsed');
   await page.screenshot({ path: `${out}/todo-closed.png` });

@@ -40,7 +40,7 @@ try {
 
   // --- progress card
   await page.reload({ waitUntil: 'networkidle' });
-  const card = page.getByRole('button', { name: /Your Progress/ });
+  const card = page.getByRole('button', { name: /Your Progress/ }).first();
   check(await card.isVisible(), 'Your Progress card is on Home');
   check(/0 of 3 sessions this week/.test(await card.innerText()), `summary line: ${(await card.innerText()).replace(/\n/g, ' | ')}`);
   await card.click();

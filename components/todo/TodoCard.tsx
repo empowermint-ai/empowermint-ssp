@@ -1,5 +1,6 @@
 'use client';
 
+import CardChevron from '@/components/CardChevron';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { getLocaleConfig } from '@/config/locales';
@@ -143,7 +144,7 @@ export default function TodoCard({
     todos === null ? '' : openCount > 0 ? t('leftCount', { count: openCount }) : empty ? t('emptyTitle') : t('allClear');
 
   return (
-    <section className="neu-raised neu-plan-card mt-5 mb-4 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="todo-heading">
+    <section className="neu-raised neu-plan-card mt-5 mb-4 rounded-neu-md px-[16px] py-[14px]" aria-labelledby="todo-heading">
       <div className="flex items-start justify-between gap-2">
         <button
           type="button"
@@ -158,16 +159,6 @@ export default function TodoCard({
             </span>
             <span className="block truncate font-body text-[11.5px] text-text-muted">{summary}</span>
           </span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 12 12"
-            fill="none"
-            aria-hidden="true"
-            className={`flex-shrink-0 text-text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-          >
-            <path d="M2 4.2L6 8l4-3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
         </button>
         <button
           type="button"
@@ -177,6 +168,7 @@ export default function TodoCard({
         >
           {t('add')}
         </button>
+        <CardChevron open={open} onClick={() => setOpen((v) => !v)} controls="todo-body" labelledBy="todo-heading" />
       </div>
 
       {open && (

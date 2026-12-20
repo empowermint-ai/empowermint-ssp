@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabaseClient';
 import ProgressStrip from '@/components/ProgressStrip';
 import SessionTimeSheet from '@/components/SessionTimeSheet';
+import CardChevron from '@/components/CardChevron';
 import SharePlanButton from '@/components/SharePlanButton';
 import type { PlanPdfExam } from '@/lib/buildPlanPdf';
 import { openDatePicker } from '@/lib/openDatePicker';
@@ -293,19 +294,9 @@ export default function TodayPlanClient({
             className="flex min-w-0 flex-1 items-center gap-3 text-start"
           >
             <span className="min-w-0">
-              <span className="block font-heading text-[22px] font-bold tracking-[-0.02em] text-text-primary">{t('cardTitle')}</span>
+              <span id="plan-heading" className="block font-heading text-[22px] font-bold tracking-[-0.02em] text-text-primary">{t('cardTitle')}</span>
               <span className="block truncate font-body text-[11.5px] text-text-muted">{summaryLine}</span>
             </span>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden="true"
-              className={`flex-shrink-0 text-text-muted transition-transform duration-200 ${planOpen ? 'rotate-180' : ''}`}
-            >
-              <path d="M2 4.2L6 8l4-3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
           </button>
           {initialAvailable.length > 0 && (
             <button
@@ -318,6 +309,7 @@ export default function TodayPlanClient({
               {t('addShort')}
             </button>
           )}
+          <CardChevron open={planOpen} onClick={() => setPlanOpen((v) => !v)} controls="today-plan-body" labelledBy="plan-heading" />
         </div>
 
         {picking && initialAvailable.length > 0 && (

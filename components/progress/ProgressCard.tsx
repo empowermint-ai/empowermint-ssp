@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import CardChevron from '@/components/CardChevron';
 import { useSubjectLabel } from '@/lib/i18n/useSubjectLabel';
 import { splitMinutes, type Progress } from '@/lib/progress';
 
@@ -29,28 +30,21 @@ export default function ProgressCard({ progress }: { progress: Progress }) {
 
   return (
     <section className="neu-raised neu-plan-card mt-4 rounded-neu-md px-[16px] py-[14px]">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls="progress-body"
-        className="flex w-full items-center gap-3 text-start"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="block font-heading text-[22px] font-bold tracking-[-0.02em] text-text-primary">{t('title')}</span>
-          <span className="block truncate font-body text-[11.5px] text-text-muted">{summary}</span>
-        </span>
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 12 12"
-          fill="none"
-          aria-hidden="true"
-          className={`flex-shrink-0 text-text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+      <div className="flex items-start justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="progress-body"
+          className="flex min-w-0 flex-1 items-center gap-3 text-start"
         >
-          <path d="M2 4.2L6 8l4-3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
+          <span className="min-w-0">
+            <span id="progress-heading" className="block font-heading text-[22px] font-bold tracking-[-0.02em] text-text-primary">{t('title')}</span>
+            <span className="block truncate font-body text-[11.5px] text-text-muted">{summary}</span>
+          </span>
+        </button>
+        <CardChevron open={open} onClick={() => setOpen((v) => !v)} controls="progress-body" labelledBy="progress-heading" />
+      </div>
 
       {open && (
         <div id="progress-body" className="todo-in mt-4">
