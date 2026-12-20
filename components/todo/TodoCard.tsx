@@ -38,6 +38,7 @@ export default function TodoCard({
   const [editing, setEditing] = useState<Todo | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [open, setOpen] = useState(false);
   const [celebrating, setCelebrating] = useState<Set<string>>(new Set());
   const [settling, setSettling] = useState<Set<string>>(new Set());
   const [openRow, setOpenRow] = useState<string | null>(null);
@@ -138,16 +139,36 @@ export default function TodoCard({
 
   const empty = todos !== null && todos.length === 0;
   const allClear = todos !== null && todos.length > 0 && openCount === 0;
+  const summary =
+    todos === null ? '' : openCount > 0 ? t('leftCount', { count: openCount }) : empty ? t('emptyTitle') : t('allClear');
 
   return (
     <section className="neu-raised neu-plan-card mt-5 mb-4 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="todo-heading">
-      <div className="flex items-center justify-between">
-        <div className="min-w-0">
-          <h2 id="todo-heading" className="font-heading text-[22px] font-bold tracking-[-0.02em] text-text-primary">
-            {t('title')}
-          </h2>
-          {openCount > 0 && <p className="font-body text-[11.5px] text-text-muted">{t('leftCount', { count: openCount })}</p>}
-        </div>
+      <div className="flex items-start justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="todo-body"
+          className="flex min-w-0 flex-1 items-center gap-3 text-start"
+        >
+          <span className="min-w-0">
+            <span id="todo-heading" className="block font-heading text-[22px] font-bold tracking-[-0.02em] text-text-primary">
+              {t('title')}
+            </span>
+            <span className="block truncate font-body text-[11.5px] text-text-muted">{summary}</span>
+          </span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+            className={`flex-shrink-0 text-text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          >
+            <path d="M2 4.2L6 8l4-3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
@@ -158,6 +179,8 @@ export default function TodoCard({
         </button>
       </div>
 
+      {open && (
+      <div id="todo-body" className="todo-in">
       {todos === null && <div className="mt-3 h-[44px] animate-pulse rounded-neu-sm bg-card" aria-hidden="true" />}
 
       {empty && (
@@ -246,6 +269,9 @@ export default function TodoCard({
         </button>
       )}
 
+      </div>
+      )}
+
       {editing && (
         <NewTodoSheet
           userId={userId}
@@ -272,6 +298,7 @@ export default function TodoCard({
           onAdded={(todo) => {
             setTodos((prev) => [...(prev ?? []), todo]);
             setSheetOpen(false);
+            setOpen(true);
             show(t(`added.${pick(ADDED_KEYS)}`));
           }}
         />

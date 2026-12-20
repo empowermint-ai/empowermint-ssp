@@ -16,6 +16,7 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     await login(page, base, acct);
     await page.goto(`${base}/dashboard`, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /^To Do List/ }).click();
     if (scheme === 'light') {
       await page.getByRole('button', { name: 'Add a to-do' }).click();
       await page.getByPlaceholder('What do you need to do?').fill('Read chapter two');
