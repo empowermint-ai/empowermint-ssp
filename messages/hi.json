@@ -270,7 +270,7 @@
   },
   "plan": {
     "heading": "आज की योजना (अनुशंसित)",
-    "subheading": "आज की सिफ़ारिश – ज़रूरत हो तो बदलें",
+    "subheading": "ज़रूरत हो तो बदलें",
     "dateLine": "{weekday}, {dayMonth}",
     "fallbackName": "दोस्त",
     "greetings": {

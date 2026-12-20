@@ -270,7 +270,7 @@
   },
   "plan": {
     "heading": "Plano de hoje (recomendado)",
-    "subheading": "A recomendação de hoje – altera-a se for preciso",
+    "subheading": "Altera se for preciso",
     "dateLine": "{weekday}, {dayMonth}",
     "fallbackName": "estudante",
     "greetings": {

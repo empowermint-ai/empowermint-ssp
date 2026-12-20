@@ -270,7 +270,7 @@
   },
   "plan": {
     "heading": "خطة اليوم (موصى بها)",
-    "subheading": "توصية اليوم – عدّلها إن لزم الأمر",
+    "subheading": "عدّل إن لزم الأمر",
     "dateLine": "{weekday}، {dayMonth}",
     "fallbackName": "يا صديقي",
     "greetings": {

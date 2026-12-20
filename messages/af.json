@@ -270,7 +270,7 @@
   },
   "plan": {
     "heading": "Vandag se plan (aanbeveel)",
-    "subheading": "Vandag se aanbeveling – verander dit gerus indien nodig",
+    "subheading": "Verander gerus indien nodig",
     "dateLine": "{weekday}, {dayMonth}",
     "fallbackName": "daar",
     "greetings": {

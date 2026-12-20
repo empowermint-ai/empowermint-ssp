@@ -270,7 +270,7 @@
   },
   "plan": {
     "heading": "Plan du jour (recommandé)",
-    "subheading": "Recommandation du jour – modifie-la si besoin",
+    "subheading": "Modifie si besoin",
     "dateLine": "{weekday}, {dayMonth}",
     "fallbackName": "toi",
     "greetings": {

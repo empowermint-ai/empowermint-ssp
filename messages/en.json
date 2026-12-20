@@ -270,7 +270,7 @@
   },
   "plan": {
     "heading": "Today's plan (recommended)",
-    "subheading": "Today's recommendation - change to amend, if need be",
+    "subheading": "Change to amend, if need be",
     "dateLine": "{weekday}, {dayMonth}",
     "fallbackName": "there",
     "greetings": {
