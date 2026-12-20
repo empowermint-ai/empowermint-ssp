@@ -49,9 +49,9 @@
   --color-text-muted: #5A5A5A;
 
   --color-orange: #F37021;
-  /* Orange on white is ~3:1 - fine for fills/borders/icons/large text, but
-     not for small text. Use this darker shade for small orange text instead. */
-  --color-orange-text: #C2540A;
+  /* Small orange text uses the same brand orange as everything else (a deliberate
+     brand choice: it is ~3:1 on white, lighter to read than a darker shade). */
+  --color-orange-text: #F37021;
 
   /* Deep green for finished things: the tick on a completed to-do or session. */
   --color-done: #003D20;

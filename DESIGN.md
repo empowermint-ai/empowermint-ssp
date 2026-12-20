@@ -44,7 +44,7 @@ code was touched (see the guardrail-compliance note at the bottom).
 | `--color-text-body` → `text-text-body` | `#1A1A1A` (ink) | `#E6E6E6` | Body copy |
 | `--color-text-muted` → `text-text-muted` | `#5A5A5A` | `#A3A3A3` | Captions, helper text |
 | `--color-orange` → `bg-orange` / `border-orange` / `text-orange` | `#F37021` | `#F37021` | Fills, borders, icons, **large** text only |
-| `--color-orange-text` → `text-orange-text` | `#C2540A` | `#F37021` | **Small** orange text (orange-on-white is ~3:1, fails AA for small text) |
+| `--color-orange-text` → `text-orange-text` | `#F37021` | `#F37021` | **Small** orange text. Deliberately the same brand orange (about 3:1 on white, below AA for small text; chosen for brand consistency) |
 | `--color-teal` → `bg-teal` / `text-teal` | `#0A7968` | `#1FA58F` | Done / progress / timer "on track" state |
 | `--color-teal-tint` → `bg-teal-tint` | `#E7F2F0` | `#13332D` | Reserved tint, not yet consumed by a component |
 | `--color-navy` → `bg-navy` | `#163460` | `#163460` | Brand dot, upcoming-exams panel |
