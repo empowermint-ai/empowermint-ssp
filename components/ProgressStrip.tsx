@@ -6,7 +6,7 @@ export default function ProgressStrip({ completedFlags }: { completedFlags: bool
         return (
           <span
             key={i}
-            className={`flex-1 h-[6px] rounded-[3px] ${done ? 'bg-orange' : 'bg-line'}`}
+            className={`flex-1 h-[6px] rounded-[3px] ${done ? 'bg-done dark:bg-[#3C8F6B]' : 'bg-line'}`}
           />
         );
       })}
