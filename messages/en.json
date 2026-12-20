@@ -614,7 +614,7 @@
     "leadHint": "Used for study sessions and to-dos where you tap Remind me."
   },
   "todo": {
-    "title": "To Do List",
+    "title": "Your To Do List",
     "add": "+ Add",
     "addAria": "Add a to-do",
     "emptyTitle": "Nothing on your list yet",

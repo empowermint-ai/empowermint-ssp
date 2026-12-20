@@ -19,7 +19,7 @@ try {
     const sizes = await page.evaluate(() => {
       const f = (t) => [...document.querySelectorAll('h2, span')].find((e) => e.textContent.trim() === t && e.children.length === 0);
       const px = (e) => e && getComputedStyle(e).fontSize + '/' + getComputedStyle(e).fontWeight;
-      return [px(f('To Do List')), px(f('Your Study Plan'))];
+      return [px(f('Your To Do List')), px(f('Your Study Plan'))];
     });
     check(sizes[0] && sizes[0] === sizes[1], `heading sizes match: ${sizes.join(' vs ')}`);
     const addBtns = page.getByRole('button', { name: '+ Add another session' });

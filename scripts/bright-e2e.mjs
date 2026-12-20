@@ -14,7 +14,7 @@ try {
     await page.goto(`${base}/dashboard`, { waitUntil: 'networkidle' });
     const r = await page.evaluate(() => ({
       greeting: getComputedStyle(document.querySelector('h1')).fontSize,
-      todo: getComputedStyle([...document.querySelectorAll('*')].filter((e) => e.children.length === 0).find((e) => e.textContent.trim() === 'To Do List')).fontSize,
+      todo: getComputedStyle([...document.querySelectorAll('*')].filter((e) => e.children.length === 0).find((e) => e.textContent.trim() === 'Your To Do List')).fontSize,
       plan: getComputedStyle([...document.querySelectorAll('*')].filter((e) => e.children.length === 0).find((e) => e.textContent.trim() === 'Your Study Plan')).fontSize,
       bg: getComputedStyle(document.body).backgroundColor,
     }));

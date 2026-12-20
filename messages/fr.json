@@ -614,7 +614,7 @@
     "leadHint": "Pour les séances d’étude et les tâches où tu touches Me rappeler."
   },
   "todo": {
-    "title": "Liste de tâches",
+    "title": "Ta liste de tâches",
     "add": "+ Ajouter",
     "addAria": "Ajouter une tâche",
     "emptyTitle": "Rien sur ta liste pour l’instant",

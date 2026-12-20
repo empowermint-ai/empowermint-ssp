@@ -17,7 +17,7 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     await login(page, base, acct);
     await page.goto(`${base}/dashboard`, { waitUntil: 'networkidle' });
-    check(await page.getByRole('heading', { name: 'To Do List' }).isVisible(), 'heading reads To Do List');
+    check(await page.getByRole('heading', { name: 'Your To Do List' }).isVisible(), 'heading reads Your To Do List');
     check(await page.getByRole('button', { name: /Your Study Plan/ }).isVisible(), 'plan card reads Your Study Plan');
     await page.getByRole('button', { name: 'Add a to-do' }).click();
     const dlg = page.getByRole('dialog', { name: "Let's do this" });

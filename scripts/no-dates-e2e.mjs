@@ -19,7 +19,7 @@ try {
   await login(page, base, acct);
   await page.goto(`${base}/dashboard`, { waitUntil: 'networkidle' });
   check(page.url().endsWith('/dashboard'), `stays on the plan page (${page.url().replace(base, '')})`);
-  check(await page.getByText('To Do List').first().isVisible(), 'to-do list shown');
+  check(await page.getByText('Your To Do List').first().isVisible(), 'to-do list shown');
   check(await page.getByText('Your Study Plan').first().isVisible(), 'study plan shown');
   check(await page.getByText(/finished all your current exams/).isVisible(), 'friendly all-exams-done note shown');
   await page.screenshot({ path: `${out}/no-dates.png` });

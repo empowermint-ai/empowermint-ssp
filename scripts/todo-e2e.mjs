@@ -26,7 +26,7 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     await login(page, base, acct);
     await page.goto(`${base}/dashboard`, { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: /^To Do List/ }).click();
+    await page.getByRole('button', { name: /^Your To Do List/ }).click();
     await page.screenshot({ path: `${out}/${scheme}-1-empty.png`, fullPage: true });
 
     await page.getByRole('button', { name: 'Add a to-do' }).click();
@@ -67,7 +67,7 @@ try {
 
     // persisted?
     await page.reload({ waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: /^To Do List/ }).click();
+    await page.getByRole('button', { name: /^Your To Do List/ }).click();
     await page.getByText('Pack maths textbook').waitFor();
     check(await page.getByRole('checkbox', { name: /Mark Pack maths textbook as not done/ }).isVisible(), 'completion persisted after reload');
     await ctx.close();
