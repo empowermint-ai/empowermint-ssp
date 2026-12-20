@@ -718,7 +718,7 @@
     "refreshing": "Actualisation…"
   },
   "progress": {
-    "title": "Ma progression",
+    "title": "Ta progression",
     "summaryEmpty": "Termine ta première séance pour voir ta progression",
     "summaryWeek": "{done} séances sur {total} cette semaine",
     "empty": "Ta progression s’affichera ici après ta première séance d’étude.",

@@ -1,4 +1,4 @@
-// Dev-only: session time picker, My Progress card, lead-time setting and session reminders. Throwaway account (always deleted).
+// Dev-only: session time picker, Your Progress card, lead-time setting and session reminders. Throwaway account (always deleted).
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { admin, launch, login, newContext } from './i18n/qa-lib.mjs';
@@ -40,8 +40,8 @@ try {
 
   // --- progress card
   await page.reload({ waitUntil: 'networkidle' });
-  const card = page.getByRole('button', { name: /My Progress/ });
-  check(await card.isVisible(), 'My Progress card is on Home');
+  const card = page.getByRole('button', { name: /Your Progress/ });
+  check(await card.isVisible(), 'Your Progress card is on Home');
   check(/0 of 3 sessions this week/.test(await card.innerText()), `summary line: ${(await card.innerText()).replace(/\n/g, ' | ')}`);
   await card.click();
   await page.waitForTimeout(400);

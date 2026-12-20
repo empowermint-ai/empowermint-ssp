@@ -718,7 +718,7 @@
     "refreshing": "Refreshing…"
   },
   "progress": {
-    "title": "My Progress",
+    "title": "Your Progress",
     "summaryEmpty": "Finish your first session to see your progress",
     "summaryWeek": "{done} of {total} sessions this week",
     "empty": "Your progress will show here after your first study session.",
