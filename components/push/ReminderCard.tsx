@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import ReminderSheet from '@/components/push/ReminderSheet';
-import { fetchReminderSettings, pushSupported } from '@/lib/push/client';
+import { fetchReminderSettings, pushSupported, reminderEnabledOnDevice } from '@/lib/push/client';
 
 // "Not now" snoozes the card rather than hiding it for good, so a learner who
 // said no on a busy day is asked again later. Each spot keeps its own snooze.
@@ -39,7 +39,7 @@ function BellIcon() {
  * Invitation to turn on the daily reminder. Shown on Today's Plan and again right
  * after a finished session. Hidden once reminders are on, or while snoozed.
  */
-export default function ReminderCard({ variant = 'plan' }: { variant?: Variant }) {
+export default function ReminderCard({ variant = 'plan', initialEnabled }: { variant?: Variant; initialEnabled?: boolean }) {
   const t = useTranslations('push');
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
@@ -49,6 +49,12 @@ export default function ReminderCard({ variant = 'plan' }: { variant?: Variant }
     async function check() {
       if (!pushSupported() || Notification.permission === 'denied') return;
       if (isSnoozed(variant)) return;
+      // When the page already knows whether reminders are on, no extra round trip is needed.
+      if (initialEnabled !== undefined) {
+        const enabled = await reminderEnabledOnDevice(initialEnabled);
+        if (!cancelled && !enabled) setVisible(true);
+        return;
+      }
       const settings = await fetchReminderSettings();
       if (!cancelled && settings && !settings.enabled) setVisible(true);
     }
@@ -56,7 +62,7 @@ export default function ReminderCard({ variant = 'plan' }: { variant?: Variant }
     return () => {
       cancelled = true;
     };
-  }, [variant]);
+  }, [variant, initialEnabled]);
 
   function dismiss() {
     try {

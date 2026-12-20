@@ -54,6 +54,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={getDir(locale)}>
       <head>
+        {process.env.NEXT_PUBLIC_SUPABASE_URL && <link rel="preconnect" href={process.env.NEXT_PUBLIC_SUPABASE_URL} crossOrigin="anonymous" />}
         <link
           rel="preload"
           href="/fonts/InterVariable.woff2"

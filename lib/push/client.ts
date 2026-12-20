@@ -107,3 +107,15 @@ export async function fetchReminderSettings(): Promise<{ enabled: boolean; hour:
   }
   return settings;
 }
+
+/** Whether reminders are really on for this phone, given what the server already says. No network call. */
+export async function reminderEnabledOnDevice(serverEnabled: boolean): Promise<boolean> {
+  if (!serverEnabled) return false;
+  if (!pushSupported()) return true;
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    return !!(await registration.pushManager.getSubscription());
+  } catch {
+    return true;
+  }
+}

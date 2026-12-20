@@ -21,6 +21,7 @@ try {
   check(page.url().endsWith('/dashboard'), `stays on the plan page (${page.url().replace(base, '')})`);
   check(await page.getByText('Your To Do List').first().isVisible(), 'to-do list shown');
   check(await page.getByText('Your Study Plan').first().isVisible(), 'study plan shown');
+  await page.getByRole('button', { name: /^Your Study Plan/ }).first().click();
   check(await page.getByText(/finished all your current exams/).isVisible(), 'friendly all-exams-done note shown');
   await page.screenshot({ path: `${out}/no-dates.png` });
 } catch (e) { console.log('ERROR', e.message.split('\n')[0]); }

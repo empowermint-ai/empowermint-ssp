@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useSubjectLabel } from '@/lib/i18n/useSubjectLabel';
@@ -12,6 +12,7 @@ import { supabase } from '@/lib/supabaseClient';
 import ProgressStrip from '@/components/ProgressStrip';
 import SessionTimeSheet from '@/components/SessionTimeSheet';
 import CardChevron from '@/components/CardChevron';
+import { initialAllowed, isFresh, markInitialUsed } from '@/lib/fresh';
 import SharePlanButton from '@/components/SharePlanButton';
 import type { PlanPdfExam } from '@/lib/buildPlanPdf';
 import { openDatePicker } from '@/lib/openDatePicker';
@@ -76,6 +77,7 @@ export default function TodayPlanClient({
   allExamsDone,
   exams,
   grade,
+  renderedAt,
 }: {
   userId: string;
   todayStr: string;
@@ -87,6 +89,7 @@ export default function TodayPlanClient({
   allExamsDone: boolean;
   exams: PlanPdfExam[];
   grade: string | null;
+  renderedAt?: number;
 }) {
   const router = useRouter();
   const t = useTranslations('plan');
@@ -102,6 +105,8 @@ export default function TodayPlanClient({
   const [expandedTopics, setExpandedTopics] = useState<Set<string>>(
     () => new Set(initialSessions.filter((s) => s.topic || s.topic_completed).map((s) => s.id))
   );
+
+  const firstScreen = useRef(initialAllowed('plan')).current;
 
   useEffect(() => {
     let cancelled = false;
@@ -137,11 +142,14 @@ export default function TodayPlanClient({
     // note as blank even though it was already saved on blur. Re-checking
     // the database on mount keeps this screen honest no matter how it was
     // reached.
-    reloadTopics();
+    // (A page that was just rendered by the server is already current, so it skips this extra call.)
+    if (!(firstScreen && isFresh(renderedAt))) reloadTopics();
+    markInitialUsed('plan');
 
     return () => {
       cancelled = true;
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId, todayStr]);
 
   function toggleTopicExpanded(sessionId: string) {

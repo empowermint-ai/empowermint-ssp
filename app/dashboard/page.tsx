@@ -13,6 +13,8 @@ import StreakStatus from '@/components/streak/StreakStatus';
 import TodoCard from '@/components/todo/TodoCard';
 import ProgressCard from '@/components/progress/ProgressCard';
 import { buildProgress } from '@/lib/progress';
+import { toMilestone, toStreakRow } from '@/lib/streakShape';
+import { TODO_COLUMNS, type Todo } from '@/lib/todo/todos';
 import BottomNav from '@/components/BottomNav';
 import { NAV_HEIGHT } from '@/lib/layout';
 import { nextExamDate } from '@/lib/nextExamDate';
@@ -57,11 +59,15 @@ export default async function DashboardPage() {
     { count: completedSessionsCount },
     { data: existingReview },
     { data: progressRows },
+    { data: openTodos },
+    { data: recentDoneTodos },
+    { data: streakData },
+    { data: milestoneData },
   ] = await Promise.all([
     supabase.auth.getUser(),
     supabase
       .from('users')
-      .select('username, review_prompt_dismissed_at, grade, student_type')
+      .select('username, review_prompt_dismissed_at, grade, student_type, push_enabled')
       .eq('id', user.id)
       .maybeSingle(),
     supabase
@@ -89,7 +95,36 @@ export default async function DashboardPage() {
       .eq('user_id', user.id)
       .lte('plan_date', todayStr)
       .limit(5000),
+    // Loaded here (same data centre as the database) rather than by the phone after the page opens.
+    supabase
+      .from('todos')
+      .select(TODO_COLUMNS)
+      .eq('learner_id', user.id)
+      .eq('completed', false)
+      .order('due_date', { ascending: true })
+      .order('due_time', { ascending: true, nullsFirst: false })
+      .limit(100),
+    supabase
+      .from('todos')
+      .select(TODO_COLUMNS)
+      .eq('learner_id', user.id)
+      .eq('completed', true)
+      .gte('completed_at', new Date(Date.now() - 36 * 3_600_000).toISOString())
+      .order('completed_at', { ascending: true }),
+    supabase.rpc('get_my_streak'),
+    supabase
+      .from('activity_log')
+      .select('id, created_at, metadata')
+      .eq('learner_id', user.id)
+      .eq('event_type', 'streak_milestone_reached')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
   ]);
+
+  const renderedAt = Date.now();
+  const streakRow = toStreakRow(streakData);
+  const initialTodos = [...(openTodos ?? []), ...(recentDoneTodos ?? [])] as Todo[];
 
   if (!verified.user) {
     redirect('/login');
@@ -253,7 +288,7 @@ export default async function DashboardPage() {
           </h1>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <p className="font-body text-[11px] text-text-muted">{todayFormatted}</p>
-            <StreakStatus userId={user.id} showBadge />
+            <StreakStatus userId={user.id} showBadge initial={{ streak: streakRow, milestone: toMilestone(milestoneData) }} renderedAt={renderedAt} />
           </div>
         </div>
         <SettingsMenu />
@@ -263,11 +298,14 @@ export default async function DashboardPage() {
         userId={user.id}
         sessionsDone={sessions.filter((s) => s.completed).length}
         sessionsLeft={sessions.filter((s) => !s.completed).length}
+        initialTodos={initialTodos}
+        initialStreak={streakRow?.current_streak ?? 0}
+        renderedAt={renderedAt}
       />
 
       <InstallAppBanner />
 
-      <ReminderCard />
+      <ReminderCard initialEnabled={profile?.push_enabled ?? false} />
 
       <DeviceRecorder userId={user.id} />
 
@@ -284,6 +322,7 @@ export default async function DashboardPage() {
         allExamsDone={allExamsDone}
         exams={allUpcomingExams}
         grade={profile?.grade ?? null}
+        renderedAt={renderedAt}
       />
 
       <ProgressCard progress={progress} />

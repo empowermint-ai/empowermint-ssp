@@ -46,6 +46,7 @@ try {
       check(done[0]?.completed === true, 'ticking it in the Calendar saves');
       // 3) the Home list has the Calendar one too
       await page.goto(`${base}/dashboard`, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: /^Your To Do List/ }).first().click();
       check(await page.getByText('Buy a calculator').isVisible(), 'Home list still shows the open to-do');
       await page.goto(`${base}/calendar`, { waitUntil: 'networkidle' });
     }

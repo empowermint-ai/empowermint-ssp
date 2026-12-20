@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { getLocaleConfig } from '@/config/locales';
 import { fetchStreak } from '@/lib/streak';
+import { initialAllowed, isFresh, markInitialUsed } from '@/lib/fresh';
 import { toDateStr } from '@/lib/todo/parseTodo';
 import { fetchTodos, removeTodo, setTodoCompleted, signedPhotoUrl, type Todo } from '@/lib/todo/todos';
 import { useToast } from '@/components/i18n/ToastProvider';
@@ -25,17 +26,25 @@ export default function TodoCard({
   userId,
   sessionsDone,
   sessionsLeft,
+  initialTodos,
+  initialStreak,
+  renderedAt,
 }: {
   userId: string;
   sessionsDone: number;
   sessionsLeft: number;
+  /** Loaded by the server with the page, so the list is there straight away. */
+  initialTodos?: Todo[];
+  initialStreak?: number;
+  renderedAt?: number;
 }) {
   const t = useTranslations('todo');
   const locale = useLocale();
   const intl = getLocaleConfig(locale).intl;
   const { show } = useToast();
-  const [todos, setTodos] = useState<Todo[] | null>(null);
-  const [streak, setStreak] = useState(0);
+  const useServerData = useRef(!!initialTodos && initialAllowed('todos')).current;
+  const [todos, setTodos] = useState<Todo[] | null>(useServerData ? (initialTodos ?? null) : null);
+  const [streak, setStreak] = useState(useServerData ? (initialStreak ?? 0) : 0);
   const [editing, setEditing] = useState<Todo | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -48,13 +57,22 @@ export default function TodoCard({
 
   useEffect(() => {
     let cancelled = false;
-    fetchTodos(userId).then((rows) => !cancelled && setTodos(rows));
-    fetchStreak().then((row) => !cancelled && row && setStreak(row.current_streak));
+    markInitialUsed('todos');
+    if (useServerData && isFresh(renderedAt)) {
+      // The server sent the last day and a half of ticked-off items; keep only today's, by this phone's midnight.
+      const midnight = new Date();
+      midnight.setHours(0, 0, 0, 0);
+      setTodos((prev) => (prev ?? []).filter((x) => !x.completed || (x.completed_at !== null && new Date(x.completed_at) >= midnight)));
+    } else {
+      fetchTodos(userId).then((rows) => !cancelled && setTodos(rows));
+      fetchStreak().then((row) => !cancelled && row && setStreak(row.current_streak));
+    }
     const pending = timers.current;
     return () => {
       cancelled = true;
       pending.forEach(clearTimeout);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
   const todayStr = toDateStr(new Date());

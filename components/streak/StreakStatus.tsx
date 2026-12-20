@@ -7,6 +7,8 @@ import { fetchLatestMilestone, fetchStreak } from '@/lib/streak';
 import { detectMoment, loadSeen, saveSeen, type StreakMoment } from '@/lib/streakMoment';
 import { buildStreakCard } from '@/lib/streakCard';
 import FlameIcon from '@/components/streak/FlameIcon';
+import { initialAllowed, isFresh, markInitialUsed } from '@/lib/fresh';
+import type { MilestoneRow, StreakRow } from '@/lib/streakMoment';
 
 const PARTICLES = 7;
 const ORDINARY_MS = 2300;
@@ -23,7 +25,18 @@ function ShareIcon() {
 
 // Renders the quiet streak pill (showBadge) and, when a learner's streak has
 // gone up since this device last looked, a short acknowledgment toast.
-export default function StreakStatus({ userId, showBadge }: { userId: string; showBadge: boolean }) {
+export default function StreakStatus({
+  userId,
+  showBadge,
+  initial,
+  renderedAt,
+}: {
+  userId: string;
+  showBadge: boolean;
+  /** Streak data the server already loaded, so no extra round trip is needed on a fresh page. */
+  initial?: { streak: StreakRow | null; milestone: MilestoneRow | null };
+  renderedAt?: number;
+}) {
   const t = useTranslations('streak');
   const locale = useLocale();
   const [streak, setStreak] = useState(0);
@@ -32,12 +45,17 @@ export default function StreakStatus({ userId, showBadge }: { userId: string; sh
   const [shareError, setShareError] = useState(false);
   const [sharing, setSharing] = useState(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const useServerData = useRef(!!initial && initialAllowed('streak')).current;
 
   useEffect(() => {
     let cancelled = false;
 
     async function load() {
-      const [row, milestone] = await Promise.all([fetchStreak(), fetchLatestMilestone(userId)]);
+      markInitialUsed('streak');
+      const [row, milestone] =
+        useServerData && initial && isFresh(renderedAt)
+          ? [initial.streak, initial.milestone]
+          : await Promise.all([fetchStreak(), fetchLatestMilestone(userId)]);
       if (cancelled || !row) return;
       const { moment: found, next } = detectMoment(loadSeen(userId), row.current_streak, milestone, Date.now());
       saveSeen(userId, next);
