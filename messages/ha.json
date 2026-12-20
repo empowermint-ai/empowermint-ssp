@@ -301,7 +301,19 @@
     "summaryExamsDone": "Duk jarrabawa ta ƙare. Taɓa don ƙara ranakunka na gaba",
     "summaryNeedDates": "Wasu jarrabawa sun ƙare. Taɓa don ƙara sababbin ranaku",
     "summaryNone": "Babu zaman karatu yau",
-    "addShort": "+ Ƙara"
+    "addShort": "+ Ƙara",
+    "sessionTime": {
+      "title": "Yaushe za ka karanta {subject}?",
+      "set": "Saita lokacin karatun {subject}",
+      "afterSchool": "Bayan makaranta",
+      "evening": "Yamma",
+      "night": "Dare",
+      "pick": "Zaɓi lokaci",
+      "remind": "Tuna min kafin ya fara",
+      "save": "Ajiye lokaci",
+      "clear": "Share lokaci",
+      "error": "Ba a iya ajiye lokacin ba. Sake gwadawa."
+    }
   },
   "share": {
     "share": "Raba",
@@ -595,7 +607,11 @@
     "todoBodyOne": "{task} yana zuwa ƙarfe {time}.",
     "todoBodyMany": "Abubuwa {count} suna zuwa: {list}.",
     "actionTodos": "Buɗe jerina",
-    "todoNote": "Wannan kuma yana ba mu damar tunatar da kai ayyukan da ka zaɓa."
+    "todoNote": "Wannan kuma yana ba mu damar tunatar da kai ayyukan da ka zaɓa.",
+    "leadLabel": "Tuna min kafin abubuwa su fara",
+    "leadMinutes": "minti {minutes}",
+    "leadHour": "awa 1",
+    "leadHint": "Ana amfani da shi don zaman karatu da ayyukan da ka danna Tuna min."
   },
   "todo": {
     "title": "Jerin Ayyuka",
@@ -700,5 +716,20 @@
     "ready": "Sabon sigar ya shirya.",
     "refresh": "Wartsake",
     "refreshing": "Ana wartsakewa…"
+  },
+  "progress": {
+    "title": "Cigaba na",
+    "summaryEmpty": "Kammala zamanka na farko don ganin cigabanka",
+    "summaryWeek": "zama {done} daga {total} a wannan mako",
+    "empty": "Cigabanka zai bayyana a nan bayan zamanka na farko na karatu.",
+    "thisWeek": "Wannan makon",
+    "weekCount": "{done} daga {total}",
+    "noneThisWeek": "Babu zama",
+    "topicsDone": "{count, plural, one {batu # an yi masa alama} other {batutuwa # an yi musu alama}}",
+    "examIn": "{days, plural, =0 {Jarrabawa yau} one {Jarrabawa nan da rana #} other {Jarrabawa nan da kwana #}}",
+    "allTime": "{count, plural, one {zama # an kammala gaba ɗaya} other {zama # an kammala gaba ɗaya}}",
+    "minutesShort": "minti {minutes}",
+    "hoursShort": "awa {hours}",
+    "hoursMinutesShort": "awa {hours} minti {minutes}"
   }
 }

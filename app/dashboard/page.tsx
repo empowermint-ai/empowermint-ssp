@@ -11,6 +11,8 @@ import DeviceRecorder from '@/components/DeviceRecorder';
 import ReminderCard from '@/components/push/ReminderCard';
 import StreakStatus from '@/components/streak/StreakStatus';
 import TodoCard from '@/components/todo/TodoCard';
+import ProgressCard from '@/components/progress/ProgressCard';
+import { buildProgress } from '@/lib/progress';
 import BottomNav from '@/components/BottomNav';
 import { NAV_HEIGHT } from '@/lib/layout';
 import { nextExamDate } from '@/lib/nextExamDate';
@@ -54,6 +56,7 @@ export default async function DashboardPage() {
     { data: initialPlanRows },
     { count: completedSessionsCount },
     { data: existingReview },
+    { data: progressRows },
   ] = await Promise.all([
     supabase.auth.getUser(),
     supabase
@@ -69,7 +72,7 @@ export default async function DashboardPage() {
     supabase
       .from('daily_plans')
       .select(
-        'id, subject_id, session_order, completed, suggested_start_time, topic, topic_completed, subjects(subject_name, confidence_score)'
+        'id, subject_id, session_order, completed, suggested_start_time, remind, topic, topic_completed, subjects(subject_name, confidence_score)'
       )
       .eq('user_id', user.id)
       .eq('plan_date', todayStr)
@@ -80,6 +83,12 @@ export default async function DashboardPage() {
       .eq('user_id', user.id)
       .eq('completed', true),
     supabase.from('app_reviews').select('id').eq('user_id', user.id).maybeSingle(),
+    supabase
+      .from('daily_plans')
+      .select('subject_id, plan_date, completed, topic_completed')
+      .eq('user_id', user.id)
+      .lte('plan_date', todayStr)
+      .limit(5000),
   ]);
 
   if (!verified.user) {
@@ -185,7 +194,7 @@ export default async function DashboardPage() {
         const { data: inserted } = await supabase
           .from('daily_plans')
           .insert(rowsToInsert)
-          .select('id, subject_id, session_order, completed, suggested_start_time, topic, topic_completed, subjects(subject_name, confidence_score)');
+          .select('id, subject_id, session_order, completed, suggested_start_time, remind, topic, topic_completed, subjects(subject_name, confidence_score)');
         planRows = inserted ?? [];
       }
     }
@@ -202,6 +211,7 @@ export default async function DashboardPage() {
       confidence_score: subject?.confidence_score ?? null,
       exam_date: nextExamBySubjectId.get(row.subject_id) ?? null,
       suggested_start_time: row.suggested_start_time,
+      remind: row.remind,
       completed: row.completed,
       session_order: row.session_order,
       topic: row.topic,
@@ -215,6 +225,12 @@ export default async function DashboardPage() {
     confidence_score: s.confidence_score,
     exam_date: s.nextExam,
   }));
+
+  const progress = buildProgress(
+    progressRows ?? [],
+    subjectsWithNextExam.map((s) => ({ id: s.id, subject_name: s.subject_name, nextExam: s.nextExam })),
+    todayStr
+  );
 
   const allExamsDone = subjects.length > 0 && needsNewDate.length === subjects.length;
 
@@ -269,6 +285,8 @@ export default async function DashboardPage() {
         exams={allUpcomingExams}
         grade={profile?.grade ?? null}
       />
+
+      <ProgressCard progress={progress} />
 
       {showReviewPrompt && <AppReviewPrompt userId={user.id} />}
 

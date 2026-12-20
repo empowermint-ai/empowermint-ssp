@@ -301,7 +301,19 @@
     "summaryExamsDone": "Al die eksamens is klaar. Tik om jou volgende datums by te voeg",
     "summaryNeedDates": "Sommige eksamens is klaar. Tik om nuwe datums by te voeg",
     "summaryNone": "Geen sessies vandag nie",
-    "addShort": "+ Voeg by"
+    "addShort": "+ Voeg by",
+    "sessionTime": {
+      "title": "Wanneer gaan jy {subject} studeer?",
+      "set": "Stel 'n studietyd vir {subject}",
+      "afterSchool": "Na skool",
+      "evening": "Aand",
+      "night": "Nag",
+      "pick": "Kies 'n tyd",
+      "remind": "Herinner my voor dit begin",
+      "save": "Stoor tyd",
+      "clear": "Verwyder tyd",
+      "error": "Kon nie die tyd stoor nie. Probeer weer."
+    }
   },
   "share": {
     "share": "Deel",
@@ -595,7 +607,11 @@
     "todoBodyOne": "{task} kom om {time} aan.",
     "todoBodyMany": "{count} dinge kom aan: {list}.",
     "actionTodos": "Maak my lys oop",
-    "todoNote": "Dit laat ons ook toe om jou te herinner aan die taaklys-items wat jy kies."
+    "todoNote": "Dit laat ons ook toe om jou te herinner aan die taaklys-items wat jy kies.",
+    "leadLabel": "Herinner my voordat dinge begin",
+    "leadMinutes": "{minutes} min",
+    "leadHour": "1 uur",
+    "leadHint": "Geld vir studiesessies en to-doos waar jy Herinner my druk."
   },
   "todo": {
     "title": "Taaklys",
@@ -700,5 +716,20 @@
     "ready": "’n Nuwe weergawe is gereed.",
     "refresh": "Verfris",
     "refreshing": "Verfris tans…"
+  },
+  "progress": {
+    "title": "My vordering",
+    "summaryEmpty": "Voltooi jou eerste sessie om jou vordering te sien",
+    "summaryWeek": "{done} van {total} sessies hierdie week",
+    "empty": "Jou vordering sal hier wys ná jou eerste studiesessie.",
+    "thisWeek": "Hierdie week",
+    "weekCount": "{done} van {total}",
+    "noneThisWeek": "Geen sessies nie",
+    "topicsDone": "{count, plural, one {# onderwerp afgemerk} other {# onderwerpe afgemerk}}",
+    "examIn": "{days, plural, =0 {Eksamen vandag} one {Eksamen oor # dag} other {Eksamen oor # dae}}",
+    "allTime": "{count, plural, one {# sessie altesaam voltooi} other {# sessies altesaam voltooi}}",
+    "minutesShort": "{minutes} min",
+    "hoursShort": "{hours} u",
+    "hoursMinutesShort": "{hours} u {minutes} min"
   }
 }

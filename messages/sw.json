@@ -301,7 +301,19 @@
     "summaryExamsDone": "Mitihani yote imeisha. Gusa kuongeza tarehe zako zinazofuata",
     "summaryNeedDates": "Baadhi ya mitihani imeisha. Gusa kuongeza tarehe mpya",
     "summaryNone": "Hakuna vipindi leo",
-    "addShort": "+ Ongeza"
+    "addShort": "+ Ongeza",
+    "sessionTime": {
+      "title": "Utasoma {subject} lini?",
+      "set": "Weka muda wa kusoma {subject}",
+      "afterSchool": "Baada ya shule",
+      "evening": "Jioni",
+      "night": "Usiku",
+      "pick": "Chagua muda",
+      "remind": "Nikumbushe kabla haijaanza",
+      "save": "Hifadhi muda",
+      "clear": "Futa muda",
+      "error": "Imeshindwa kuhifadhi muda. Jaribu tena."
+    }
   },
   "share": {
     "share": "Shiriki",
@@ -595,7 +607,11 @@
     "todoBodyOne": "{task} inakuja saa {time}.",
     "todoBodyMany": "Mambo {count} yanakuja: {list}.",
     "actionTodos": "Fungua orodha yangu",
-    "todoNote": "Hii pia inatuwezesha kukukumbusha kuhusu kazi unazochagua."
+    "todoNote": "Hii pia inatuwezesha kukukumbusha kuhusu kazi unazochagua.",
+    "leadLabel": "Nikumbushe kabla mambo hayajaanza",
+    "leadMinutes": "dakika {minutes}",
+    "leadHour": "saa 1",
+    "leadHint": "Hutumika kwa vipindi vya kusoma na kazi ambapo unagusa Nikumbushe."
   },
   "todo": {
     "title": "Orodha ya Kazi",
@@ -700,5 +716,20 @@
     "ready": "Toleo jipya liko tayari.",
     "refresh": "Onyesha upya",
     "refreshing": "Inaonyesha upya…"
+  },
+  "progress": {
+    "title": "Maendeleo yangu",
+    "summaryEmpty": "Maliza kipindi chako cha kwanza uone maendeleo yako",
+    "summaryWeek": "vipindi {done} kati ya {total} wiki hii",
+    "empty": "Maendeleo yako yataonekana hapa baada ya kipindi chako cha kwanza cha kusoma.",
+    "thisWeek": "Wiki hii",
+    "weekCount": "{done} kati ya {total}",
+    "noneThisWeek": "Hakuna vipindi",
+    "topicsDone": "{count, plural, one {mada # imewekwa alama} other {mada # zimewekwa alama}}",
+    "examIn": "{days, plural, =0 {Mtihani leo} one {Mtihani baada ya siku #} other {Mtihani baada ya siku #}}",
+    "allTime": "{count, plural, one {kipindi # kimekamilika kwa jumla} other {vipindi # vimekamilika kwa jumla}}",
+    "minutesShort": "dakika {minutes}",
+    "hoursShort": "saa {hours}",
+    "hoursMinutesShort": "saa {hours} dakika {minutes}"
   }
 }

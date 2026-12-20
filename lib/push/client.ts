@@ -67,6 +67,15 @@ export async function changeReminderHour(hour: number): Promise<boolean> {
   return !!res?.ok;
 }
 
+export async function changeReminderLead(leadMinutes: number): Promise<boolean> {
+  const res = await fetch('/api/push/settings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ leadMinutes }),
+  }).catch(() => null);
+  return !!res?.ok;
+}
+
 export async function disableReminders(): Promise<boolean> {
   try {
     const registration = await navigator.serviceWorker.ready;
@@ -84,10 +93,10 @@ export async function disableReminders(): Promise<boolean> {
 }
 
 /** Reminders count as on only if this phone still holds a live subscription. */
-export async function fetchReminderSettings(): Promise<{ enabled: boolean; hour: number } | null> {
+export async function fetchReminderSettings(): Promise<{ enabled: boolean; hour: number; leadMinutes: number } | null> {
   const res = await fetch('/api/push/settings').catch(() => null);
   if (!res?.ok) return null;
-  const settings: { enabled: boolean; hour: number } = await res.json();
+  const settings: { enabled: boolean; hour: number; leadMinutes: number } = await res.json();
   if (settings.enabled && pushSupported()) {
     try {
       const registration = await navigator.serviceWorker.ready;

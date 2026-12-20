@@ -40,3 +40,8 @@ export function isDue(
   if (push.lastSentOn === local.date) return false;
   return local.hour >= push.hour && local.hour < push.hour + CATCH_UP_HOURS;
 }
+
+/** The lead times a learner can choose between for to-do and session reminders, in minutes. */
+export const LEAD_CHOICES = [10, 30, 60] as const;
+export const isValidLead = (value: unknown): value is (typeof LEAD_CHOICES)[number] =>
+  typeof value === 'number' && (LEAD_CHOICES as readonly number[]).includes(value);

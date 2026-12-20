@@ -301,7 +301,19 @@
     "summaryExamsDone": "Zonke izivivinyo seziphelile. Thinta ukufaka izinsuku zakho ezilandelayo",
     "summaryNeedDates": "Ezinye izivivinyo seziphelile. Thinta ukufaka izinsuku ezintsha",
     "summaryNone": "Azikho izikhathi zokufunda namuhla",
-    "addShort": "+ Engeza"
+    "addShort": "+ Engeza",
+    "sessionTime": {
+      "title": "Uzofunda nini i-{subject}?",
+      "set": "Setha isikhathi sokufunda se-{subject}",
+      "afterSchool": "Ngemva kwesikole",
+      "evening": "Kusihlwa",
+      "night": "Ebusuku",
+      "pick": "Khetha isikhathi",
+      "remind": "Ngikhumbuze ngaphambi kokuba siqale",
+      "save": "Gcina isikhathi",
+      "clear": "Susa isikhathi",
+      "error": "Ayikwazanga ukugcina isikhathi. Zama futhi."
+    }
   },
   "share": {
     "share": "Yabelana",
@@ -595,7 +607,11 @@
     "todoBodyOne": "I-{task} isizokwenzeka ngo-{time}.",
     "todoBodyMany": "Izinto ezingu-{count} ezizokwenzeka: {list}.",
     "actionTodos": "Vula uhlu lwami",
-    "todoNote": "Lokhu kusivumela futhi ukuthi sikukhumbuze ngezinto ozikhethayo ohlwini lwakho."
+    "todoNote": "Lokhu kusivumela futhi ukuthi sikukhumbuze ngezinto ozikhethayo ohlwini lwakho.",
+    "leadLabel": "Ngikhumbuze ngaphambi kokuba izinto ziqale",
+    "leadMinutes": "imizuzu engu-{minutes}",
+    "leadHour": "ihora elilodwa",
+    "leadHint": "Kusetshenziswa ezikhathini zokufunda nakumathasku lapho uthinta Ngikhumbuze."
   },
   "todo": {
     "title": "Uhlu Lwemisebenzi",
@@ -700,5 +716,20 @@
     "ready": "Inguqulo entsha isilungile.",
     "refresh": "Vuselela",
     "refreshing": "Iyavuselela…"
+  },
+  "progress": {
+    "title": "Inqubekelaphambili yami",
+    "summaryEmpty": "Qeda isikhathi sakho sokuqala ukuze ubone inqubekelaphambili yakho",
+    "summaryWeek": "{done} kwezingu-{total} izikhathi kuleli sonto",
+    "empty": "Inqubekelaphambili yakho izobonakala lapha ngemva kwesikhathi sakho sokuqala sokufunda.",
+    "thisWeek": "Kuleli sonto",
+    "weekCount": "{done} kwezingu-{total}",
+    "noneThisWeek": "Azikho izikhathi",
+    "topicsDone": "{count, plural, one {# isihloko sifakwe uphawu} other {# izihloko zifakwe uphawu}}",
+    "examIn": "{days, plural, =0 {Isivivinyo namuhla} one {Isivivinyo emva kosuku #} other {Isivivinyo emva kwezinsuku #}}",
+    "allTime": "{count, plural, one {# isikhathi siqediwe sisonke} other {# izikhathi ziqediwe zisonke}}",
+    "minutesShort": "imizuzu engu-{minutes}",
+    "hoursShort": "amahora angu-{hours}",
+    "hoursMinutesShort": "{hours} h {minutes} min"
   }
 }

@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useToast } from '@/components/i18n/ToastProvider';
 import { isIOSDevice } from '@/lib/installPrompt';
-import { PUSH_HOURS } from '@/lib/push/schedule';
+import { LEAD_CHOICES, PUSH_HOURS } from '@/lib/push/schedule';
 import {
   DEFAULT_PUSH_HOUR,
   changeReminderHour,
+  changeReminderLead,
   disableReminders,
   enableReminders,
   fetchReminderSettings,
@@ -23,6 +24,7 @@ export default function ReminderSheet({ onClose }: { onClose: () => void }) {
   const [loaded, setLoaded] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [hour, setHour] = useState(DEFAULT_PUSH_HOUR);
+  const [lead, setLead] = useState(30);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const supported = pushSupported();
@@ -37,6 +39,7 @@ export default function ReminderSheet({ onClose }: { onClose: () => void }) {
       if (s) {
         setEnabled(s.enabled);
         setHour(s.hour);
+        setLead(s.leadMinutes ?? 30);
       }
       setLoaded(true);
     });
@@ -50,6 +53,7 @@ export default function ReminderSheet({ onClose }: { onClose: () => void }) {
     setBusy(true);
     setMessage(null);
     const result = await enableReminders(hour);
+    if (result === 'ok') await changeReminderLead(lead);
     setBusy(false);
     if (result === 'ok') {
       show(t('savedToast', { time: formatHour(hour) }));
@@ -62,7 +66,7 @@ export default function ReminderSheet({ onClose }: { onClose: () => void }) {
   async function saveTime() {
     setBusy(true);
     setMessage(null);
-    const ok = await changeReminderHour(hour);
+    const ok = (await changeReminderHour(hour)) && (await changeReminderLead(lead));
     setBusy(false);
     if (ok) {
       show(t('savedToast', { time: formatHour(hour) }));
@@ -119,6 +123,27 @@ export default function ReminderSheet({ onClose }: { onClose: () => void }) {
                 ))}
               </select>
             </label>
+
+            <div className="mt-4">
+              <p className="font-body text-[14px] text-text-primary">{t('leadLabel')}</p>
+              <div role="radiogroup" aria-label={t('leadLabel')} className="mt-2 flex gap-2">
+                {LEAD_CHOICES.map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="radio"
+                    aria-checked={lead === m}
+                    onClick={() => setLead(m)}
+                    className={`flex-1 rounded-full py-[10px] font-body text-[13px] font-medium ${
+                      lead === m ? 'bg-orange text-white' : 'bg-field text-text-body'
+                    }`}
+                  >
+                    {m === 60 ? t('leadHour') : t('leadMinutes', { minutes: m })}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 font-body text-[12px] text-text-muted">{t('leadHint')}</p>
+            </div>
 
             {message && <p className="mt-3 font-body text-[12.5px] text-error">{message}</p>}
 

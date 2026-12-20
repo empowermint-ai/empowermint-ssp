@@ -301,7 +301,19 @@
     "summaryExamsDone": "Todos os exames terminaram. Toca para adicionar as próximas datas",
     "summaryNeedDates": "Alguns exames terminaram. Toca para adicionar novas datas",
     "summaryNone": "Sem sessões hoje",
-    "addShort": "+ Adicionar"
+    "addShort": "+ Adicionar",
+    "sessionTime": {
+      "title": "Quando vais estudar {subject}?",
+      "set": "Definir uma hora de estudo para {subject}",
+      "afterSchool": "Depois da escola",
+      "evening": "Noite",
+      "night": "Madrugada",
+      "pick": "Escolher uma hora",
+      "remind": "Lembrar-me antes de começar",
+      "save": "Guardar hora",
+      "clear": "Limpar hora",
+      "error": "Não foi possível guardar a hora. Tenta de novo."
+    }
   },
   "share": {
     "share": "Partilhar",
@@ -595,7 +607,11 @@
     "todoBodyOne": "{task} é às {time}.",
     "todoBodyMany": "{count} coisas a caminho: {list}.",
     "actionTodos": "Abrir a minha lista",
-    "todoNote": "Isto também nos permite lembrar-te das tarefas que escolheres."
+    "todoNote": "Isto também nos permite lembrar-te das tarefas que escolheres.",
+    "leadLabel": "Lembrar-me antes de começar",
+    "leadMinutes": "{minutes} min",
+    "leadHour": "1 hora",
+    "leadHint": "Usado nas sessões de estudo e tarefas em que tocas em Lembrar-me."
   },
   "todo": {
     "title": "Lista de tarefas",
@@ -700,5 +716,20 @@
     "ready": "Uma nova versão está pronta.",
     "refresh": "Atualizar",
     "refreshing": "A atualizar…"
+  },
+  "progress": {
+    "title": "O meu progresso",
+    "summaryEmpty": "Termina a tua primeira sessão para ver o teu progresso",
+    "summaryWeek": "{done} de {total} sessões esta semana",
+    "empty": "O teu progresso aparecerá aqui depois da tua primeira sessão de estudo.",
+    "thisWeek": "Esta semana",
+    "weekCount": "{done} de {total}",
+    "noneThisWeek": "Sem sessões",
+    "topicsDone": "{count, plural, one {# tópico marcado} other {# tópicos marcados}}",
+    "examIn": "{days, plural, =0 {Exame hoje} one {Exame em # dia} other {Exame em # dias}}",
+    "allTime": "{count, plural, one {# sessão concluída no total} other {# sessões concluídas no total}}",
+    "minutesShort": "{minutes} min",
+    "hoursShort": "{hours} h",
+    "hoursMinutesShort": "{hours} h {minutes} min"
   }
 }

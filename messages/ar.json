@@ -301,7 +301,19 @@
     "summaryExamsDone": "انتهت جميع الامتحانات. اضغط لإضافة مواعيدك القادمة",
     "summaryNeedDates": "انتهت بعض الامتحانات. اضغط لإضافة مواعيد جديدة",
     "summaryNone": "لا توجد جلسات اليوم",
-    "addShort": "+ إضافة"
+    "addShort": "+ إضافة",
+    "sessionTime": {
+      "title": "متى ستدرس {subject}؟",
+      "set": "حدّد وقتًا لدراسة {subject}",
+      "afterSchool": "بعد المدرسة",
+      "evening": "المساء",
+      "night": "الليل",
+      "pick": "اختر وقتًا",
+      "remind": "ذكّرني قبل أن تبدأ",
+      "save": "احفظ الوقت",
+      "clear": "امسح الوقت",
+      "error": "تعذّر حفظ الوقت. حاول مرة أخرى."
+    }
   },
   "share": {
     "share": "مشاركة",
@@ -595,7 +607,11 @@
     "todoBodyOne": "موعد {task} عند {time}.",
     "todoBodyMany": "{count} مهام قريبة: {list}.",
     "actionTodos": "افتح قائمتي",
-    "todoNote": "هذا يتيح لنا أيضًا تذكيرك بالمهام التي تختارها."
+    "todoNote": "هذا يتيح لنا أيضًا تذكيرك بالمهام التي تختارها.",
+    "leadLabel": "ذكّرني قبل أن تبدأ الأمور",
+    "leadMinutes": "{minutes} دقيقة",
+    "leadHour": "ساعة واحدة",
+    "leadHint": "يُستخدم لجلسات الدراسة والمهام التي تضغط عليها «ذكّرني»."
   },
   "todo": {
     "title": "قائمة المهام",
@@ -700,5 +716,20 @@
     "ready": "إصدار جديد جاهز.",
     "refresh": "تحديث",
     "refreshing": "جارٍ التحديث…"
+  },
+  "progress": {
+    "title": "تقدّمي",
+    "summaryEmpty": "أنهِ جلستك الأولى لترى تقدّمك",
+    "summaryWeek": "{done} من {total} جلسات هذا الأسبوع",
+    "empty": "سيظهر تقدّمك هنا بعد جلسة دراستك الأولى.",
+    "thisWeek": "هذا الأسبوع",
+    "weekCount": "{done} من {total}",
+    "noneThisWeek": "لا توجد جلسات",
+    "topicsDone": "{count, plural, one {# موضوع تم تحديده} other {# مواضيع تم تحديدها}}",
+    "examIn": "{days, plural, =0 {الامتحان اليوم} one {الامتحان بعد # يوم} other {الامتحان بعد # أيام}}",
+    "allTime": "{count, plural, one {# جلسة مكتملة في المجموع} other {# جلسات مكتملة في المجموع}}",
+    "minutesShort": "{minutes} د",
+    "hoursShort": "{hours} س",
+    "hoursMinutesShort": "{hours} س {minutes} د"
   }
 }

@@ -301,7 +301,19 @@
     "summaryExamsDone": "All exams done. Tap to add your next dates",
     "summaryNeedDates": "Some exams are finished. Tap to add new dates",
     "summaryNone": "No sessions today",
-    "addShort": "+ Add"
+    "addShort": "+ Add",
+    "sessionTime": {
+      "title": "When will you study {subject}?",
+      "set": "Set a study time for {subject}",
+      "afterSchool": "After school",
+      "evening": "Evening",
+      "night": "Night",
+      "pick": "Pick a time",
+      "remind": "Remind me before it starts",
+      "save": "Save time",
+      "clear": "Clear time",
+      "error": "Could not save the time. Try again."
+    }
   },
   "share": {
     "share": "Share",
@@ -595,7 +607,11 @@
     "todoBodyOne": "{task} is coming up at {time}.",
     "todoBodyMany": "{count} things coming up: {list}.",
     "actionTodos": "Open my list",
-    "todoNote": "This also lets us remind you about the to-dos you choose."
+    "todoNote": "This also lets us remind you about the to-dos you choose.",
+    "leadLabel": "Remind me before things start",
+    "leadMinutes": "{minutes} min",
+    "leadHour": "1 hour",
+    "leadHint": "Used for study sessions and to-dos where you tap Remind me."
   },
   "todo": {
     "title": "To Do List",
@@ -700,5 +716,20 @@
     "ready": "A fresh version is ready.",
     "refresh": "Refresh",
     "refreshing": "Refreshing…"
+  },
+  "progress": {
+    "title": "My Progress",
+    "summaryEmpty": "Finish your first session to see your progress",
+    "summaryWeek": "{done} of {total} sessions this week",
+    "empty": "Your progress will show here after your first study session.",
+    "thisWeek": "This week",
+    "weekCount": "{done} of {total}",
+    "noneThisWeek": "No sessions",
+    "topicsDone": "{count, plural, one {# topic ticked off} other {# topics ticked off}}",
+    "examIn": "{days, plural, =0 {Exam today} one {Exam in # day} other {Exam in # days}}",
+    "allTime": "{count, plural, one {# session completed in total} other {# sessions completed in total}}",
+    "minutesShort": "{minutes} min",
+    "hoursShort": "{hours} h",
+    "hoursMinutesShort": "{hours} h {minutes} min"
   }
 }

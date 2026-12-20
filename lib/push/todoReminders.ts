@@ -2,9 +2,11 @@ import { createTranslator } from 'next-intl';
 import { getDir } from '@/config/locales';
 import { loadMessages } from '@/lib/i18n/loadMessages';
 import { localHourAndDate } from '@/lib/push/schedule';
+import { presetSubjectId } from '@/lib/i18n/subjects';
 
-/** How long before a task's time the reminder goes out. */
+/** How long before a task's time the reminder goes out, unless the learner chose otherwise. */
 export const LEAD_MINUTES = 30;
+export { LEAD_CHOICES, isValidLead } from '@/lib/push/schedule';
 /** At most this many task reminders per learner in any 24 hours. */
 export const MAX_PER_DAY = 3;
 /** Local hours in which no task reminder is sent: before 06:00 and from 22:00. */
@@ -54,9 +56,10 @@ export function isReminderDue(args: {
   timeZone: string;
   createdAt: string;
   now: Date;
+  leadMinutes?: number;
 }): boolean {
   const due = dueInstant(args.dueDate, args.dueTime, args.timeZone);
-  const remindAt = due - LEAD_MINUTES * 60_000;
+  const remindAt = due - (args.leadMinutes ?? LEAD_MINUTES) * 60_000;
   const t = args.now.getTime();
   return t >= remindAt && t < due && new Date(args.createdAt).getTime() <= remindAt;
 }
@@ -92,4 +95,13 @@ export async function buildTodoReminderMessage(input: { locale: string; tasks: R
     url: '/dashboard',
     tag: 'todo-reminder',
   };
+}
+
+/** A stored subject name in the learner's language (custom subjects stay as typed). */
+export async function subjectLabelFor(locale: string, stored: string): Promise<string> {
+  const messages = await loadMessages(locale);
+  type Translate = ((key: string) => string) & { has: (key: string) => boolean };
+  const presets = createTranslator({ locale, messages, namespace: 'presets' }) as unknown as Translate;
+  const id = presetSubjectId(stored);
+  return id && presets.has(id) ? presets(id) : stored;
 }

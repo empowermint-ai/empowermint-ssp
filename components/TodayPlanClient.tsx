@@ -10,6 +10,7 @@ import { hasMultipleLanguages } from '@/config/locales';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabaseClient';
 import ProgressStrip from '@/components/ProgressStrip';
+import SessionTimeSheet from '@/components/SessionTimeSheet';
 import SharePlanButton from '@/components/SharePlanButton';
 import type { PlanPdfExam } from '@/lib/buildPlanPdf';
 import { openDatePicker } from '@/lib/openDatePicker';
@@ -21,6 +22,7 @@ interface Session {
   confidence_score: number | null;
   exam_date: string | null;
   suggested_start_time: string | null;
+  remind: boolean;
   completed: boolean;
   session_order: number;
   topic: string | null;
@@ -37,6 +39,15 @@ interface AvailableSubject {
 interface NeedsNewDateSubject {
   id: string;
   subject_name: string;
+}
+
+function ClockIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 7.5V12l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
 function NoteIcon() {
@@ -83,6 +94,7 @@ export default function TodayPlanClient({
   const [needsNewDate, setNeedsNewDate] = useState(initialNeedsNewDate);
   const [adding, setAdding] = useState(false);
   const [picking, setPicking] = useState(false);
+  const [timeFor, setTimeFor] = useState<string | null>(null);
   const [planOpen, setPlanOpen] = useState(false);
   const [addingDateId, setAddingDateId] = useState<string | null>(null);
   const [dateError, setDateError] = useState<string | null>(null);
@@ -162,7 +174,7 @@ export default function TodayPlanClient({
         plan_date: todayStr,
         session_order: nextOrder,
       })
-      .select('id, session_order, completed, suggested_start_time')
+      .select('id, session_order, completed, suggested_start_time, remind')
       .single();
 
     setAdding(false);
@@ -178,6 +190,7 @@ export default function TodayPlanClient({
         confidence_score: subject.confidence_score,
         exam_date: subject.exam_date,
         suggested_start_time: data.suggested_start_time,
+        remind: data.remind,
         completed: data.completed,
         session_order: data.session_order,
         topic: null,
@@ -185,6 +198,26 @@ export default function TodayPlanClient({
       },
     ]);
     setPicking(false);
+  }
+
+  async function saveSessionTime(session: Session, time: string, remind: boolean): Promise<boolean> {
+    const { error } = await supabase
+      .from('daily_plans')
+      .update({ suggested_start_time: time, remind, remind_set_at: new Date().toISOString(), reminder_sent_at: null })
+      .eq('id', session.id);
+    if (error) return false;
+    setSessions((prev) => prev.map((s) => (s.id === session.id ? { ...s, suggested_start_time: time, remind } : s)));
+    return true;
+  }
+
+  async function clearSessionTime(session: Session): Promise<boolean> {
+    const { error } = await supabase
+      .from('daily_plans')
+      .update({ suggested_start_time: null, remind: false, remind_set_at: null, reminder_sent_at: null })
+      .eq('id', session.id);
+    if (error) return false;
+    setSessions((prev) => prev.map((s) => (s.id === session.id ? { ...s, suggested_start_time: null, remind: false } : s)));
+    return true;
   }
 
   async function handleRemoveSession(session: Session) {
@@ -347,11 +380,26 @@ export default function TodayPlanClient({
                   {t('sessionMinutes', { minutes: 25 })}
                 </span>
                 {session.suggested_start_time && (
-                  <span className="font-body text-[11px] text-text-muted">
-                    {session.suggested_start_time}
+                  <span className="font-body text-[11px] font-medium text-orange-text whitespace-nowrap">
+                    {session.suggested_start_time.slice(0, 5)}
                   </span>
                 )}
               </div>
+              {!session.completed && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setTimeFor(session.id);
+                  }}
+                  aria-label={t('sessionTime.set', { subject: subjectLabel(session.subject_name) })}
+                  className={`flex items-center justify-center w-[24px] h-[24px] rounded-full flex-shrink-0 ${
+                    session.suggested_start_time ? 'text-orange-text' : 'text-text-muted'
+                  }`}
+                >
+                  <ClockIcon />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={(e) => {
@@ -499,6 +547,20 @@ export default function TodayPlanClient({
           </div>
         )}
       </section>
+
+      {timeFor && (() => {
+        const target = sessions.find((x) => x.id === timeFor);
+        return target ? (
+          <SessionTimeSheet
+            subject={subjectLabel(target.subject_name)}
+            initialTime={target.suggested_start_time}
+            initialRemind={target.remind}
+            onSave={(time, remind) => saveSessionTime(target, time, remind)}
+            onClear={() => clearSessionTime(target)}
+            onClose={() => setTimeFor(null)}
+          />
+        ) : null;
+      })()}
     </>
   );
 }

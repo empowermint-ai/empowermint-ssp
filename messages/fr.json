@@ -301,7 +301,19 @@
     "summaryExamsDone": "Tous les examens sont terminés. Touche pour ajouter tes prochaines dates",
     "summaryNeedDates": "Certains examens sont terminés. Touche pour ajouter de nouvelles dates",
     "summaryNone": "Aucune séance aujourd’hui",
-    "addShort": "+ Ajouter"
+    "addShort": "+ Ajouter",
+    "sessionTime": {
+      "title": "Quand vas-tu étudier {subject} ?",
+      "set": "Choisir une heure d’étude pour {subject}",
+      "afterSchool": "Après l’école",
+      "evening": "Soir",
+      "night": "Nuit",
+      "pick": "Choisir une heure",
+      "remind": "Me rappeler avant le début",
+      "save": "Enregistrer l’heure",
+      "clear": "Effacer l’heure",
+      "error": "Impossible d’enregistrer l’heure. Réessaie."
+    }
   },
   "share": {
     "share": "Partager",
@@ -595,7 +607,11 @@
     "todoBodyOne": "{task} arrive à {time}.",
     "todoBodyMany": "{count} choses à venir : {list}.",
     "actionTodos": "Ouvrir ma liste",
-    "todoNote": "Cela nous permet aussi de te rappeler les tâches que tu choisis."
+    "todoNote": "Cela nous permet aussi de te rappeler les tâches que tu choisis.",
+    "leadLabel": "Me rappeler avant le début",
+    "leadMinutes": "{minutes} min",
+    "leadHour": "1 heure",
+    "leadHint": "Pour les séances d’étude et les tâches où tu touches Me rappeler."
   },
   "todo": {
     "title": "Liste de tâches",
@@ -700,5 +716,20 @@
     "ready": "Une nouvelle version est prête.",
     "refresh": "Actualiser",
     "refreshing": "Actualisation…"
+  },
+  "progress": {
+    "title": "Ma progression",
+    "summaryEmpty": "Termine ta première séance pour voir ta progression",
+    "summaryWeek": "{done} séances sur {total} cette semaine",
+    "empty": "Ta progression s’affichera ici après ta première séance d’étude.",
+    "thisWeek": "Cette semaine",
+    "weekCount": "{done} sur {total}",
+    "noneThisWeek": "Aucune séance",
+    "topicsDone": "{count, plural, one {# sujet coché} other {# sujets cochés}}",
+    "examIn": "{days, plural, =0 {Examen aujourd’hui} one {Examen dans # jour} other {Examen dans # jours}}",
+    "allTime": "{count, plural, one {# séance terminée au total} other {# séances terminées au total}}",
+    "minutesShort": "{minutes} min",
+    "hoursShort": "{hours} h",
+    "hoursMinutesShort": "{hours} h {minutes} min"
   }
 }

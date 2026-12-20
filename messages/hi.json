@@ -301,7 +301,19 @@
     "summaryExamsDone": "सभी परीक्षाएँ पूरी हो गईं। अपनी अगली तारीखें जोड़ने के लिए टैप करें",
     "summaryNeedDates": "कुछ परीक्षाएँ पूरी हो गईं। नई तारीखें जोड़ने के लिए टैप करें",
     "summaryNone": "आज कोई सत्र नहीं",
-    "addShort": "+ जोड़ें"
+    "addShort": "+ जोड़ें",
+    "sessionTime": {
+      "title": "आप {subject} कब पढ़ेंगे?",
+      "set": "{subject} की पढ़ाई का समय तय करें",
+      "afterSchool": "स्कूल के बाद",
+      "evening": "शाम",
+      "night": "रात",
+      "pick": "समय चुनें",
+      "remind": "शुरू होने से पहले मुझे याद दिलाएँ",
+      "save": "समय सहेजें",
+      "clear": "समय हटाएँ",
+      "error": "समय सहेजा नहीं जा सका। फिर से कोशिश करें।"
+    }
   },
   "share": {
     "share": "साझा करें",
@@ -595,7 +607,11 @@
     "todoBodyOne": "{task} {time} बजे है।",
     "todoBodyMany": "{count} काम आने वाले हैं: {list}।",
     "actionTodos": "मेरी सूची खोलें",
-    "todoNote": "इससे हम आपके चुने हुए कामों की याद भी दिला सकते हैं।"
+    "todoNote": "इससे हम आपके चुने हुए कामों की याद भी दिला सकते हैं।",
+    "leadLabel": "शुरू होने से पहले मुझे याद दिलाएँ",
+    "leadMinutes": "{minutes} मिनट",
+    "leadHour": "1 घंटा",
+    "leadHint": "पढ़ाई के सत्रों और उन कामों के लिए जहाँ आप याद दिलाएँ चुनते हैं।"
   },
   "todo": {
     "title": "काम की सूची",
@@ -700,5 +716,20 @@
     "ready": "नया संस्करण तैयार है।",
     "refresh": "रीफ़्रेश करें",
     "refreshing": "रीफ़्रेश हो रहा है…"
+  },
+  "progress": {
+    "title": "मेरी प्रगति",
+    "summaryEmpty": "अपनी प्रगति देखने के लिए पहला सत्र पूरा करें",
+    "summaryWeek": "इस सप्ताह {total} में से {done} सत्र",
+    "empty": "पहले पढ़ाई सत्र के बाद आपकी प्रगति यहाँ दिखेगी।",
+    "thisWeek": "इस सप्ताह",
+    "weekCount": "{total} में से {done}",
+    "noneThisWeek": "कोई सत्र नहीं",
+    "topicsDone": "{count, plural, one {# विषय पूरा हुआ} other {# विषय पूरे हुए}}",
+    "examIn": "{days, plural, =0 {परीक्षा आज है} one {परीक्षा # दिन में} other {परीक्षा # दिन में}}",
+    "allTime": "{count, plural, one {कुल # सत्र पूरा हुआ} other {कुल # सत्र पूरे हुए}}",
+    "minutesShort": "{minutes} मिनट",
+    "hoursShort": "{hours} घंटे",
+    "hoursMinutesShort": "{hours} घंटे {minutes} मिनट"
   }
 }
