@@ -710,7 +710,11 @@
     "help": "Msaada na usaidizi",
     "checkUpdates": "Angalia masasisho",
     "checking": "Inaangalia…",
-    "upToDate": "Una toleo jipya zaidi"
+    "upToDate": "Una toleo jipya zaidi",
+    "photoAdd": "Ongeza picha ya wasifu",
+    "photoChange": "Badilisha picha ya wasifu",
+    "photoRemove": "Ondoa picha",
+    "photoError": "Imeshindwa kuhifadhi picha yako. Jaribu tena."
   },
   "update": {
     "ready": "Toleo jipya liko tayari.",

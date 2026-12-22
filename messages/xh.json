@@ -710,7 +710,11 @@
     "help": "Uncedo nenkxaso",
     "checkUpdates": "Khangela izihlaziyo",
     "checking": "Iyakhangela…",
-    "upToDate": "Unoguqulelo lwamva nje"
+    "upToDate": "Unoguqulelo lwamva nje",
+    "photoAdd": "Yongeza umfanekiso weprofayile",
+    "photoChange": "Tshintsha umfanekiso weprofayile",
+    "photoRemove": "Susa umfanekiso",
+    "photoError": "Ayikwazanga ukugcina umfanekiso wakho. Zama kwakhona."
   },
   "update": {
     "ready": "Uguqulelo olutsha lukulungile.",

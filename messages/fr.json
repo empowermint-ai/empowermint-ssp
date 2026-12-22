@@ -710,7 +710,11 @@
     "help": "Aide et assistance",
     "checkUpdates": "Vérifier les mises à jour",
     "checking": "Vérification…",
-    "upToDate": "Tu as la dernière version"
+    "upToDate": "Tu as la dernière version",
+    "photoAdd": "Ajouter une photo de profil",
+    "photoChange": "Changer la photo de profil",
+    "photoRemove": "Supprimer la photo",
+    "photoError": "Impossible d’enregistrer ta photo. Réessaie."
   },
   "update": {
     "ready": "Une nouvelle version est prête.",

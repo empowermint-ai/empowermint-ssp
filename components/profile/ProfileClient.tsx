@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { getLocaleConfig } from '@/config/locales';
@@ -12,6 +12,7 @@ import NavArrows from '@/components/NavArrows';
 import { applyUpdate, newerVersionAvailable } from '@/lib/appUpdate';
 import { useInstallPromptState } from '@/lib/installPrompt';
 import { supabase } from '@/lib/supabaseClient';
+import { removeAvatar, saveAvatar, signedAvatarUrl, squareAvatar } from '@/lib/avatar';
 
 function Chevron() {
   return (
@@ -62,7 +63,19 @@ function Row({
 }
 
 /** Profile: your plan, payment method, and the app's settings in one place. */
-export default function ProfileClient({ name, grade }: { name: string; grade: string | null }) {
+export default function ProfileClient({
+  userId,
+  name,
+  grade,
+  avatarPath,
+  avatarUrl,
+}: {
+  userId: string;
+  name: string;
+  grade: string | null;
+  avatarPath: string | null;
+  avatarUrl: string | null;
+}) {
   const router = useRouter();
   const t = useTranslations('profile');
   const tSettings = useTranslations('settings');
@@ -71,6 +84,43 @@ export default function ProfileClient({ name, grade }: { name: string; grade: st
   const [languageOpen, setLanguageOpen] = useState(false);
   const [reminderOpen, setReminderOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
+
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const [photoPath, setPhotoPath] = useState(avatarPath);
+  const [photoUrl, setPhotoUrl] = useState(avatarUrl);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
+
+  async function onPickPhoto(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = ''; // so picking the same file again still fires
+    if (!file) return;
+    setPhotoBusy(true);
+    setPhotoError(false);
+    const blob = await squareAvatar(file);
+    const path = blob ? await saveAvatar(userId, blob, photoPath) : null;
+    const url = path ? await signedAvatarUrl(path) : null;
+    if (path && url) {
+      setPhotoPath(path);
+      setPhotoUrl(url);
+    } else {
+      setPhotoError(true);
+    }
+    setPhotoBusy(false);
+  }
+
+  async function onRemovePhoto() {
+    if (!photoPath) return;
+    setPhotoBusy(true);
+    setPhotoError(false);
+    if (await removeAvatar(userId, photoPath)) {
+      setPhotoPath(null);
+      setPhotoUrl(null);
+    } else {
+      setPhotoError(true);
+    }
+    setPhotoBusy(false);
+  }
 
   const [updateStatus, setUpdateStatus] = useState<'idle' | 'checking' | 'latest'>('idle');
   async function checkUpdates() {
@@ -98,19 +148,54 @@ export default function ProfileClient({ name, grade }: { name: string; grade: st
       <NavArrows showForward={false} />
 
       <div className="mt-5 flex items-center gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-[56px] w-[56px] flex-shrink-0 items-center justify-center rounded-full bg-orange font-heading text-[22px] font-bold text-black"
-        >
-          {initial}
-        </span>
+        <div className="relative flex-shrink-0">
+          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPickPhoto} />
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            disabled={photoBusy}
+            aria-label={photoUrl ? t('photoChange') : t('photoAdd')}
+            className="flex h-[56px] w-[56px] items-center justify-center overflow-hidden rounded-full bg-orange font-heading text-[22px] font-bold text-black disabled:opacity-60"
+          >
+            {photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photoUrl} alt="" className="h-full w-full object-cover" />
+            ) : (
+              initial
+            )}
+          </button>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-0.5 -end-0.5 flex h-[22px] w-[22px] items-center justify-center rounded-full bg-bg text-text-primary shadow-[0_0_0_1.5px_var(--color-line)]"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+              <circle cx="12" cy="13" r="3.2" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </span>
+        </div>
         <div className="min-w-0">
           <h1 className="truncate font-heading text-[24px] font-bold tracking-[-0.025em] text-text-primary">
             {name || t('title')}
           </h1>
           <p className="font-body text-[13px] text-text-muted">{grade ?? t('title')}</p>
+          {photoPath && (
+            <button
+              type="button"
+              onClick={onRemovePhoto}
+              disabled={photoBusy}
+              className="mt-1 font-body text-[12.5px] text-text-muted underline disabled:opacity-60"
+            >
+              {t('photoRemove')}
+            </button>
+          )}
         </div>
       </div>
+      {photoError && (
+        <p role="alert" className="mt-2 font-body text-[12.5px] text-error">
+          {t('photoError')}
+        </p>
+      )}
 
       <section className="neu-raised mt-6 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="plan-heading">
         <h2 id="plan-heading" className="font-body text-[12px] font-bold uppercase tracking-[0.5px] text-text-muted">

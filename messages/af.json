@@ -710,7 +710,11 @@
     "help": "Hulp en ondersteuning",
     "checkUpdates": "Kyk vir opdaterings",
     "checking": "Kyk tans…",
-    "upToDate": "Jy het die nuutste"
+    "upToDate": "Jy het die nuutste",
+    "photoAdd": "Voeg 'n profielfoto by",
+    "photoChange": "Verander profielfoto",
+    "photoRemove": "Verwyder foto",
+    "photoError": "Kon nie jou foto stoor nie. Probeer weer."
   },
   "update": {
     "ready": "’n Nuwe weergawe is gereed.",

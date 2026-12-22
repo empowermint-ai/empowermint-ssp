@@ -710,7 +710,11 @@
     "help": "Help & support",
     "checkUpdates": "Check for updates",
     "checking": "Checking…",
-    "upToDate": "You have the latest"
+    "upToDate": "You have the latest",
+    "photoAdd": "Add a profile photo",
+    "photoChange": "Change profile photo",
+    "photoRemove": "Remove photo",
+    "photoError": "Could not save your photo. Try again."
   },
   "update": {
     "ready": "A fresh version is ready.",

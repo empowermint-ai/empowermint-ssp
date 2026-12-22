@@ -710,7 +710,11 @@
     "help": "Usizo nokwesekwa",
     "checkUpdates": "Hlola izibuyekezo",
     "checking": "Iyahlola…",
-    "upToDate": "Unenguqulo yamuva"
+    "upToDate": "Unenguqulo yamuva",
+    "photoAdd": "Engeza isithombe sephrofayela",
+    "photoChange": "Shintsha isithombe sephrofayela",
+    "photoRemove": "Susa isithombe",
+    "photoError": "Ayikwazanga ukulondoloza isithombe sakho. Zama futhi."
   },
   "update": {
     "ready": "Inguqulo entsha isilungile.",

@@ -710,7 +710,11 @@
     "help": "Taimako da tallafi",
     "checkUpdates": "Duba sabuntawa",
     "checking": "Ana dubawa…",
-    "upToDate": "Kana da sabuwar sigar"
+    "upToDate": "Kana da sabuwar sigar",
+    "photoAdd": "Ƙara hoton bayanan martaba",
+    "photoChange": "Canja hoton bayanan martaba",
+    "photoRemove": "Cire hoto",
+    "photoError": "Ba a iya ajiye hoton ba. Sake gwadawa."
   },
   "update": {
     "ready": "Sabon sigar ya shirya.",
