@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from '@/lib/supabaseServerClient';
 import TodayPlanClient from '@/components/TodayPlanClient';
 import SettingsMenu from '@/components/SettingsMenu';
 import HomeAvatar from '@/components/profile/HomeAvatar';
+import { keepTailTogether } from '@/lib/typography';
 import InstallAppBanner from '@/components/InstallAppBanner';
 import ExamReflectionPrompt from '@/components/ExamReflectionPrompt';
 import AppReviewPrompt from '@/components/AppReviewPrompt';
@@ -288,8 +289,8 @@ export default async function DashboardPage() {
       <div className="mb-1 flex items-center gap-3">
         <HomeAvatar name={username} avatarPath={(avatarRow as { avatar_path?: string | null } | null)?.avatar_path ?? null} />
         <div className="min-w-0 flex-1">
-          <h1 className="font-heading font-semibold text-[20px] leading-[1.2] tracking-[-0.02em] text-text-primary">
-            {greeting}
+          <h1 className="text-balance font-heading font-semibold text-[20px] leading-[1.2] tracking-[-0.02em] text-text-primary">
+            {keepTailTogether(greeting)}
           </h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
             <p className="font-body text-[12.5px] leading-none text-text-muted">{todayFormatted}</p>
