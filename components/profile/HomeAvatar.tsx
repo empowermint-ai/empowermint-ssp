@@ -40,13 +40,13 @@ export default function HomeAvatar({ name, avatarPath }: { name: string; avatarP
     <Link
       href="/profile"
       aria-label={t('title')}
-      className="flex h-[44px] w-[44px] flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange font-heading text-[18px] font-bold text-black ring-1 ring-black/10 dark:ring-white/15"
+      className="relative flex h-[44px] w-[44px] flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange font-heading text-[18px] font-bold text-black ring-1 ring-black/10 dark:ring-white/15"
     >
-      {url ? (
+      {initial}
+      {url && (
+        // The initial stays underneath until the photo has painted over it.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt="" className="h-full w-full object-cover" />
-      ) : (
-        initial
+        <img src={url} alt="" className="absolute inset-0 h-full w-full object-cover" />
       )}
     </Link>
   );

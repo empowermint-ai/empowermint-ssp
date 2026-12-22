@@ -157,55 +157,54 @@ export default function ProfileClient({
     <>
       <NavArrows showForward={false} />
 
-      <div className="mt-5 flex items-center gap-4">
-        <div className="relative flex-shrink-0">
+      <div className="mt-4 flex flex-col items-center text-center">
+        <div className="relative">
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPickPhoto} />
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={photoBusy}
             aria-label={photoUrl ? t('photoChange') : t('photoAdd')}
-            className="flex h-[56px] w-[56px] items-center justify-center overflow-hidden rounded-full bg-orange font-heading text-[22px] font-bold text-black disabled:opacity-60"
+            className="relative flex h-[96px] w-[96px] items-center justify-center overflow-hidden rounded-full bg-orange font-heading text-[38px] font-bold text-black ring-1 ring-black/10 disabled:opacity-60 dark:ring-white/15"
           >
-            {photoUrl ? (
+            {initial}
+            {photoUrl && (
+              // The initial stays underneath until the photo has painted over it.
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={photoUrl} alt="" className="h-full w-full object-cover" />
-            ) : (
-              initial
+              <img src={photoUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
             )}
           </button>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-0.5 -end-0.5 flex h-[22px] w-[22px] items-center justify-center rounded-full bg-bg text-text-primary shadow-[0_0_0_1.5px_var(--color-line)]"
+            className="pointer-events-none absolute bottom-0 end-0 flex h-[30px] w-[30px] items-center justify-center rounded-full bg-bg text-text-primary shadow-[0_0_0_1.5px_var(--color-line),0_2px_6px_rgba(0,0,0,0.12)]"
           >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
               <path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
               <circle cx="12" cy="13" r="3.2" stroke="currentColor" strokeWidth="2" />
             </svg>
           </span>
         </div>
-        <div className="min-w-0">
-          <h1 className="truncate font-heading text-[24px] font-bold tracking-[-0.025em] text-text-primary">
-            {name || t('title')}
-          </h1>
-          <p className="font-body text-[13px] text-text-muted">{grade ?? t('title')}</p>
-          {photoPath && (
-            <button
-              type="button"
-              onClick={onRemovePhoto}
-              disabled={photoBusy}
-              className="mt-1 font-body text-[12.5px] text-text-muted underline disabled:opacity-60"
-            >
-              {t('photoRemove')}
-            </button>
-          )}
-        </div>
+
+        <h1 className="mt-4 w-full truncate font-heading text-[24px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary">
+          {name || t('title')}
+        </h1>
+        <p className="mt-1 font-body text-[14px] leading-none text-text-muted">{grade ?? t('title')}</p>
+
+        {/* One fixed-height slot, so the page below does not jump when a photo is added or removed. */}
+        <button
+          type="button"
+          onClick={photoPath ? onRemovePhoto : () => fileRef.current?.click()}
+          disabled={photoBusy}
+          className="mt-3 flex h-[32px] items-center rounded-full px-3 font-body text-[13px] font-medium text-text-muted disabled:opacity-60"
+        >
+          {photoPath ? t('photoRemove') : t('photoAdd')}
+        </button>
+        {photoError && (
+          <p role="alert" className="font-body text-[12.5px] text-error">
+            {t('photoError')}
+          </p>
+        )}
       </div>
-      {photoError && (
-        <p role="alert" className="mt-2 font-body text-[12.5px] text-error">
-          {t('photoError')}
-        </p>
-      )}
 
       <section className="neu-raised mt-6 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="plan-heading">
         <h2 id="plan-heading" className="font-body text-[12px] font-bold uppercase tracking-[0.5px] text-text-muted">
