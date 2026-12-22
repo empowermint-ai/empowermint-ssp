@@ -4,6 +4,7 @@ import { getIntlTag } from '@/lib/i18n/intlServer';
 import { createSupabaseServerClient } from '@/lib/supabaseServerClient';
 import TodayPlanClient from '@/components/TodayPlanClient';
 import SettingsMenu from '@/components/SettingsMenu';
+import HomeAvatar from '@/components/profile/HomeAvatar';
 import InstallAppBanner from '@/components/InstallAppBanner';
 import ExamReflectionPrompt from '@/components/ExamReflectionPrompt';
 import AppReviewPrompt from '@/components/AppReviewPrompt';
@@ -63,6 +64,7 @@ export default async function DashboardPage() {
     { data: recentDoneTodos },
     { data: streakData },
     { data: milestoneData },
+    { data: avatarRow },
   ] = await Promise.all([
     supabase.auth.getUser(),
     supabase
@@ -120,6 +122,8 @@ export default async function DashboardPage() {
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle(),
+    // Own query so a database without the profile-photo column just means no photo.
+    supabase.from('users').select('avatar_path').eq('id', user.id).maybeSingle(),
   ]);
 
   const renderedAt = Date.now();
@@ -282,13 +286,16 @@ export default async function DashboardPage() {
       style={{ paddingBottom: `calc(${NAV_HEIGHT}px + 18px + env(safe-area-inset-bottom))` }}
     >
       <div className="flex justify-between items-start">
-        <div>
+        <div className="flex min-w-0 items-start gap-3">
+          <HomeAvatar name={username} avatarPath={(avatarRow as { avatar_path?: string | null } | null)?.avatar_path ?? null} />
+          <div className="min-w-0">
           <h1 className="font-heading font-bold text-[22px] tracking-[-0.025em] text-text-primary">
             {greeting}
           </h1>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <p className="font-body text-[11px] text-text-muted">{todayFormatted}</p>
             <StreakStatus userId={user.id} showBadge initial={{ streak: streakRow, milestone: toMilestone(milestoneData) }} renderedAt={renderedAt} />
+          </div>
           </div>
         </div>
         <SettingsMenu />
