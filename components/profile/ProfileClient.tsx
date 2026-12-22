@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { getLocaleConfig } from '@/config/locales';
@@ -89,6 +89,12 @@ export default function ProfileClient({
   const [photoPath, setPhotoPath] = useState(avatarPath);
   const [photoUrl, setPhotoUrl] = useState(avatarUrl);
   const [photoBusy, setPhotoBusy] = useState(false);
+
+  // The server sends fresh props after router.refresh() below; keep what is on screen in step.
+  useEffect(() => {
+    setPhotoPath(avatarPath);
+    setPhotoUrl(avatarUrl);
+  }, [avatarPath, avatarUrl]);
   const [photoError, setPhotoError] = useState(false);
 
   async function onPickPhoto(event: React.ChangeEvent<HTMLInputElement>) {
@@ -103,6 +109,9 @@ export default function ProfileClient({
     if (path && url) {
       setPhotoPath(path);
       setPhotoUrl(url);
+      // Next.js keeps recently visited screens (Home, Profile) for ~30 s; without this, tapping
+      // back to Home would still show the old photo, whose file has just been deleted.
+      router.refresh();
     } else {
       setPhotoError(true);
     }
@@ -116,6 +125,7 @@ export default function ProfileClient({
     if (await removeAvatar(userId, photoPath)) {
       setPhotoPath(null);
       setPhotoUrl(null);
+      router.refresh();
     } else {
       setPhotoError(true);
     }
