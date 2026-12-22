@@ -10,9 +10,9 @@
     "close": "Close"
   },
   "language": {
-    "label": "Language · Taal",
-    "title": "Language / Taal",
-    "open": "Language / Taal",
+    "label": "Language",
+    "title": "Language",
+    "open": "Language",
     "changed": "Language changed to {language}"
   },
   "notice": {
