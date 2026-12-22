@@ -40,7 +40,7 @@ export default function HomeAvatar({ name, avatarPath }: { name: string; avatarP
     <Link
       href="/profile"
       aria-label={t('title')}
-      className="flex h-[40px] w-[40px] flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange font-heading text-[17px] font-bold text-black"
+      className="flex h-[44px] w-[44px] flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange font-heading text-[18px] font-bold text-black ring-1 ring-black/10 dark:ring-white/15"
     >
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element

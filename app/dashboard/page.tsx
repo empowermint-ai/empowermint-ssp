@@ -285,17 +285,15 @@ export default async function DashboardPage() {
       className="min-h-dvh flex flex-col px-[22px] pt-[38px] bg-bg"
       style={{ paddingBottom: `calc(${NAV_HEIGHT}px + 18px + env(safe-area-inset-bottom))` }}
     >
-      <div className="flex justify-between items-start">
-        <div className="flex min-w-0 items-start gap-3">
-          <HomeAvatar name={username} avatarPath={(avatarRow as { avatar_path?: string | null } | null)?.avatar_path ?? null} />
-          <div className="min-w-0">
-          <h1 className="font-heading font-bold text-[22px] tracking-[-0.025em] text-text-primary">
+      <div className="mb-1 flex items-center gap-3">
+        <HomeAvatar name={username} avatarPath={(avatarRow as { avatar_path?: string | null } | null)?.avatar_path ?? null} />
+        <div className="min-w-0 flex-1">
+          <h1 className="font-heading font-semibold text-[20px] leading-[1.2] tracking-[-0.02em] text-text-primary">
             {greeting}
           </h1>
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <p className="font-body text-[11px] text-text-muted">{todayFormatted}</p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="font-body text-[12.5px] leading-none text-text-muted">{todayFormatted}</p>
             <StreakStatus userId={user.id} showBadge initial={{ streak: streakRow, milestone: toMilestone(milestoneData) }} renderedAt={renderedAt} />
-          </div>
           </div>
         </div>
         <SettingsMenu />

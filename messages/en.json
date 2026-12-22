@@ -276,7 +276,7 @@
     "greetings": {
       "g1": "Welcome back, champ!",
       "g2": "Good to see you again, {name}!",
-      "g3": "Let's go again, {name}!",
+      "g3": "Let’s go again, {name}!",
       "g4": "You showed up. That is already a win, {name}.",
       "g5": "Ready when you are, {name}."
     },
