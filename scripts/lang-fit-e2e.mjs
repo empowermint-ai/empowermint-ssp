@@ -7,7 +7,7 @@ const db = admin(env);
 const browser = await launch();
 const acct = await db.createUser({ mobile: `+2783999${Math.floor(1000 + Math.random() * 8999)}`, username: 'Tester', withData: true });
 try {
-  for (const l of ['af', 'zu', 'xh', 'fr', 'ar', 'ha', 'hi', 'pt', 'sw']) {
+  for (const l of ['af', 'zu', 'xh', 'fr', 'ar', 'ha', 'hi', 'pt', 'sw', 'th']) {
     const ctx = await newContext(browser, { base, scheme: 'light', lang: l });
     const page = await ctx.newPage();
     await login(page, base, acct);

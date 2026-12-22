@@ -10,7 +10,7 @@ export interface LocaleConfig {
   intl: string;
   /** Reading direction; omit for left-to-right. Drives <html dir> and the rtl: styles. */
   dir?: 'rtl';
-  /** Written in a script the share-PDF font cannot draw (Arabic, Devanagari): the PDF is produced in English. */
+  /** Written in a script the share-PDF font cannot draw (Arabic, Devanagari, Thai): the PDF text is drawn by the browser instead. */
   nonLatin?: boolean;
   /** One line, written in this language, used by the one-time "now available" notice card. */
   noticeNative?: string;
@@ -77,6 +77,18 @@ export const LOCALES: LocaleConfig[] = [
     nativeName: 'Português',
     intl: 'pt-PT',
     noticeNative: 'Novidade: o planeador já está disponível em português.',
+  },
+  {
+    // Thai: Western digits and the Gregorian year (nu-latn, ca-gregory) so dates,
+    // exam countdowns and phone numbers read the same as in every other language
+    // (the th-TH default would print Buddhist-era years such as 2569). Thai has no
+    // spaces between words; wrapping is handled by lib/i18n/thaiBreaks.ts where
+    // text is wrapped by hand, and by the browser's own Thai dictionary elsewhere.
+    code: 'th',
+    nativeName: 'ไทย',
+    intl: 'th-TH-u-ca-gregory-nu-latn',
+    nonLatin: true,
+    noticeNative: 'ใหม่: ตอนนี้แพลนเนอร์ใช้ภาษาไทยได้แล้ว',
   },
 ];
 

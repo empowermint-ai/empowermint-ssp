@@ -42,10 +42,14 @@ export function presetSubjectId(storedName: string): string | null {
   return ID_BY_NAME.get(storedName.trim().toLowerCase()) ?? null;
 }
 
-/** Lower-cases and strips accents so "lewensori" finds "Lewensoriëntering". */
+/**
+ * Lower-cases and strips accents so "lewensori" finds "Lewensoriëntering". Also drops
+ * zero-width spaces, which the Thai labels use as invisible line-break hints, so typing the
+ * whole word still finds it.
+ */
 export function foldForSearch(text: string): string {
   return text
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u0300-\u036f\u200b]/g, '')
     .toLowerCase();
 }

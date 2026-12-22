@@ -17,11 +17,17 @@ export async function buildStreakCard(streak: number, labels: StreakCardLabels, 
   if (!ctx) throw new Error('canvas unavailable');
 
   try {
-    await Promise.all([document.fonts.load('700 120px Inter'), document.fonts.load('500 40px Inter')]);
+    await Promise.all([
+      document.fonts.load('700 120px Inter'),
+      document.fonts.load('500 40px Inter'),
+      // Thai glyphs (a no-op for other languages: the file only loads when a Thai character is asked for)
+      document.fonts.load('500 40px "Noto Sans Thai"', 'ก'),
+      document.fonts.load('700 40px "Noto Sans Thai"', 'ก'),
+    ]);
   } catch {
     // Falls back to the system font.
   }
-  const font = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  const font = "Inter, 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
   ctx.fillStyle = '#F1EFE7';
   ctx.fillRect(0, 0, W, H);

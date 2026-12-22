@@ -38,6 +38,18 @@ Translator hand-off: `npm run i18n:export` writes `translations-review.csv` (key
 
 Other checks: `npm run i18n:scan` looks for hard-coded English in `app/` and `components/` (it ignores class names, routes, URLs, enum-like values, brand names and anything in a `t()` call). The Playwright scripts in `scripts/i18n/` (`e2e.mjs`, `sweep.mjs`, `persist.mjs`, `compare.mjs`) are development-only; they create throwaway accounts and delete them afterwards.
 
+### Thai (`th`)
+
+Thai is the one non-Latin script that also has no spaces between words, so it needs three things the other languages do not (all already wired up; nothing to repeat when adding another language):
+
+- **Font:** Inter has no Thai glyphs. `public/fonts/NotoSansThai-Thai.woff2` (Noto Sans Thai, OFL, Thai block only, about 26 KB) is declared in `app/globals.css` with a `unicode-range`, so it is only fetched when a Thai character is on screen, and it is only put in the font stack under `html:lang(th)`. Arabic and Hindi rely on the phone's system font in the app itself; only the PDF canvas names Noto fonts.
+- **Typography:** under `html:lang(th)` letter-spacing is switched off and line height is raised (stacked vowels and tone marks collide or clip otherwise). `overflow-wrap: anywhere` is a last resort so a single very long word can never push a button out of a card.
+- **Line breaking:** in the app the browser breaks Thai at dictionary word boundaries on its own (`<html lang="th">`). Where text is wrapped by hand (the share PDF), `lib/i18n/thaiBreaks.ts` does it with `Intl.Segmenter`. A few long dictionary words (for example Life Sciences) have no break point at all, so their labels carry an invisible zero-width space (`\u200b`) in `messages/th.json`; keep it when editing, search ignores it.
+- **Dates:** `intl` is `th-TH-u-ca-gregory-nu-latn`: Western digits and the Gregorian year (plain `th-TH` would print Buddhist-era years such as 2569).
+- **Plurals:** Thai has no plural forms, so `plural` blocks only have an `other` branch.
+
+Thai copy was written by Claude and has NOT had a native-speaker review: `translations-review-th.csv` is the hand-off sheet. Do not add `th` to `NEXT_PUBLIC_ENABLED_LOCALES` in production until it has been reviewed.
+
 ### Saved language
 
 `users.preferred_language` (migration `supabase/migrations/20261003090000_add_preferred_language.sql`) remembers the choice across devices. The app works before the migration is applied: it falls back to the cookie only.

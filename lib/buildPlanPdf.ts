@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import QRCode from 'qrcode';
+import { isThaiTag, wrapOnWordBoundaries } from '@/lib/i18n/thaiBreaks';
 
 export interface PlanPdfSession {
   subject_name: string;
@@ -118,9 +119,9 @@ interface TextOpts {
 }
 
 const RASTER_SCALE = 4;
-const RASTER_FONT = "Inter, 'Noto Sans Arabic', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif";
+const RASTER_FONT = "Inter, 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif";
 
-// jsPDF's built-in fonts have no Arabic or Devanagari glyphs and cannot shape
+// jsPDF's built-in fonts have no Arabic, Devanagari or Thai glyphs and cannot shape
 // them. For those languages each line is drawn by the browser (which shapes
 // and orders the text correctly) onto a canvas and placed as a transparent PNG.
 function rasterFont(size: number, bold?: boolean) {
@@ -134,7 +135,18 @@ function measureRaster(text: string, size: number, bold: boolean | undefined, rt
   return ctx.measureText(text).width / RASTER_SCALE;
 }
 
-function wrapRaster(text: string, maxWidth: number, size: number, bold: boolean | undefined, rtl: boolean): string[] {
+function wrapRaster(
+  text: string,
+  maxWidth: number,
+  size: number,
+  bold: boolean | undefined,
+  rtl: boolean,
+  intlTag: string
+): string[] {
+  // Thai has no spaces between words: break at dictionary word boundaries instead.
+  if (isThaiTag(intlTag)) {
+    return wrapOnWordBoundaries(text, maxWidth, (s) => measureRaster(s, size, bold, rtl), intlTag);
+  }
   const words = text.split(/\s+/);
   const lines: string[] = [];
   let line = '';
@@ -167,9 +179,21 @@ export async function buildPlanPdf({
   intlTag: string;
   /** Right-to-left layout (Arabic): rows and the footer card are mirrored. */
   rtl?: boolean;
-  /** Draw text through the browser so non-Latin scripts render (Arabic, Hindi). */
+  /** Draw text through the browser so non-Latin scripts render (Arabic, Hindi, Thai). */
   raster?: boolean;
 }): Promise<Blob> {
+  // The canvas only uses a web font that has already loaded; Thai glyphs come from Noto Sans Thai.
+  if (raster && isThaiTag(intlTag)) {
+    try {
+      await Promise.all([
+        document.fonts.load('400 12px "Noto Sans Thai"', 'ก'),
+        document.fonts.load('700 12px "Noto Sans Thai"', 'ก'),
+      ]);
+    } catch {
+      // Falls back to the system Thai font.
+    }
+  }
+
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const marginX = 56;
@@ -287,7 +311,7 @@ export async function buildPlanPdf({
   const leftColW = cardW - cardPad * 2 - qrSize - colGap;
 
   const headlineLines = raster
-    ? wrapRaster(labels.headline, leftColW, 11.5, true, rtl)
+    ? wrapRaster(labels.headline, leftColW, 11.5, true, rtl, intlTag)
     : (() => {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(11.5);

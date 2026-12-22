@@ -13,6 +13,20 @@
   font-display: swap;
 }
 
+/* Noto Sans Thai (variable, wght 100-900), self-hosted, Thai block only.
+   Source: @fontsource-variable/noto-sans-thai 5.3.1 (Noto Project Authors), SIL OFL 1.1 -
+   license text at public/fonts/NotoSansThai-OFL.txt. Inter has no Thai glyphs; the unicode-range
+   means the file is only fetched when a Thai character is actually on screen, and it is only
+   put in the font stack for Thai (see html:lang(th) below). Latin and digits keep using Inter. */
+@font-face {
+  font-family: 'Noto Sans Thai';
+  src: url('/fonts/NotoSansThai-Thai.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -351,6 +365,35 @@ textarea:focus {
 html[lang='af'] h1,
 html[lang='af'] h2,
 html[lang='af'] h3 {
+  text-wrap: balance;
+}
+
+/* Thai. Inter has no Thai glyphs, so Noto Sans Thai is slotted in right after it (Latin and
+   digits still come from Inter). Thai stacks vowels and tone marks above and below the line, so
+   it needs more line height than Latin or marks collide/clip, and negative or positive
+   letter-spacing pulls those marks off their consonants - Thai typography uses none. Thai has
+   no word spaces: the browser breaks lines at dictionary word boundaries first. Some everyday
+   words are long single dictionary entries (วิทยาศาสตร์ชีวภาพ, Life Sciences), which have no
+   legal break point and would push neighbouring controls out of a narrow card, so
+   overflow-wrap: anywhere is the last resort: it only splits a word that cannot fit its line
+   at all, and it keeps each consonant with its vowel and tone marks. */
+html:lang(th) {
+  --font-heading: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+html:lang(th) body,
+html:lang(th) body * {
+  letter-spacing: normal !important;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+html:lang(th) body {
+  line-height: 1.6;
+}
+html:lang(th) h1,
+html:lang(th) h2,
+html:lang(th) h3 {
+  line-height: 1.4;
   text-wrap: balance;
 }
 
