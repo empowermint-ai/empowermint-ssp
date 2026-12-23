@@ -751,5 +751,17 @@
     "cardBody": "Ƙara ta domin mu taya ka murna.",
     "cardAdd": "Ƙara ranar haihuwa",
     "cardDismiss": "A'a, na gode"
+  },
+  "city": {
+    "label": "Birni",
+    "title": "Birninka",
+    "hint": "Birni kawai. Ba adireshin titi.",
+    "placeholder": "misali Durban",
+    "remove": "Cire birni",
+    "cardTitle": "Wane birni kake?",
+    "cardBody": "Birni kawai, domin mu san inda kake karatu.",
+    "bothCardTitle": "Ƙara ranar haihuwarka da birni",
+    "bothCardBody": "Domin mu taya ka murna mu kuma san inda kake karatu.",
+    "bothTitle": "Ranar haihuwarka da birni"
   }
 }

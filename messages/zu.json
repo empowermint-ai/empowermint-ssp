@@ -751,5 +751,17 @@
     "cardBody": "Lufake ukuze sigubhe nawe.",
     "cardAdd": "Faka usuku lokuzalwa",
     "cardDismiss": "Cha, ngiyabonga"
+  },
+  "city": {
+    "label": "Idolobha",
+    "title": "Idolobha lakho",
+    "hint": "Idolobha kuphela. Alikho ikheli lomgwaqo.",
+    "placeholder": "isb. Durban",
+    "remove": "Susa idolobha",
+    "cardTitle": "Ukuliphi idolobha?",
+    "cardBody": "Idolobha kuphela, ukuze sazi ukuthi ufunda kuphi.",
+    "bothCardTitle": "Faka usuku lwakho lokuzalwa nedolobha",
+    "bothCardBody": "Ukuze sigubhe nawe futhi sazi ukuthi ufunda kuphi.",
+    "bothTitle": "Usuku lwakho lokuzalwa nedolobha"
   }
 }

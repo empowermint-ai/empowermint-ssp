@@ -751,5 +751,17 @@
     "cardBody": "Iongeze ili tusherehekee nawe.",
     "cardAdd": "Ongeza tarehe",
     "cardDismiss": "Hapana, asante"
+  },
+  "city": {
+    "label": "Mji",
+    "title": "Mji wako",
+    "hint": "Mji pekee. Hakuna anwani ya mtaa.",
+    "placeholder": "k.m. Durban",
+    "remove": "Ondoa mji",
+    "cardTitle": "Uko mji gani?",
+    "cardBody": "Mji pekee, ili tujue unasomea wapi.",
+    "bothCardTitle": "Ongeza siku yako ya kuzaliwa na mji",
+    "bothCardBody": "Ili tusherehekee nawe na tujue unasomea wapi.",
+    "bothTitle": "Siku yako ya kuzaliwa na mji"
   }
 }

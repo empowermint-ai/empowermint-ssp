@@ -129,7 +129,7 @@ export default async function DashboardPage() {
     // Own query so a database without the profile-photo column just means no photo.
     supabase.from('users').select('avatar_path').eq('id', user.id).maybeSingle(),
     // Likewise: without the birthday columns there is simply no birthday feature.
-    supabase.from('users').select('birth_day, birth_month, birthday_prompt_dismissed_at').eq('id', user.id).maybeSingle(),
+    supabase.from('users').select('birth_day, birth_month, city, birthday_prompt_dismissed_at').eq('id', user.id).maybeSingle(),
   ]);
 
   const renderedAt = Date.now();
@@ -341,6 +341,7 @@ export default async function DashboardPage() {
           userId={user.id}
           name={username}
           birthday={toBirthday(birthdayRow.birth_day, birthdayRow.birth_month)}
+          city={birthdayRow.city}
           promptDismissed={birthdayRow.birthday_prompt_dismissed_at !== null}
           words={dateWords(intlTag)}
         />

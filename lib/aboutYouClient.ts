@@ -1,12 +1,28 @@
 import { supabase } from '@/lib/supabaseClient';
+import { logActivity } from '@/lib/logActivity';
 import type { Birthday } from '@/lib/birthday';
 
-export async function saveBirthday(userId: string, birthday: Birthday): Promise<boolean> {
+/**
+ * Saves whichever of the two the learner filled in. `answeredPrompt` is set when this came from
+ * the invitation card on Plan: they have answered it, so it is not shown again.
+ */
+export async function saveDetails(
+  userId: string,
+  { birthday, city }: { birthday?: Birthday; city?: string },
+  { previousCity, answeredPrompt }: { previousCity: string | null; answeredPrompt: boolean }
+): Promise<boolean> {
   const { error } = await supabase
     .from('users')
-    .update({ birth_day: birthday.day, birth_month: birthday.month })
+    .update({
+      ...(birthday && { birth_day: birthday.day, birth_month: birthday.month }),
+      ...(city && { city }),
+      ...(answeredPrompt && { birthday_prompt_dismissed_at: new Date().toISOString() }),
+    })
     .eq('id', userId);
-  return !error;
+  if (error) return false;
+  // The log records that it happened, not which city: removing a city really removes it.
+  if (city && city !== previousCity) await logActivity(userId, 'city_set', { first_time: !previousCity });
+  return true;
 }
 
 /** Removing it also stops the invitation card: the learner has decided, so we do not ask again. */
@@ -16,6 +32,16 @@ export async function removeBirthday(userId: string): Promise<boolean> {
     .update({ birth_day: null, birth_month: null, birthday_prompt_dismissed_at: new Date().toISOString() })
     .eq('id', userId);
   return !error;
+}
+
+export async function removeCity(userId: string): Promise<boolean> {
+  const { error } = await supabase
+    .from('users')
+    .update({ city: null, birthday_prompt_dismissed_at: new Date().toISOString() })
+    .eq('id', userId);
+  if (error) return false;
+  await logActivity(userId, 'city_removed');
+  return true;
 }
 
 export async function dismissBirthdayPrompt(userId: string): Promise<boolean> {

@@ -751,5 +751,17 @@
     "cardBody": "Voeg dit by sodat ons saam met jou kan vier.",
     "cardAdd": "Voeg verjaarsdag by",
     "cardDismiss": "Nee dankie"
+  },
+  "city": {
+    "label": "Stad",
+    "title": "Jou stad",
+    "hint": "Net die stad. Geen straatadres nie.",
+    "placeholder": "bv. Durban",
+    "remove": "Verwyder stad",
+    "cardTitle": "In watter stad is jy?",
+    "cardBody": "Net die stad, sodat ons weet waar jy studeer.",
+    "bothCardTitle": "Voeg jou verjaarsdag en stad by",
+    "bothCardBody": "Sodat ons saam met jou kan vier en weet waar jy studeer.",
+    "bothTitle": "Jou verjaarsdag en stad"
   }
 }

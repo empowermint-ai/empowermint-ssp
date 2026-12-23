@@ -31,10 +31,10 @@ export default async function ProfilePage() {
     ? ((await supabase.storage.from('avatars').createSignedUrl(avatarPath, 3600)).data?.signedUrl ?? null)
     : null;
 
-  // Also its own query, for the same reason: no columns yet means no Birthday row.
+  // Also its own query, for the same reason: no columns yet means no Birthday or City rows.
   const { data: birthdayRow, error: birthdayError } = await supabase
     .from('users')
-    .select('birth_day, birth_month')
+    .select('birth_day, birth_month, city')
     .eq('id', user.id)
     .maybeSingle();
 
@@ -51,6 +51,7 @@ export default async function ProfilePage() {
         avatarUrl={avatarUrl}
         birthdayAvailable={!birthdayError}
         birthday={toBirthday(birthdayRow?.birth_day, birthdayRow?.birth_month)}
+        city={birthdayRow?.city ?? null}
         dateWords={dateWords(await getIntlTag())}
       />
       <BottomNav />

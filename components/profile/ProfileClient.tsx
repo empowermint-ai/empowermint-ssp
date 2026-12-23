@@ -9,7 +9,7 @@ import LanguageSheet from '@/components/i18n/LanguageSheet';
 import ReminderSheet from '@/components/push/ReminderSheet';
 import InstallInstructionsModal from '@/components/InstallInstructionsModal';
 import NavArrows from '@/components/NavArrows';
-import BirthdaySheet from '@/components/birthday/BirthdaySheet';
+import AboutYouSheet from '@/components/profile/AboutYouSheet';
 import { formatBirthday, type Birthday, type DateWords } from '@/lib/birthday';
 import { applyUpdate, newerVersionAvailable } from '@/lib/appUpdate';
 import { useInstallPromptState } from '@/lib/installPrompt';
@@ -73,6 +73,7 @@ export default function ProfileClient({
   avatarUrl,
   birthdayAvailable,
   birthday: savedBirthday,
+  city: savedCity,
   dateWords,
 }: {
   userId: string;
@@ -82,21 +83,25 @@ export default function ProfileClient({
   avatarUrl: string | null;
   birthdayAvailable: boolean;
   birthday: Birthday | null;
+  city: string | null;
   dateWords: DateWords;
 }) {
   const router = useRouter();
   const t = useTranslations('profile');
   const tSettings = useTranslations('settings');
   const tBirthday = useTranslations('birthday');
+  const tCity = useTranslations('city');
   const { locale, enabled } = useLanguage();
   const { canInstall, isIOS, isStandalone, promptInstall } = useInstallPromptState();
   const [languageOpen, setLanguageOpen] = useState(false);
   const [reminderOpen, setReminderOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
-  const [birthdayOpen, setBirthdayOpen] = useState(false);
+  const [editing, setEditing] = useState<'birthday' | 'city' | null>(null);
   const [birthday, setBirthday] = useState(savedBirthday);
+  const [city, setCity] = useState(savedCity);
   useEffect(() => setBirthday(savedBirthday), [savedBirthday]);
-  const closeBirthday = useCallback(() => setBirthdayOpen(false), []);
+  useEffect(() => setCity(savedCity), [savedCity]);
+  const closeEditing = useCallback(() => setEditing(null), []);
 
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [photoPath, setPhotoPath] = useState(avatarPath);
@@ -246,11 +251,14 @@ export default function ProfileClient({
           <Row label={tSettings('language')} value={getLocaleConfig(locale).nativeName} onClick={() => setLanguageOpen(true)} />
         )}
         {birthdayAvailable && (
-          <Row
-            label={tBirthday('rowLabel')}
-            value={birthday ? formatBirthday(birthday, dateWords) : tBirthday('rowAdd')}
-            onClick={() => setBirthdayOpen(true)}
-          />
+          <>
+            <Row
+              label={tBirthday('rowLabel')}
+              value={birthday ? formatBirthday(birthday, dateWords) : tBirthday('rowAdd')}
+              onClick={() => setEditing('birthday')}
+            />
+            <Row label={tCity('label')} value={city ?? tBirthday('rowAdd')} onClick={() => setEditing('city')} />
+          </>
         )}
         <Row label={t('notifications')} onClick={() => setReminderOpen(true)} />
         {!isStandalone && <Row label={tSettings('addToHome')} onClick={install} />}
@@ -264,17 +272,19 @@ export default function ProfileClient({
       {languageOpen && <LanguageSheet source="settings" onClose={() => setLanguageOpen(false)} />}
       {reminderOpen && <ReminderSheet onClose={() => setReminderOpen(false)} />}
       {installOpen && <InstallInstructionsModal isIOS={isIOS} onClose={() => setInstallOpen(false)} />}
-      {birthdayOpen && (
-        <BirthdaySheet
+      {editing && (
+        <AboutYouSheet
           userId={userId}
-          current={birthday}
+          ask={{ [editing]: true }}
+          current={{ birthday, city }}
           words={dateWords}
           onSaved={(next) => {
-            setBirthday(next);
-            // So Home (kept by the browser for ~30 s) sees the new date straight away.
+            setBirthday(next.birthday);
+            setCity(next.city);
+            // So Home (kept by the browser for ~30 s) sees the change straight away.
             router.refresh();
           }}
-          onClose={closeBirthday}
+          onClose={closeEditing}
         />
       )}
     </>

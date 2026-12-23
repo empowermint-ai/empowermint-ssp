@@ -751,5 +751,17 @@
     "cardBody": "Wongeze ukuze sibhiyoze nawe.",
     "cardAdd": "Yongeza umhla wokuzalwa",
     "cardDismiss": "Hayi, enkosi"
+  },
+  "city": {
+    "label": "Isixeko",
+    "title": "Isixeko sakho",
+    "hint": "Isixeko kuphela. Akukho dilesi yesitalato.",
+    "placeholder": "umz. Durban",
+    "remove": "Susa isixeko",
+    "cardTitle": "Ukwesiphi isixeko?",
+    "cardBody": "Isixeko kuphela, ukuze sazi apho ufunda khona.",
+    "bothCardTitle": "Yongeza umhla wakho wokuzalwa nesixeko",
+    "bothCardBody": "Ukuze sibhiyoze nawe kwaye sazi apho ufunda khona.",
+    "bothTitle": "Umhla wakho wokuzalwa nesixeko"
   }
 }

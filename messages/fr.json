@@ -751,5 +751,17 @@
     "cardBody": "Ajoute-le pour qu’on le fête avec toi.",
     "cardAdd": "Ajouter la date",
     "cardDismiss": "Non merci"
+  },
+  "city": {
+    "label": "Ville",
+    "title": "Ta ville",
+    "hint": "La ville seulement. Pas d’adresse.",
+    "placeholder": "p. ex. Durban",
+    "remove": "Supprimer la ville",
+    "cardTitle": "Tu es dans quelle ville ?",
+    "cardBody": "La ville seulement, pour savoir où tu étudies.",
+    "bothCardTitle": "Ajoute ton anniversaire et ta ville",
+    "bothCardBody": "Pour le fêter avec toi et savoir où tu étudies.",
+    "bothTitle": "Ton anniversaire et ta ville"
   }
 }

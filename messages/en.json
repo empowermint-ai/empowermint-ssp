@@ -751,5 +751,17 @@
     "cardBody": "Add it so we can celebrate with you.",
     "cardAdd": "Add birthday",
     "cardDismiss": "No thanks"
+  },
+  "city": {
+    "label": "City",
+    "title": "Your city",
+    "hint": "City only. No street address.",
+    "placeholder": "e.g. Durban",
+    "remove": "Remove city",
+    "cardTitle": "Which city are you in?",
+    "cardBody": "City only, so we know where you study.",
+    "bothCardTitle": "Add your birthday and city",
+    "bothCardBody": "So we can celebrate with you and know where you study.",
+    "bothTitle": "Your birthday and city"
   }
 }

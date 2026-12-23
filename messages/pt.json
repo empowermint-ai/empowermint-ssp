@@ -751,5 +751,17 @@
     "cardBody": "Adiciona-o para festejarmos contigo.",
     "cardAdd": "Adicionar data",
     "cardDismiss": "Não, obrigado"
+  },
+  "city": {
+    "label": "Cidade",
+    "title": "A tua cidade",
+    "hint": "Só a cidade. Sem morada.",
+    "placeholder": "ex.: Maputo",
+    "remove": "Remover cidade",
+    "cardTitle": "Em que cidade estás?",
+    "cardBody": "Só a cidade, para sabermos onde estudas.",
+    "bothCardTitle": "Adiciona o teu aniversário e cidade",
+    "bothCardBody": "Para festejarmos contigo e sabermos onde estudas.",
+    "bothTitle": "O teu aniversário e cidade"
   }
 }
