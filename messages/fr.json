@@ -735,5 +735,21 @@
     "minutesShort": "{minutes} min",
     "hoursShort": "{hours} h",
     "hoursMinutesShort": "{hours} h {minutes} min"
+  },
+  "birthday": {
+    "happy": "Joyeux anniversaire, {name} ! 🎉",
+    "rowLabel": "Anniversaire",
+    "rowAdd": "Ajouter",
+    "sheetTitle": "Ton anniversaire",
+    "sheetBody": "Seulement le jour et le mois. Nous ne demandons jamais l’année.",
+    "day": "Jour",
+    "month": "Mois",
+    "save": "Enregistrer",
+    "remove": "Supprimer l’anniversaire",
+    "error": "Enregistrement impossible. Réessaie.",
+    "cardTitle": "C’est quand, ton anniversaire ?",
+    "cardBody": "Ajoute-le pour qu’on le fête avec toi.",
+    "cardAdd": "Ajouter la date",
+    "cardDismiss": "Non merci"
   }
 }

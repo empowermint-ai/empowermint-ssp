@@ -735,5 +735,21 @@
     "minutesShort": "{minutes} นาที",
     "hoursShort": "{hours} ชม.",
     "hoursMinutesShort": "{hours} ชม. {minutes} นาที"
+  },
+  "birthday": {
+    "happy": "สุขสันต์วันเกิดนะ {name}! 🎉",
+    "rowLabel": "วันเกิด",
+    "rowAdd": "เพิ่ม",
+    "sheetTitle": "วันเกิดของคุณ",
+    "sheetBody": "ใส่แค่วันและเดือน เราจะไม่ถามปีเกิด",
+    "day": "วัน",
+    "month": "เดือน",
+    "save": "บันทึก",
+    "remove": "ลบวันเกิด",
+    "error": "บันทึกไม่สำเร็จ ลองอีกครั้ง",
+    "cardTitle": "คุณเกิดวันไหน",
+    "cardBody": "เพิ่มวันเกิดไว้ แล้วเราจะฉลองกับคุณ",
+    "cardAdd": "เพิ่มวันเกิด",
+    "cardDismiss": "ไม่เป็นไร"
   }
 }

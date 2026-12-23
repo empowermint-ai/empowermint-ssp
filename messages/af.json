@@ -735,5 +735,21 @@
     "minutesShort": "{minutes} min",
     "hoursShort": "{hours} u",
     "hoursMinutesShort": "{hours} u {minutes} min"
+  },
+  "birthday": {
+    "happy": "Veels geluk met jou verjaarsdag, {name}! 🎉",
+    "rowLabel": "Verjaarsdag",
+    "rowAdd": "Voeg by",
+    "sheetTitle": "Jou verjaarsdag",
+    "sheetBody": "Net dag en maand. Ons vra nooit die jaar nie.",
+    "day": "Dag",
+    "month": "Maand",
+    "save": "Stoor",
+    "remove": "Verwyder verjaarsdag",
+    "error": "Kon nie stoor nie. Probeer weer.",
+    "cardTitle": "Wanneer verjaar jy?",
+    "cardBody": "Voeg dit by sodat ons saam met jou kan vier.",
+    "cardAdd": "Voeg verjaarsdag by",
+    "cardDismiss": "Nee dankie"
   }
 }

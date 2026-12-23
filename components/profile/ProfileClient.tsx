@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { getLocaleConfig } from '@/config/locales';
@@ -9,6 +9,8 @@ import LanguageSheet from '@/components/i18n/LanguageSheet';
 import ReminderSheet from '@/components/push/ReminderSheet';
 import InstallInstructionsModal from '@/components/InstallInstructionsModal';
 import NavArrows from '@/components/NavArrows';
+import BirthdaySheet from '@/components/birthday/BirthdaySheet';
+import { formatBirthday, type Birthday, type DateWords } from '@/lib/birthday';
 import { applyUpdate, newerVersionAvailable } from '@/lib/appUpdate';
 import { useInstallPromptState } from '@/lib/installPrompt';
 import { supabase } from '@/lib/supabaseClient';
@@ -69,21 +71,32 @@ export default function ProfileClient({
   grade,
   avatarPath,
   avatarUrl,
+  birthdayAvailable,
+  birthday: savedBirthday,
+  dateWords,
 }: {
   userId: string;
   name: string;
   grade: string | null;
   avatarPath: string | null;
   avatarUrl: string | null;
+  birthdayAvailable: boolean;
+  birthday: Birthday | null;
+  dateWords: DateWords;
 }) {
   const router = useRouter();
   const t = useTranslations('profile');
   const tSettings = useTranslations('settings');
+  const tBirthday = useTranslations('birthday');
   const { locale, enabled } = useLanguage();
   const { canInstall, isIOS, isStandalone, promptInstall } = useInstallPromptState();
   const [languageOpen, setLanguageOpen] = useState(false);
   const [reminderOpen, setReminderOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
+  const [birthdayOpen, setBirthdayOpen] = useState(false);
+  const [birthday, setBirthday] = useState(savedBirthday);
+  useEffect(() => setBirthday(savedBirthday), [savedBirthday]);
+  const closeBirthday = useCallback(() => setBirthdayOpen(false), []);
 
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [photoPath, setPhotoPath] = useState(avatarPath);
@@ -232,6 +245,13 @@ export default function ProfileClient({
         {enabled.length > 1 && (
           <Row label={tSettings('language')} value={getLocaleConfig(locale).nativeName} onClick={() => setLanguageOpen(true)} />
         )}
+        {birthdayAvailable && (
+          <Row
+            label={tBirthday('rowLabel')}
+            value={birthday ? formatBirthday(birthday, dateWords) : tBirthday('rowAdd')}
+            onClick={() => setBirthdayOpen(true)}
+          />
+        )}
         <Row label={t('notifications')} onClick={() => setReminderOpen(true)} />
         {!isStandalone && <Row label={tSettings('addToHome')} onClick={install} />}
         <Row label={tSettings('manage')} onClick={() => router.push('/subjects/manage')} />
@@ -244,6 +264,19 @@ export default function ProfileClient({
       {languageOpen && <LanguageSheet source="settings" onClose={() => setLanguageOpen(false)} />}
       {reminderOpen && <ReminderSheet onClose={() => setReminderOpen(false)} />}
       {installOpen && <InstallInstructionsModal isIOS={isIOS} onClose={() => setInstallOpen(false)} />}
+      {birthdayOpen && (
+        <BirthdaySheet
+          userId={userId}
+          current={birthday}
+          words={dateWords}
+          onSaved={(next) => {
+            setBirthday(next);
+            // So Home (kept by the browser for ~30 s) sees the new date straight away.
+            router.refresh();
+          }}
+          onClose={closeBirthday}
+        />
+      )}
     </>
   );
 }

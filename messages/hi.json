@@ -735,5 +735,21 @@
     "minutesShort": "{minutes} मिनट",
     "hoursShort": "{hours} घंटे",
     "hoursMinutesShort": "{hours} घंटे {minutes} मिनट"
+  },
+  "birthday": {
+    "happy": "जन्मदिन मुबारक हो, {name}! 🎉",
+    "rowLabel": "जन्मदिन",
+    "rowAdd": "जोड़ें",
+    "sheetTitle": "आपका जन्मदिन",
+    "sheetBody": "सिर्फ़ दिन और महीना। हम साल कभी नहीं पूछते।",
+    "day": "दिन",
+    "month": "महीना",
+    "save": "सहेजें",
+    "remove": "जन्मदिन हटाएँ",
+    "error": "सहेजा नहीं जा सका। फिर से कोशिश करें।",
+    "cardTitle": "आपका जन्मदिन कब है?",
+    "cardBody": "इसे जोड़ें ताकि हम आपके साथ मना सकें।",
+    "cardAdd": "जन्मदिन जोड़ें",
+    "cardDismiss": "नहीं, धन्यवाद"
   }
 }

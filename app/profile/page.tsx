@@ -3,6 +3,8 @@ import { createSupabaseServerClient } from '@/lib/supabaseServerClient';
 import ProfileClient from '@/components/profile/ProfileClient';
 import BottomNav from '@/components/BottomNav';
 import { NAV_HEIGHT } from '@/lib/layout';
+import { dateWords, toBirthday } from '@/lib/birthday';
+import { getIntlTag } from '@/lib/i18n/intlServer';
 
 export default async function ProfilePage() {
   const supabase = createSupabaseServerClient();
@@ -29,6 +31,13 @@ export default async function ProfilePage() {
     ? ((await supabase.storage.from('avatars').createSignedUrl(avatarPath, 3600)).data?.signedUrl ?? null)
     : null;
 
+  // Also its own query, for the same reason: no columns yet means no Birthday row.
+  const { data: birthdayRow, error: birthdayError } = await supabase
+    .from('users')
+    .select('birth_day, birth_month')
+    .eq('id', user.id)
+    .maybeSingle();
+
   return (
     <main
       className="min-h-dvh flex flex-col px-[22px] pt-[38px] bg-bg"
@@ -40,6 +49,9 @@ export default async function ProfilePage() {
         grade={profile?.grade ?? null}
         avatarPath={avatarPath}
         avatarUrl={avatarUrl}
+        birthdayAvailable={!birthdayError}
+        birthday={toBirthday(birthdayRow?.birth_day, birthdayRow?.birth_month)}
+        dateWords={dateWords(await getIntlTag())}
       />
       <BottomNav />
     </main>

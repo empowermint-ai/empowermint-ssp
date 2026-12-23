@@ -735,5 +735,21 @@
     "minutesShort": "{minutes} د",
     "hoursShort": "{hours} س",
     "hoursMinutesShort": "{hours} س {minutes} د"
+  },
+  "birthday": {
+    "happy": "عيد ميلاد سعيد يا {name}! 🎉",
+    "rowLabel": "عيد الميلاد",
+    "rowAdd": "إضافة",
+    "sheetTitle": "عيد ميلادك",
+    "sheetBody": "اليوم والشهر فقط. لا نطلب السنة أبدًا.",
+    "day": "اليوم",
+    "month": "الشهر",
+    "save": "حفظ",
+    "remove": "إزالة عيد الميلاد",
+    "error": "تعذّر الحفظ. حاول مرة أخرى.",
+    "cardTitle": "متى عيد ميلادك؟",
+    "cardBody": "أضِفه لنحتفل معك.",
+    "cardAdd": "إضافة عيد الميلاد",
+    "cardDismiss": "لا، شكرًا"
   }
 }

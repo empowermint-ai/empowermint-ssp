@@ -735,5 +735,21 @@
     "minutesShort": "imizuzu emi-{minutes}",
     "hoursShort": "iiyure ezi-{hours}",
     "hoursMinutesShort": "{hours} h {minutes} min"
+  },
+  "birthday": {
+    "happy": "Imini emnandi yokuzalwa, {name}! 🎉",
+    "rowLabel": "Umhla wokuzalwa",
+    "rowAdd": "Yongeza",
+    "sheetTitle": "Umhla wakho wokuzalwa",
+    "sheetBody": "Usuku nenyanga kuphela. Asisayi kuze sibuze unyaka.",
+    "day": "Usuku",
+    "month": "Inyanga",
+    "save": "Gcina",
+    "remove": "Susa umhla wokuzalwa",
+    "error": "Ayikwazanga ukugcina. Zama kwakhona.",
+    "cardTitle": "Uzalwa nini?",
+    "cardBody": "Wongeze ukuze sibhiyoze nawe.",
+    "cardAdd": "Yongeza umhla wokuzalwa",
+    "cardDismiss": "Hayi, enkosi"
   }
 }

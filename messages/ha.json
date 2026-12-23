@@ -735,5 +735,21 @@
     "minutesShort": "minti {minutes}",
     "hoursShort": "awa {hours}",
     "hoursMinutesShort": "awa {hours} minti {minutes}"
+  },
+  "birthday": {
+    "happy": "Barka da ranar haihuwa, {name}! 🎉",
+    "rowLabel": "Ranar haihuwa",
+    "rowAdd": "Ƙara",
+    "sheetTitle": "Ranar haihuwarka",
+    "sheetBody": "Rana da wata kawai. Ba ma tambayar shekara.",
+    "day": "Rana",
+    "month": "Wata",
+    "save": "Ajiye",
+    "remove": "Cire ranar haihuwa",
+    "error": "Ba a iya ajiyewa ba. Sake gwadawa.",
+    "cardTitle": "Yaushe ne ranar haihuwarka?",
+    "cardBody": "Ƙara ta domin mu taya ka murna.",
+    "cardAdd": "Ƙara ranar haihuwa",
+    "cardDismiss": "A'a, na gode"
   }
 }

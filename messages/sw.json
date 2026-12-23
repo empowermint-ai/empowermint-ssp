@@ -735,5 +735,21 @@
     "minutesShort": "dakika {minutes}",
     "hoursShort": "saa {hours}",
     "hoursMinutesShort": "saa {hours} dakika {minutes}"
+  },
+  "birthday": {
+    "happy": "Heri ya siku ya kuzaliwa, {name}! 🎉",
+    "rowLabel": "Siku ya kuzaliwa",
+    "rowAdd": "Ongeza",
+    "sheetTitle": "Siku yako ya kuzaliwa",
+    "sheetBody": "Siku na mwezi pekee. Hatuulizi mwaka kamwe.",
+    "day": "Siku",
+    "month": "Mwezi",
+    "save": "Hifadhi",
+    "remove": "Ondoa siku ya kuzaliwa",
+    "error": "Imeshindwa kuhifadhi. Jaribu tena.",
+    "cardTitle": "Siku yako ya kuzaliwa ni lini?",
+    "cardBody": "Iongeze ili tusherehekee nawe.",
+    "cardAdd": "Ongeza tarehe",
+    "cardDismiss": "Hapana, asante"
   }
 }

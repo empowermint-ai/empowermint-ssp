@@ -735,5 +735,21 @@
     "minutesShort": "{minutes} min",
     "hoursShort": "{hours} h",
     "hoursMinutesShort": "{hours} h {minutes} min"
+  },
+  "birthday": {
+    "happy": "Happy birthday, {name}! 🎉",
+    "rowLabel": "Birthday",
+    "rowAdd": "Add",
+    "sheetTitle": "Your birthday",
+    "sheetBody": "Day and month only. We never ask for the year.",
+    "day": "Day",
+    "month": "Month",
+    "save": "Save",
+    "remove": "Remove birthday",
+    "error": "Could not save. Try again.",
+    "cardTitle": "When is your birthday?",
+    "cardBody": "Add it so we can celebrate with you.",
+    "cardAdd": "Add birthday",
+    "cardDismiss": "No thanks"
   }
 }

@@ -5,6 +5,8 @@ import { createSupabaseServerClient } from '@/lib/supabaseServerClient';
 import TodayPlanClient from '@/components/TodayPlanClient';
 import SettingsMenu from '@/components/SettingsMenu';
 import HomeAvatar from '@/components/profile/HomeAvatar';
+import BirthdayMoment from '@/components/birthday/BirthdayMoment';
+import { dateWords, toBirthday } from '@/lib/birthday';
 import { keepTailTogether } from '@/lib/typography';
 import InstallAppBanner from '@/components/InstallAppBanner';
 import ExamReflectionPrompt from '@/components/ExamReflectionPrompt';
@@ -66,6 +68,7 @@ export default async function DashboardPage() {
     { data: streakData },
     { data: milestoneData },
     { data: avatarRow },
+    { data: birthdayRow, error: birthdayError },
   ] = await Promise.all([
     supabase.auth.getUser(),
     supabase
@@ -125,6 +128,8 @@ export default async function DashboardPage() {
       .maybeSingle(),
     // Own query so a database without the profile-photo column just means no photo.
     supabase.from('users').select('avatar_path').eq('id', user.id).maybeSingle(),
+    // Likewise: without the birthday columns there is simply no birthday feature.
+    supabase.from('users').select('birth_day, birth_month, birthday_prompt_dismissed_at').eq('id', user.id).maybeSingle(),
   ]);
 
   const renderedAt = Date.now();
@@ -330,6 +335,16 @@ export default async function DashboardPage() {
         grade={profile?.grade ?? null}
         renderedAt={renderedAt}
       />
+
+      {!birthdayError && birthdayRow && (
+        <BirthdayMoment
+          userId={user.id}
+          name={username}
+          birthday={toBirthday(birthdayRow.birth_day, birthdayRow.birth_month)}
+          promptDismissed={birthdayRow.birthday_prompt_dismissed_at !== null}
+          words={dateWords(intlTag)}
+        />
+      )}
 
       <ProgressCard progress={progress} />
 

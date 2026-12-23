@@ -735,5 +735,21 @@
     "minutesShort": "{minutes} min",
     "hoursShort": "{hours} h",
     "hoursMinutesShort": "{hours} h {minutes} min"
+  },
+  "birthday": {
+    "happy": "Parabéns, {name}! 🎉",
+    "rowLabel": "Aniversário",
+    "rowAdd": "Adicionar",
+    "sheetTitle": "O teu aniversário",
+    "sheetBody": "Só o dia e o mês. Nunca pedimos o ano.",
+    "day": "Dia",
+    "month": "Mês",
+    "save": "Guardar",
+    "remove": "Remover aniversário",
+    "error": "Não foi possível guardar. Tenta outra vez.",
+    "cardTitle": "Quando é o teu aniversário?",
+    "cardBody": "Adiciona-o para festejarmos contigo.",
+    "cardAdd": "Adicionar data",
+    "cardDismiss": "Não, obrigado"
   }
 }

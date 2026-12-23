@@ -735,5 +735,21 @@
     "minutesShort": "imizuzu engu-{minutes}",
     "hoursShort": "amahora angu-{hours}",
     "hoursMinutesShort": "{hours} h {minutes} min"
+  },
+  "birthday": {
+    "happy": "Usuku lokuzalwa olumnandi, {name}! 🎉",
+    "rowLabel": "Usuku lokuzalwa",
+    "rowAdd": "Faka",
+    "sheetTitle": "Usuku lwakho lokuzalwa",
+    "sheetBody": "Usuku nenyanga kuphela. Asisoze sabuza unyaka.",
+    "day": "Usuku",
+    "month": "Inyanga",
+    "save": "Londoloza",
+    "remove": "Susa usuku lokuzalwa",
+    "error": "Ayikwazanga ukulondoloza. Zama futhi.",
+    "cardTitle": "Luyini usuku lwakho lokuzalwa?",
+    "cardBody": "Lufake ukuze sigubhe nawe.",
+    "cardAdd": "Faka usuku lokuzalwa",
+    "cardDismiss": "Cha, ngiyabonga"
   }
 }

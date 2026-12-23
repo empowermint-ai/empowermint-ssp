@@ -555,3 +555,40 @@ html:lang(th) h3 {
 }
 [dir='rtl'] .seg-pill { transform: translateX(calc(var(--i) * -100%)); }
 @media (prefers-reduced-motion: reduce) { .seg-pill { transition: none; } }
+
+/* --- Birthday balloons ---------------------------------------------------
+   Once a year on Today's Plan. Balloons rise from below the screen, sway and
+   fade near the top; the greeting fades in and out with them. Reduced motion:
+   no balloons at all, just the greeting, held still. */
+.bday-orange { color: #F37021; }
+.bday-teal { color: #0A7968; }
+.bday-green { color: #17A68E; }
+.bday-string { stroke: rgba(20, 20, 20, 0.35); }
+@media (prefers-color-scheme: dark) {
+  /* The deep teal all but disappears on near-black, so both use the brighter green. */
+  .bday-teal, .bday-green { color: #17A68E; }
+  .bday-string { stroke: rgba(255, 255, 255, 0.4); }
+}
+@keyframes bday-rise {
+  0% { opacity: 0; transform: translateY(0); }
+  8% { opacity: 1; }
+  68% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(calc(-100vh - 40px)); }
+}
+@keyframes bday-sway {
+  from { transform: translateX(-9px) rotate(-4deg); }
+  to { transform: translateX(9px) rotate(4deg); }
+}
+@keyframes bday-message {
+  0% { opacity: 0; transform: translateY(8px); }
+  6% { opacity: 1; transform: none; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.bday-rise { animation: bday-rise 5s cubic-bezier(0.35, 0.1, 0.55, 1) both; }
+.bday-sway { animation: bday-sway 1.4s ease-in-out infinite alternate; }
+.bday-message { animation: bday-message 6.5s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .bday-balloons { display: none; }
+  .bday-message.bday-message { animation: none !important; }
+}
