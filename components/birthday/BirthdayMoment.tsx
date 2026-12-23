@@ -1,13 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import BirthdayBalloons from '@/components/birthday/BirthdayBalloons';
 import AboutYouSheet from '@/components/profile/AboutYouSheet';
 import { firstName, isBirthday, type Birthday, type DateWords } from '@/lib/birthday';
 import { claimBirthdayCelebration, dismissBirthdayPrompt } from '@/lib/aboutYouClient';
 import { NAV_HEIGHT } from '@/lib/layout';
+import { useAboutYou } from '@/lib/useAboutYou';
 
 const SHOW_MS = 6500;
 
@@ -37,6 +37,7 @@ export default function BirthdayMoment({
   birthday: initialBirthday,
   city: initialCity,
   promptDismissed,
+  renderedAt,
   words,
 }: {
   userId: string;
@@ -44,14 +45,17 @@ export default function BirthdayMoment({
   birthday: Birthday | null;
   city: string | null;
   promptDismissed: boolean;
+  renderedAt: number;
   words: DateWords;
 }) {
   const t = useTranslations('birthday');
   const tCity = useTranslations('city');
-  const router = useRouter();
-  const [birthday, setBirthday] = useState(initialBirthday);
-  const [city, setCity] = useState(initialCity);
-  const [dismissed, setDismissed] = useState(promptDismissed);
+  const { birthday, city, promptDismissed: dismissed, current, update } = useAboutYou(
+    'plan',
+    userId,
+    { birthday: initialBirthday, city: initialCity, promptDismissed },
+    renderedAt
+  );
   // What the open sheet asks for, fixed when it opens so saving does not change it mid-way.
   const [asking, setAsking] = useState<{ birthday: boolean; city: boolean } | null>(null);
   const [showUntil, setShowUntil] = useState(0);
@@ -75,14 +79,13 @@ export default function BirthdayMoment({
 
   const closeSheet = useCallback(() => setAsking(null), []);
 
-  async function dismiss() {
-    setDismissed(true);
-    // Refresh so a remembered copy of this screen does not bring the card back.
-    if (await dismissBirthdayPrompt(userId)) router.refresh();
+  function dismiss() {
+    update({ promptDismissed: true });
+    dismissBirthdayPrompt(userId);
   }
 
   const missing = { birthday: !birthday, city: !city };
-  const promptShown = !dismissed && (missing.birthday || missing.city);
+  const promptShown = current && !dismissed && (missing.birthday || missing.city);
   const both = missing.birthday && missing.city;
   const cardTitle = both ? tCity('bothCardTitle') : missing.city ? tCity('cardTitle') : t('cardTitle');
   const cardBody = both ? tCity('bothCardBody') : missing.city ? tCity('cardBody') : t('cardBody');
@@ -118,12 +121,7 @@ export default function BirthdayMoment({
           current={{ birthday, city }}
           words={words}
           fromPrompt
-          onSaved={(next) => {
-            setBirthday(next.birthday);
-            setCity(next.city);
-            setDismissed(true);
-            router.refresh();
-          }}
+          onSaved={(next) => update({ ...next, promptDismissed: true })}
           onClose={closeSheet}
         />
       )}

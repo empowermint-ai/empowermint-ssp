@@ -1,6 +1,21 @@
 import { supabase } from '@/lib/supabaseClient';
 import { logActivity } from '@/lib/logActivity';
-import type { Birthday } from '@/lib/birthday';
+import { toBirthday, type Birthday } from '@/lib/birthday';
+import type { AboutYou } from '@/lib/useAboutYou';
+
+export async function fetchAboutYou(userId: string): Promise<AboutYou | null> {
+  const { data, error } = await supabase
+    .from('users')
+    .select('birth_day, birth_month, city, birthday_prompt_dismissed_at')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error || !data) return null;
+  return {
+    birthday: toBirthday(data.birth_day, data.birth_month),
+    city: data.city,
+    promptDismissed: data.birthday_prompt_dismissed_at !== null,
+  };
+}
 
 /**
  * Saves whichever of the two the learner filled in. `answeredPrompt` is set when this came from

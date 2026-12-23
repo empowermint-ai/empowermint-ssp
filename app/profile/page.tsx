@@ -52,6 +52,7 @@ export default async function ProfilePage() {
         birthdayAvailable={!birthdayError}
         birthday={toBirthday(birthdayRow?.birth_day, birthdayRow?.birth_month)}
         city={birthdayRow?.city ?? null}
+        renderedAt={Date.now()}
         dateWords={dateWords(await getIntlTag())}
       />
       <BottomNav />

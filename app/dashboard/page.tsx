@@ -343,6 +343,7 @@ export default async function DashboardPage() {
           birthday={toBirthday(birthdayRow.birth_day, birthdayRow.birth_month)}
           city={birthdayRow.city}
           promptDismissed={birthdayRow.birthday_prompt_dismissed_at !== null}
+          renderedAt={renderedAt}
           words={dateWords(intlTag)}
         />
       )}

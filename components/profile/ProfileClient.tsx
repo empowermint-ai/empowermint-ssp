@@ -11,6 +11,7 @@ import InstallInstructionsModal from '@/components/InstallInstructionsModal';
 import NavArrows from '@/components/NavArrows';
 import AboutYouSheet from '@/components/profile/AboutYouSheet';
 import { formatBirthday, type Birthday, type DateWords } from '@/lib/birthday';
+import { useAboutYou } from '@/lib/useAboutYou';
 import { applyUpdate, newerVersionAvailable } from '@/lib/appUpdate';
 import { useInstallPromptState } from '@/lib/installPrompt';
 import { supabase } from '@/lib/supabaseClient';
@@ -74,6 +75,7 @@ export default function ProfileClient({
   birthdayAvailable,
   birthday: savedBirthday,
   city: savedCity,
+  renderedAt,
   dateWords,
 }: {
   userId: string;
@@ -84,6 +86,7 @@ export default function ProfileClient({
   birthdayAvailable: boolean;
   birthday: Birthday | null;
   city: string | null;
+  renderedAt: number;
   dateWords: DateWords;
 }) {
   const router = useRouter();
@@ -97,10 +100,12 @@ export default function ProfileClient({
   const [reminderOpen, setReminderOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
   const [editing, setEditing] = useState<'birthday' | 'city' | null>(null);
-  const [birthday, setBirthday] = useState(savedBirthday);
-  const [city, setCity] = useState(savedCity);
-  useEffect(() => setBirthday(savedBirthday), [savedBirthday]);
-  useEffect(() => setCity(savedCity), [savedCity]);
+  const { birthday, city, update } = useAboutYou(
+    'profile',
+    userId,
+    { birthday: savedBirthday, city: savedCity, promptDismissed: false },
+    renderedAt
+  );
   const closeEditing = useCallback(() => setEditing(null), []);
 
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -278,12 +283,7 @@ export default function ProfileClient({
           ask={{ [editing]: true }}
           current={{ birthday, city }}
           words={dateWords}
-          onSaved={(next) => {
-            setBirthday(next.birthday);
-            setCity(next.city);
-            // So Home (kept by the browser for ~30 s) sees the change straight away.
-            router.refresh();
-          }}
+          onSaved={update}
           onClose={closeEditing}
         />
       )}
