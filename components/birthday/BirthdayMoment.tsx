@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import BirthdayBalloons from '@/components/birthday/BirthdayBalloons';
+import BirthdayBalloons, { BirthdayCluster } from '@/components/birthday/BirthdayBalloons';
 import AboutYouSheet from '@/components/profile/AboutYouSheet';
 import { firstName, isBirthday, type Birthday, type DateWords } from '@/lib/birthday';
 import { claimBirthdayCelebration, dismissBirthdayPrompt } from '@/lib/aboutYouClient';
@@ -132,9 +132,10 @@ export default function BirthdayMoment({
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 z-[60] flex justify-center px-5"
+        className="pointer-events-none fixed inset-x-0 z-[60] flex flex-col items-center px-5"
         style={{ bottom: `calc(${NAV_HEIGHT}px + 16px + env(safe-area-inset-bottom))` }}
       >
+        {celebrating && <BirthdayCluster />}
         {celebrating && (
           <p className="bday-message soft-raised max-w-sm rounded-full px-5 py-3 text-center font-body text-[14px] font-semibold text-text-primary">
             {t('happy', { name: firstName(name) })}

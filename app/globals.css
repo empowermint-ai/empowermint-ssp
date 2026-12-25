@@ -559,7 +559,8 @@ html:lang(th) h3 {
 /* --- Birthday balloons ---------------------------------------------------
    Once a year on Today's Plan. Balloons rise from below the screen, sway and
    fade near the top; the greeting fades in and out with them. Reduced motion:
-   no balloons at all, just the greeting, held still. */
+   nothing moves. A small still cluster sits above the greeting and both only
+   fade. */
 .bday-orange { color: #F37021; }
 .bday-teal { color: #0A7968; }
 .bday-green { color: #17A68E; }
@@ -588,7 +589,20 @@ html:lang(th) h3 {
 .bday-rise { animation: bday-rise 5s cubic-bezier(0.35, 0.1, 0.55, 1) both; }
 .bday-sway { animation: bday-sway 1.4s ease-in-out infinite alternate; }
 .bday-message { animation: bday-message 6.5s ease-out both; }
+.bday-still { display: none; }
+@keyframes bday-fade {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .bday-balloons { display: none; }
-  .bday-message.bday-message { animation: none !important; }
+  .bday-still { display: flex; }
+  /* Doubled class to outrank the app-wide rule that cuts every animation to nothing. */
+  .bday-message.bday-message,
+  .bday-still.bday-still {
+    animation: bday-fade 6.5s linear both !important;
+    animation-duration: 6.5s !important;
+  }
 }
