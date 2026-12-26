@@ -776,6 +776,8 @@
     "keep": "A bar shi",
     "cancelSent": "An aika buƙatar sokewa. Zai sabunta idan PayFast ya tabbatar.",
     "cancelled": "An soke biyan watanka.",
+    "keepsUntil": "Za ka ci gaba da amfani da Learner Plus har zuwa {date}.",
+    "againAfter": "Za ka iya sake biya bayan haka.",
     "error": "Ba a iya sokewa ba. Sake gwadawa.",
     "redirecting": "Ana kai ka zuwa PayFast…",
     "continue": "Ci gaba",

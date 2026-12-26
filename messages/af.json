@@ -776,6 +776,8 @@
     "keep": "Hou dit",
     "cancelSent": "Kansellasie is gestuur. Dit werk by sodra PayFast dit bevestig.",
     "cancelled": "Jou intekening is gekanselleer.",
+    "keepsUntil": "Jy behou Learner Plus tot {date}.",
+    "againAfter": "Jy kan daarna weer inteken.",
     "error": "Kon nie kanselleer nie. Probeer weer.",
     "redirecting": "Ons neem jou na PayFast…",
     "continue": "Gaan voort",

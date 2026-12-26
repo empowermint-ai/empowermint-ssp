@@ -776,6 +776,8 @@
     "keep": "Wugcine",
     "cancelSent": "Isicelo sokurhoxisa sithunyelwe. Oku kuya kuhlaziywa xa iPayFast iqinisekisile.",
     "cancelled": "Umrhumo wakho urhoxisiwe.",
+    "keepsUntil": "Uya kuqhubeka neLearner Plus kude kube ngu-{date}.",
+    "againAfter": "Ungarhuma kwakhona emva koko.",
     "error": "Ayikwazanga ukurhoxisa. Zama kwakhona.",
     "redirecting": "Sikusa kwiPayFast…",
     "continue": "Qhubeka",

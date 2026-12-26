@@ -4,12 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/Button';
 import { formatBirthday, type DateWords } from '@/lib/birthday';
+import { hasLearnerPlus, type Subscription } from '@/lib/learnerPlus';
 import { supabase } from '@/lib/supabaseClient';
-
-export interface Subscription {
-  status: 'active' | 'cancelled' | 'past_due';
-  next_billing_date: string | null;
-}
 
 // Learner Plus on the Manage screen. It only ever reads the subscription; after a cancel request
 // it waits for PayFast's notification to change the row rather than changing anything itself.
@@ -73,7 +69,10 @@ export default function LearnerPlusCard({
   }
 
   const active = subscription?.status === 'active';
+  // Cancelled, but the month already paid for has not run out.
+  const paidUp = !active && hasLearnerPlus(subscription);
   const [, month, day] = (subscription?.next_billing_date ?? '').split('-').map(Number);
+  const date = month && day ? formatBirthday({ day, month }, words) : null;
 
   return (
     <section data-testid="learner-plus" className="neu-raised rounded-neu-md px-[16px] py-[16px] mt-6">
@@ -82,11 +81,7 @@ export default function LearnerPlusCard({
       {active ? (
         <>
           <p className="font-body text-[13px] text-text-primary mt-1">{t('active')}</p>
-          {month && day && (
-            <p className="font-body text-[12.5px] text-text-muted mt-1">
-              {t('nextPayment', { date: formatBirthday({ day, month }, words) })}
-            </p>
-          )}
+          {date && <p className="font-body text-[12.5px] text-text-muted mt-1">{t('nextPayment', { date })}</p>}
           <div className="mt-3" aria-live="polite">
             {step === 'sent' ? (
               <p className="font-body text-[13px] text-text-muted">{t('cancelSent')}</p>
@@ -96,7 +91,8 @@ export default function LearnerPlusCard({
               </Button>
             ) : (
               <>
-                <p className="font-body text-[13px] text-text-primary mb-3">{t('confirmCancel')}</p>
+                <p className="font-body text-[13px] text-text-primary mb-1">{t('confirmCancel')}</p>
+                {date && <p className="font-body text-[12.5px] text-text-muted mb-3">{t('keepsUntil', { date })}</p>}
                 <div className="flex gap-3">
                   <Button variant="destructive" loading={step === 'sending'} onClick={cancel}>
                     {t('confirmYes')}
@@ -108,6 +104,13 @@ export default function LearnerPlusCard({
               </>
             )}
           </div>
+        </>
+      ) : paidUp && date ? (
+        <>
+          <p className="font-body text-[13px] text-text-primary mt-1">{t('cancelled')}</p>
+          <p className="font-body text-[13px] text-text-primary mt-1">{t('keepsUntil', { date })}</p>
+          {/* Subscribing now would charge again for days already paid for. */}
+          <p className="font-body text-[12.5px] text-text-muted mt-1">{t('againAfter')}</p>
         </>
       ) : (
         <>

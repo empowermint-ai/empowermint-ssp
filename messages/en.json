@@ -776,6 +776,8 @@
     "keep": "Keep it",
     "cancelSent": "Cancellation sent. This updates once PayFast confirms it.",
     "cancelled": "Your subscription is cancelled.",
+    "keepsUntil": "You keep Learner Plus until {date}.",
+    "againAfter": "You can subscribe again after that.",
     "error": "Could not cancel. Try again.",
     "redirecting": "Taking you to PayFast…",
     "continue": "Continue",

@@ -776,6 +776,8 @@
     "keep": "Manter",
     "cancelSent": "Pedido de cancelamento enviado. Atualiza assim que o PayFast confirmar.",
     "cancelled": "A sua subscrição foi cancelada.",
+    "keepsUntil": "Continua com o Learner Plus até {date}.",
+    "againAfter": "Pode voltar a subscrever depois disso.",
     "error": "Não foi possível cancelar. Tente novamente.",
     "redirecting": "A levar-te ao PayFast…",
     "continue": "Continuar",

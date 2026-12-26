@@ -776,6 +776,8 @@
     "keep": "الإبقاء عليه",
     "cancelSent": "تم إرسال طلب الإلغاء. سيتم التحديث بعد أن يؤكده PayFast.",
     "cancelled": "تم إلغاء اشتراكك.",
+    "keepsUntil": "يبقى Learner Plus متاحًا لك حتى {date}.",
+    "againAfter": "يمكنك الاشتراك مجددًا بعد ذلك.",
     "error": "تعذّر الإلغاء. حاول مرة أخرى.",
     "redirecting": "جارٍ نقلك إلى PayFast…",
     "continue": "متابعة",

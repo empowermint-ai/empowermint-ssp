@@ -9,6 +9,7 @@ import {
   type Fields,
 } from '@/lib/payfast/signature';
 import { decideItn, oneMonthLater } from '@/lib/payfast/itn';
+import { hasLearnerPlus } from '@/lib/learnerPlus';
 
 vi.mock('server-only', () => ({}));
 
@@ -103,6 +104,22 @@ describe('what a notification does', () => {
     expect(decideItn({ ...complete, payment_status: 'PENDING' }, null, 'p', now).type).toBe('ignore');
     expect(decideItn({ ...complete, token: '' }, null, 'p', now).type).toBe('ignore');
     expect(decideItn({ ...complete, custom_str1: 'nobody' }, null, 'p', now).type).toBe('ignore');
+  });
+});
+
+describe('who has Learner Plus', () => {
+  const paidTo = (status: 'active' | 'cancelled' | 'past_due') => ({ status, next_billing_date: '2027-01-26' });
+
+  it('keeps a cancelled learner in until the paid month ends, South African time', () => {
+    expect(hasLearnerPlus(paidTo('cancelled'), new Date('2027-01-25T21:59:00Z'))).toBe(true);
+    expect(hasLearnerPlus(paidTo('cancelled'), new Date('2027-01-25T22:00:00Z'))).toBe(false);
+  });
+
+  it('lets active learners in and nobody else', () => {
+    expect(hasLearnerPlus(paidTo('active'), new Date('2027-03-01T00:00:00Z'))).toBe(true);
+    expect(hasLearnerPlus(paidTo('past_due'), new Date('2026-12-27T00:00:00Z'))).toBe(false);
+    expect(hasLearnerPlus({ status: 'cancelled', next_billing_date: null })).toBe(false);
+    expect(hasLearnerPlus(null)).toBe(false);
   });
 });
 

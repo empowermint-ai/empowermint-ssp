@@ -776,6 +776,8 @@
     "keep": "Yigcine",
     "cancelSent": "Isicelo sokukhansela sithunyelwe. Lokhu kuzobuyekezwa uma i-PayFast isiqinisekisile.",
     "cancelled": "Ukubhalisa kwakho kukhanseliwe.",
+    "keepsUntil": "Uzoqhubeka ne-Learner Plus kuze kube ngu-{date}.",
+    "againAfter": "Ungaphinda ubhalise ngemva kwalokho.",
     "error": "Ayikwazanga ukukhansela. Zama futhi.",
     "redirecting": "Sikuyisa ku-PayFast…",
     "continue": "Qhubeka",

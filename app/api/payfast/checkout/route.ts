@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { hasLearnerPlus } from '@/lib/learnerPlus';
 import { PRICE, payfastConfig } from '@/lib/payfast/config';
 import { formSignature, type Fields } from '@/lib/payfast/signature';
 import { createSupabaseServerClient } from '@/lib/supabaseServerClient';
@@ -26,11 +27,11 @@ export async function POST(request: Request) {
 
   const { data: existing } = await supabase
     .from('subscriptions')
-    .select('status')
+    .select('status, next_billing_date')
     .eq('learner_id', user.id)
     .maybeSingle();
-  // Never start a second paying subscription for someone who already has one.
-  if (existing?.status === 'active') return NextResponse.redirect(new URL('/subjects/manage', origin), 303);
+  // Never charge someone who is already subscribed, or whose paid month has not run out.
+  if (hasLearnerPlus(existing)) return NextResponse.redirect(new URL('/subjects/manage', origin), 303);
 
   // PayFast signs the fields in this order; keep it.
   const fields: Fields = [

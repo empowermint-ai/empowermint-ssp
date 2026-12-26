@@ -776,6 +776,8 @@
     "keep": "Le garder",
     "cancelSent": "Demande de résiliation envoyée. La mise à jour se fera dès que PayFast la confirmera.",
     "cancelled": "Votre abonnement est résilié.",
+    "keepsUntil": "Vous gardez Learner Plus jusqu’au {date}.",
+    "againAfter": "Vous pourrez vous réabonner ensuite.",
     "error": "Impossible de résilier. Réessayez.",
     "redirecting": "Redirection vers PayFast…",
     "continue": "Continuer",

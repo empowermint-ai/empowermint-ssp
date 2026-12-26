@@ -776,6 +776,8 @@
     "keep": "Endelea nao",
     "cancelSent": "Ombi la kughairi limetumwa. Litasasishwa PayFast ikithibitisha.",
     "cancelled": "Usajili wako umeghairiwa.",
+    "keepsUntil": "Utaendelea kuwa na Learner Plus hadi {date}.",
+    "againAfter": "Unaweza kujisajili tena baada ya hapo.",
     "error": "Imeshindwa kughairi. Jaribu tena.",
     "redirecting": "Tunakupeleka PayFast…",
     "continue": "Endelea",
