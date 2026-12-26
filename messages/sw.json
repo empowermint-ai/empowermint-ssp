@@ -763,5 +763,24 @@
     "bothCardTitle": "Ongeza siku yako ya kuzaliwa na mji",
     "bothCardBody": "Ili tusherehekee nawe na tujue unasomea wapi.",
     "bothTitle": "Siku yako ya kuzaliwa na mji"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "R50 kwa mwezi. Ghairi wakati wowote.",
+    "subscribe": "Pata Learner Plus",
+    "active": "Usajili wako unatumika.",
+    "nextPayment": "Malipo yajayo: {date}",
+    "cancel": "Ghairi usajili",
+    "confirmCancel": "Ungependa kusitisha malipo yajayo?",
+    "confirmYes": "Ndiyo, ghairi",
+    "keep": "Endelea nao",
+    "cancelSent": "Ombi la kughairi limetumwa. Litasasishwa PayFast ikithibitisha.",
+    "cancelled": "Usajili wako umeghairiwa.",
+    "error": "Imeshindwa kughairi. Jaribu tena.",
+    "redirecting": "Tunakupeleka PayFast…",
+    "continue": "Endelea",
+    "welcomeTitle": "Karibu kwenye Learner Plus!",
+    "welcomeBody": "Umejiunga. Usajili wako utaonekana chini ya Dhibiti hivi punde.",
+    "toPlan": "Nenda kwenye mpango wangu"
   }
 }

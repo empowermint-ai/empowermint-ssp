@@ -763,5 +763,24 @@
     "bothCardTitle": "Add your birthday and city",
     "bothCardBody": "So we can celebrate with you and know where you study.",
     "bothTitle": "Your birthday and city"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "R50 a month. Cancel any time.",
+    "subscribe": "Get Learner Plus",
+    "active": "Your subscription is active.",
+    "nextPayment": "Next payment: {date}",
+    "cancel": "Cancel subscription",
+    "confirmCancel": "Stop future payments?",
+    "confirmYes": "Yes, cancel",
+    "keep": "Keep it",
+    "cancelSent": "Cancellation sent. This updates once PayFast confirms it.",
+    "cancelled": "Your subscription is cancelled.",
+    "error": "Could not cancel. Try again.",
+    "redirecting": "Taking you to PayFast…",
+    "continue": "Continue",
+    "welcomeTitle": "Welcome to Learner Plus!",
+    "welcomeBody": "You're in. Your subscription will show under Manage in a moment.",
+    "toPlan": "Go to my plan"
   }
 }

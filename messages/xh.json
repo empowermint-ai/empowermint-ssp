@@ -763,5 +763,24 @@
     "bothCardTitle": "Yongeza umhla wakho wokuzalwa nesixeko",
     "bothCardBody": "Ukuze sibhiyoze nawe kwaye sazi apho ufunda khona.",
     "bothTitle": "Umhla wakho wokuzalwa nesixeko"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "R50 ngenyanga. Rhoxisa nanini na.",
+    "subscribe": "Fumana iLearner Plus",
+    "active": "Umrhumo wakho uyasebenza.",
+    "nextPayment": "Intlawulo elandelayo: {date}",
+    "cancel": "Rhoxisa umrhumo",
+    "confirmCancel": "Yeka iintlawulo ezizayo?",
+    "confirmYes": "Ewe, rhoxisa",
+    "keep": "Wugcine",
+    "cancelSent": "Isicelo sokurhoxisa sithunyelwe. Oku kuya kuhlaziywa xa iPayFast iqinisekisile.",
+    "cancelled": "Umrhumo wakho urhoxisiwe.",
+    "error": "Ayikwazanga ukurhoxisa. Zama kwakhona.",
+    "redirecting": "Sikusa kwiPayFast…",
+    "continue": "Qhubeka",
+    "welcomeTitle": "Wamkelekile kwiLearner Plus!",
+    "welcomeBody": "Ungenile. Umrhumo wakho uya kubonakala phantsi koLawulo kungekudala.",
+    "toPlan": "Yiya kwisicwangciso sam"
   }
 }

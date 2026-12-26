@@ -763,5 +763,24 @@
     "bothCardTitle": "Adiciona o teu aniversário e cidade",
     "bothCardBody": "Para festejarmos contigo e sabermos onde estudas.",
     "bothTitle": "O teu aniversário e cidade"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "R50 por mês. Cancele quando quiser.",
+    "subscribe": "Aderir ao Learner Plus",
+    "active": "A sua subscrição está ativa.",
+    "nextPayment": "Próximo pagamento: {date}",
+    "cancel": "Cancelar subscrição",
+    "confirmCancel": "Parar os pagamentos futuros?",
+    "confirmYes": "Sim, cancelar",
+    "keep": "Manter",
+    "cancelSent": "Pedido de cancelamento enviado. Atualiza assim que o PayFast confirmar.",
+    "cancelled": "A sua subscrição foi cancelada.",
+    "error": "Não foi possível cancelar. Tente novamente.",
+    "redirecting": "A levar-te ao PayFast…",
+    "continue": "Continuar",
+    "welcomeTitle": "Bem-vindo ao Learner Plus!",
+    "welcomeBody": "Já está. A sua subscrição aparecerá em Gerir dentro de momentos.",
+    "toPlan": "Ir para o meu plano"
   }
 }

@@ -763,5 +763,24 @@
     "bothCardTitle": "Ƙara ranar haihuwarka da birni",
     "bothCardBody": "Domin mu taya ka murna mu kuma san inda kake karatu.",
     "bothTitle": "Ranar haihuwarka da birni"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "R50 a wata. Za ka iya sokewa kowane lokaci.",
+    "subscribe": "Samu Learner Plus",
+    "active": "Biyan kuɗinka na wata yana aiki.",
+    "nextPayment": "Biya na gaba: {date}",
+    "cancel": "Soke biyan wata",
+    "confirmCancel": "A daina biyan kuɗi nan gaba?",
+    "confirmYes": "Eh, soke",
+    "keep": "A bar shi",
+    "cancelSent": "An aika buƙatar sokewa. Zai sabunta idan PayFast ya tabbatar.",
+    "cancelled": "An soke biyan watanka.",
+    "error": "Ba a iya sokewa ba. Sake gwadawa.",
+    "redirecting": "Ana kai ka zuwa PayFast…",
+    "continue": "Ci gaba",
+    "welcomeTitle": "Barka da zuwa Learner Plus!",
+    "welcomeBody": "Ka shiga. Biyan watanka zai bayyana a ƙarƙashin Sarrafa nan ba da daɗewa ba.",
+    "toPlan": "Je zuwa tsarina"
   }
 }

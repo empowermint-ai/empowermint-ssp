@@ -763,5 +763,24 @@
     "bothCardTitle": "Faka usuku lwakho lokuzalwa nedolobha",
     "bothCardBody": "Ukuze sigubhe nawe futhi sazi ukuthi ufunda kuphi.",
     "bothTitle": "Usuku lwakho lokuzalwa nedolobha"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "R50 ngenyanga. Khansela noma nini.",
+    "subscribe": "Thola i-Learner Plus",
+    "active": "Ukubhalisa kwakho kuyasebenza.",
+    "nextPayment": "Inkokhelo elandelayo: {date}",
+    "cancel": "Khansela ukubhalisa",
+    "confirmCancel": "Misa izinkokhelo ezizayo?",
+    "confirmYes": "Yebo, khansela",
+    "keep": "Yigcine",
+    "cancelSent": "Isicelo sokukhansela sithunyelwe. Lokhu kuzobuyekezwa uma i-PayFast isiqinisekisile.",
+    "cancelled": "Ukubhalisa kwakho kukhanseliwe.",
+    "error": "Ayikwazanga ukukhansela. Zama futhi.",
+    "redirecting": "Sikuyisa ku-PayFast…",
+    "continue": "Qhubeka",
+    "welcomeTitle": "Siyakwamukela ku-Learner Plus!",
+    "welcomeBody": "Usungenile. Ukubhalisa kwakho kuzovela ngaphansi kokuPhatha maduze nje.",
+    "toPlan": "Iya ohlelweni lwami"
   }
 }

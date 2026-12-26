@@ -763,5 +763,24 @@
     "bothCardTitle": "Voeg jou verjaarsdag en stad by",
     "bothCardBody": "Sodat ons saam met jou kan vier en weet waar jy studeer.",
     "bothTitle": "Jou verjaarsdag en stad"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "R50 per maand. Kanselleer enige tyd.",
+    "subscribe": "Kry Learner Plus",
+    "active": "Jou intekening is aktief.",
+    "nextPayment": "Volgende betaling: {date}",
+    "cancel": "Kanselleer intekening",
+    "confirmCancel": "Stop toekomstige betalings?",
+    "confirmYes": "Ja, kanselleer",
+    "keep": "Hou dit",
+    "cancelSent": "Kansellasie is gestuur. Dit werk by sodra PayFast dit bevestig.",
+    "cancelled": "Jou intekening is gekanselleer.",
+    "error": "Kon nie kanselleer nie. Probeer weer.",
+    "redirecting": "Ons neem jou na PayFast…",
+    "continue": "Gaan voort",
+    "welcomeTitle": "Welkom by Learner Plus!",
+    "welcomeBody": "Jy is in. Jou intekening sal binnekort onder Bestuur wys.",
+    "toPlan": "Gaan na my plan"
   }
 }

@@ -763,5 +763,24 @@
     "bothCardTitle": "Ajoute ton anniversaire et ta ville",
     "bothCardBody": "Pour le fêter avec toi et savoir où tu étudies.",
     "bothTitle": "Ton anniversaire et ta ville"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "50 R par mois. Résiliable à tout moment.",
+    "subscribe": "Obtenir Learner Plus",
+    "active": "Votre abonnement est actif.",
+    "nextPayment": "Prochain paiement : {date}",
+    "cancel": "Résilier l’abonnement",
+    "confirmCancel": "Arrêter les prochains paiements ?",
+    "confirmYes": "Oui, résilier",
+    "keep": "Le garder",
+    "cancelSent": "Demande de résiliation envoyée. La mise à jour se fera dès que PayFast la confirmera.",
+    "cancelled": "Votre abonnement est résilié.",
+    "error": "Impossible de résilier. Réessayez.",
+    "redirecting": "Redirection vers PayFast…",
+    "continue": "Continuer",
+    "welcomeTitle": "Bienvenue dans Learner Plus !",
+    "welcomeBody": "C’est fait. Votre abonnement apparaîtra bientôt sous Gérer.",
+    "toPlan": "Voir mon plan"
   }
 }

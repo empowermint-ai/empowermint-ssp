@@ -763,5 +763,24 @@
     "bothCardTitle": "أضف عيد ميلادك ومدينتك",
     "bothCardBody": "لنحتفل معك ونعرف أين تدرس.",
     "bothTitle": "عيد ميلادك ومدينتك"
+  },
+  "learnerPlus": {
+    "title": "Learner Plus",
+    "price": "50 راند شهريًا. يمكنك الإلغاء في أي وقت.",
+    "subscribe": "اشترك في Learner Plus",
+    "active": "اشتراكك نشط.",
+    "nextPayment": "الدفعة القادمة: {date}",
+    "cancel": "إلغاء الاشتراك",
+    "confirmCancel": "هل تريد إيقاف الدفعات القادمة؟",
+    "confirmYes": "نعم، ألغِ",
+    "keep": "الإبقاء عليه",
+    "cancelSent": "تم إرسال طلب الإلغاء. سيتم التحديث بعد أن يؤكده PayFast.",
+    "cancelled": "تم إلغاء اشتراكك.",
+    "error": "تعذّر الإلغاء. حاول مرة أخرى.",
+    "redirecting": "جارٍ نقلك إلى PayFast…",
+    "continue": "متابعة",
+    "welcomeTitle": "مرحبًا بك في Learner Plus!",
+    "welcomeBody": "تم انضمامك. سيظهر اشتراكك تحت قسم الإدارة بعد لحظات.",
+    "toPlan": "اذهب إلى خطتي"
   }
 }
