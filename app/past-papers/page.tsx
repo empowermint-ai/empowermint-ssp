@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabaseServerClient';
+import { needsLearnerPlus } from '@/lib/learnerPlusGate';
 import PastExamPapersLinkOut from '@/components/PastExamPapersLinkOut';
 
 export default async function PastPapersPage() {
@@ -10,6 +11,10 @@ export default async function PastPapersPage() {
 
   if (!user) {
     redirect('/login');
+  }
+
+  if (await needsLearnerPlus(supabase, user.id)) {
+    redirect('/learn?tab=exam');
   }
 
   const { data: profile } = await supabase

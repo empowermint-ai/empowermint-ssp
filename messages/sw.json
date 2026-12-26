@@ -765,6 +765,9 @@
     "bothTitle": "Siku yako ya kuzaliwa na mji"
   },
   "learnerPlus": {
+    "examPrepTitle": "Maandalizi ya Mtihani ni sehemu ya Learner Plus",
+    "examPrepBody": "Kipima muda cha mtihani na karatasi za mitihani iliyopita.",
+    "examPrepBodyTimer": "Kipima muda cha mtihani, ili ufanye mazoezi kama kwenye mtihani.",
     "title": "Learner Plus",
     "price": "R50 kwa mwezi. Ghairi wakati wowote.",
     "subscribe": "Pata Learner Plus",

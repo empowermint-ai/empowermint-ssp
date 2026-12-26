@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabaseServerClient';
+import { needsLearnerPlus } from '@/lib/learnerPlusGate';
 import ExamTimerSetupClient from '@/components/ExamTimerSetupClient';
 
 export default async function ExamTimerSetupPage() {
@@ -10,6 +11,10 @@ export default async function ExamTimerSetupPage() {
 
   if (!user) {
     redirect('/login');
+  }
+
+  if (await needsLearnerPlus(supabase, user.id)) {
+    redirect('/learn?tab=exam');
   }
 
   const { data: subjects } = await supabase

@@ -765,6 +765,9 @@
     "bothTitle": "Ton anniversaire et ta ville"
   },
   "learnerPlus": {
+    "examPrepTitle": "La préparation aux examens fait partie de Learner Plus",
+    "examPrepBody": "Le minuteur d’examen et les anciens sujets.",
+    "examPrepBodyTimer": "Le minuteur d’examen, pour vous entraîner en conditions réelles.",
     "title": "Learner Plus",
     "price": "50 R par mois. Résiliable à tout moment.",
     "subscribe": "Obtenir Learner Plus",

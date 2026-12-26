@@ -765,6 +765,9 @@
     "bothTitle": "عيد ميلادك ومدينتك"
   },
   "learnerPlus": {
+    "examPrepTitle": "التحضير للامتحانات جزء من Learner Plus",
+    "examPrepBody": "مؤقّت الامتحان وأوراق الامتحانات السابقة.",
+    "examPrepBodyTimer": "مؤقّت الامتحان، للتدرّب في ظروف الامتحان.",
     "title": "Learner Plus",
     "price": "50 راند شهريًا. يمكنك الإلغاء في أي وقت.",
     "subscribe": "اشترك في Learner Plus",

@@ -765,6 +765,9 @@
     "bothTitle": "วันเกิดและเมืองของคุณ"
   },
   "learnerPlus": {
+    "examPrepTitle": "เตรียมสอบเป็นส่วนหนึ่งของ Learner Plus",
+    "examPrepBody": "ตัวจับเวลาสอบและข้อสอบเก่า",
+    "examPrepBodyTimer": "ตัวจับเวลาสอบ สำหรับฝึกในสภาพเหมือนสอบจริง",
     "title": "Learner Plus",
     "price": "เดือนละ R50 ยกเลิกได้ทุกเมื่อ",
     "subscribe": "สมัคร Learner Plus",

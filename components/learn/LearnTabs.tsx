@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import ExamTimerEntryCard from '@/components/ExamTimerEntryCard';
 import PastExamPapersCard from '@/components/PastExamPapersCard';
 import CalculatorEntryCard from '@/components/CalculatorEntryCard';
+import ExamPrepPaywall from '@/components/learnerPlus/ExamPrepPaywall';
 import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import SegmentedTabs from '@/components/SegmentedTabs';
 
@@ -29,10 +30,12 @@ export default function LearnTabs({
   learnerId,
   grade,
   initialTab,
+  examPrepLocked,
 }: {
   learnerId: string;
   grade: string | null;
   initialTab?: string;
+  examPrepLocked: boolean;
 }) {
   const t = useTranslations('learn');
   const [tab, setTab] = useState<Tab>(isTab(initialTab) ? initialTab : 'exam');
@@ -63,7 +66,8 @@ export default function LearnTabs({
       />
 
       <div key={tab} id="learn-panel" role="tabpanel" aria-labelledby={`learn-tab-${tab}`} className={slide}>
-        {tab === 'exam' && (
+        {tab === 'exam' && examPrepLocked && <ExamPrepPaywall grade={grade} />}
+        {tab === 'exam' && !examPrepLocked && (
           <>
             <ExamTimerEntryCard />
             <PastExamPapersCard learnerId={learnerId} grade={grade} />

@@ -765,6 +765,9 @@
     "bothTitle": "आपका जन्मदिन और शहर"
   },
   "learnerPlus": {
+    "examPrepTitle": "परीक्षा की तैयारी Learner Plus का हिस्सा है",
+    "examPrepBody": "परीक्षा टाइमर और पिछले वर्षों के प्रश्नपत्र।",
+    "examPrepBodyTimer": "परीक्षा टाइमर, ताकि आप परीक्षा जैसे माहौल में अभ्यास करें।",
     "title": "Learner Plus",
     "price": "R50 हर महीने। कभी भी रद्द करें।",
     "subscribe": "Learner Plus लें",
