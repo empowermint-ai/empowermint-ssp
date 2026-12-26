@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { getDir } from '@/config/locales';
 import { fetchLatestMilestone, fetchStreak } from '@/lib/streak';
+import { whenOpeningDone } from '@/lib/opening';
 import { detectMoment, loadSeen, saveSeen, type StreakMoment } from '@/lib/streakMoment';
 import { buildStreakCard } from '@/lib/streakCard';
 import FlameIcon from '@/components/streak/FlameIcon';
@@ -57,9 +58,12 @@ export default function StreakStatus({
           ? [initial.streak, initial.milestone]
           : await Promise.all([fetchStreak(), fetchLatestMilestone(userId)]);
       if (cancelled || !row) return;
+      setStreak(row.current_streak);
+      // The celebration lasts a few seconds, so it waits until the opening screen has gone.
+      await whenOpeningDone();
+      if (cancelled) return;
       const { moment: found, next } = detectMoment(loadSeen(userId), row.current_streak, milestone, Date.now());
       saveSeen(userId, next);
-      setStreak(row.current_streak);
       if (found) setMoment(found);
     }
     load();

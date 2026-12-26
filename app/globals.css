@@ -606,3 +606,72 @@ html:lang(th) h3 {
     animation-duration: 6.5s !important;
   }
 }
+
+/* --- Opening screen ------------------------------------------------------
+   Plays on opening the app: logo, typed line, orange rule, then it fades at
+   3.5 s. --opening-at is how far in a page that loads part-way through starts. Only opacity changes, so nothing moves for reduced-motion learners
+   either; the app-wide rule just makes each step appear without its fade.
+   Positions and sizes follow the 9:16 mock-up: --w is the width of that frame
+   fitted to the screen. */
+.opening {
+  --w: min(100vw, 56.25vh, 440px);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  touch-action: none;
+  background: #FFFFFF;
+  color: #000000;
+  animation: opening-out 0.35s ease calc(3.5s - var(--opening-at, 0s)) forwards;
+}
+.opening-off .opening { display: none; }
+.opening-logo {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: calc(var(--w) * 0.33);
+  aspect-ratio: 375 / 268;
+  transform: translate(-50%, -50%);
+  /* Five soft spots that spread until the whole logo shows, like the mock-up's dissolve. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent), radial-gradient(closest-side, #000 55%, transparent), radial-gradient(closest-side, #000 55%, transparent), radial-gradient(closest-side, #000 55%, transparent), radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent), radial-gradient(closest-side, #000 55%, transparent), radial-gradient(closest-side, #000 55%, transparent), radial-gradient(closest-side, #000 55%, transparent), radial-gradient(closest-side, #000 55%, transparent);
+  -webkit-mask-position: 90% 20%, 10% 45%, 60% 75%, 35% 10%, 25% 95%;
+  mask-position: 90% 20%, 10% 45%, 60% 75%, 35% 10%, 25% 95%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: opening-logo 0.55s ease-in calc(0.2s - var(--opening-at, 0s)) both;
+}
+.opening-words {
+  position: absolute;
+  top: 69.3%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.opening-words > span { display: block; font-size: calc(var(--w) * 0.0595); }
+.opening-line-light { font-weight: 250; letter-spacing: -0.015em; }
+.opening-line-bold { font-weight: 850; letter-spacing: -0.01em; }
+.opening-letter { white-space: pre; animation: opening-in 1ms linear both; }
+.opening-rule {
+  position: absolute;
+  top: 84%;
+  left: 50%;
+  width: calc(var(--w) * 0.42);
+  height: 1.5px;
+  transform: translateX(-50%);
+  background: #F37021;
+  animation: opening-in 0.35s ease calc(0.7s - var(--opening-at, 0s)) both;
+}
+@media (prefers-color-scheme: dark) {
+  .opening { background: #000000; color: #FFFFFF; }
+}
+@keyframes opening-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes opening-out { to { opacity: 0; visibility: hidden; } }
+@keyframes opening-logo {
+  from { opacity: 0; -webkit-mask-size: 0% 0%; mask-size: 0% 0%; }
+  15% { opacity: 1; }
+  to { opacity: 1; -webkit-mask-size: 320% 320%; mask-size: 320% 320%; }
+}
