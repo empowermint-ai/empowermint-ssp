@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isCancelledAtPayfast } from '@/lib/payfast/api';
 import { PLAN, PRICE, payfastConfig } from '@/lib/payfast/config';
 import { decideItn } from '@/lib/payfast/itn';
 import { isPayfastAddress } from '@/lib/payfast/source';
@@ -32,13 +33,21 @@ export async function POST(request: Request) {
     return reject(`amount ${params.amount_gross}`);
   }
 
-  const confirmation = await fetch(config.validateUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: itnParamString(fields),
-    cache: 'no-store',
-  });
-  if (!(await confirmation.text()).trim().startsWith('VALID')) return reject('PayFast did not confirm it');
+  // Second opinion from PayFast itself. Its validate address confirms payments but not
+  // cancellations, so for those ask the subscriptions API what state the subscription is in.
+  if (params.payment_status === 'CANCELLED') {
+    if (!params.token || !(await isCancelledAtPayfast(config, params.token))) {
+      return reject('PayFast does not list it as cancelled');
+    }
+  } else {
+    const confirmation = await fetch(config.validateUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: itnParamString(fields),
+      cache: 'no-store',
+    });
+    if (!(await confirmation.text()).trim().startsWith('VALID')) return reject('PayFast did not confirm it');
+  }
 
   const admin = createSupabaseAdminClient();
   const { data: existing, error: readError } = await admin

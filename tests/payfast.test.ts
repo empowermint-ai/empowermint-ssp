@@ -108,16 +108,25 @@ describe('what a notification does', () => {
 
 describe('the webhook', () => {
   let confirm = 'VALID';
+  let listedAs = 'CANCELLED';
 
   beforeEach(() => {
     db.row = null;
     db.writes = [];
     confirm = 'VALID';
+    listedAs = 'CANCELLED';
     vi.stubEnv('PAYFAST_MERCHANT_ID', '10000100');
     vi.stubEnv('PAYFAST_MERCHANT_KEY', 'key');
     vi.stubEnv('PAYFAST_PASSPHRASE', PASS);
     vi.stubEnv('PAYFAST_SANDBOX_URL', 'https://sandbox.payfast.co.za/eng/process');
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(confirm)));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        String(url).includes('/subscriptions/')
+          ? Response.json({ data: { response: { status_text: listedAs } } })
+          : new Response(confirm)
+      )
+    );
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     vi.spyOn(console, 'log').mockImplementation(() => {});
   });
@@ -149,7 +158,8 @@ describe('the webhook', () => {
     expect(db.writes).toMatchObject([{ upsert: { learner_id: LEARNER, status: 'active', payfast_token: 'tok-1' } }]);
   });
 
-  it('cancels on a genuine cancellation', async () => {
+  it('cancels on a genuine cancellation, even though the validate address will not vouch for it', async () => {
+    confirm = 'INVALID';
     expect(await notify({ payment_status: 'CANCELLED' })).toBe(200);
     expect(db.writes).toMatchObject([{ update: { status: 'cancelled' }, payfast_token: 'tok-1' }]);
   });
@@ -164,6 +174,12 @@ describe('the webhook', () => {
     expect(await send()).toBe(400);
     expect(db.writes).toEqual([]);
   });
+
+  it('keeps the subscription if PayFast still lists it as running', async () => {
+    listedAs = 'ACTIVE';
+    expect(await notify({ payment_status: 'CANCELLED' })).toBe(400);
+    expect(db.writes).toEqual([]);
+  }, 10_000);
 
   it('does not exist on the live site', async () => {
     vi.stubEnv('VERCEL_ENV', 'production');
