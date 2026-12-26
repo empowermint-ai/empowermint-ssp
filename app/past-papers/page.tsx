@@ -23,5 +23,11 @@ export default async function PastPapersPage() {
     .eq('id', user.id)
     .maybeSingle();
 
+  // Past papers are for Grade 12 only. The buttons leading here already are; this covers a typed
+  // or saved address.
+  if (profile?.grade !== 'Grade 12') {
+    redirect('/learn?tab=exam');
+  }
+
   return <PastExamPapersLinkOut learnerId={user.id} grade={profile?.grade ?? null} />;
 }
