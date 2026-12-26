@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -41,22 +40,7 @@ export default async function Home({
         <div
           className="bg-white dark:bg-transparent rounded-full w-[132px] h-[132px] flex items-center justify-center shadow-[0_8px_30px_rgba(0,0,0,0.07)] dark:shadow-none"
         >
-          <Image
-            src="/brand/logo-em-power-black.png"
-            alt="empower"
-            width={70}
-            height={50}
-            priority
-            className="block dark:hidden h-[50px] w-auto"
-          />
-          <Image
-            src="/brand/logo-em-power-white.png"
-            alt="empower"
-            width={70}
-            height={50}
-            priority
-            className="hidden dark:block h-[50px] w-auto"
-          />
+          <span role="img" aria-label="empower" className="brand-em h-[50px] w-[70px]" />
         </div>
 
         <h1 className="font-heading font-bold text-[19px] tracking-[-0.03em] text-center mt-8 text-text-primary uppercase">
@@ -90,20 +74,7 @@ export default async function Home({
       >
         <div className="flex items-center gap-[12px]">
           <span className="w-10 h-[3px] rounded-full bg-orange flex-shrink-0" aria-hidden="true" />
-          <Image
-            src="/brand/wordmark-empowermint-black.png"
-            alt="empowermint"
-            width={96}
-            height={22}
-            className="block dark:hidden h-[22px] w-auto"
-          />
-          <Image
-            src="/brand/wordmark-empowermint-white.png"
-            alt="empowermint"
-            width={96}
-            height={22}
-            className="hidden dark:block h-[22px] w-auto"
-          />
+          <span role="img" aria-label="empowermint" className="brand-wordmark h-[22px] w-[95px] flex-shrink-0" />
         </div>
       </div>
     </main>

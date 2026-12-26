@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import "./globals.css";
+import "./brand-logos.css";
+import OpeningScreen from "@/components/OpeningScreen";
+import { OPENING_SCRIPT } from "@/lib/opening";
 import ServiceWorkerRegister from "./service-worker-register";
 import UpdateBanner from "@/components/UpdateBanner";
 import InstallPromptCapture from "./install-prompt-capture";
@@ -52,8 +55,10 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} dir={getDir(locale)}>
+    // The opening script adds a class to <html> before React starts.
+    <html lang={locale} dir={getDir(locale)} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: OPENING_SCRIPT }} />
         {process.env.NEXT_PUBLIC_SUPABASE_URL && <link rel="preconnect" href={process.env.NEXT_PUBLIC_SUPABASE_URL} crossOrigin="anonymous" />}
         <link
           rel="preload"
@@ -64,6 +69,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <OpeningScreen />
         <IntlProvider locale={locale} messages={messages as Messages}>
           <ToastProvider>
             <LanguageProvider>

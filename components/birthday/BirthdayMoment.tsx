@@ -6,6 +6,7 @@ import BirthdayBalloons, { BirthdayCluster } from '@/components/birthday/Birthda
 import AboutYouSheet from '@/components/profile/AboutYouSheet';
 import { firstName, isBirthday, type Birthday, type DateWords } from '@/lib/birthday';
 import { claimBirthdayCelebration, dismissBirthdayPrompt } from '@/lib/aboutYouClient';
+import { whenOpeningDone } from '@/lib/opening';
 import { NAV_HEIGHT } from '@/lib/layout';
 import { useAboutYou } from '@/lib/useAboutYou';
 
@@ -68,7 +69,10 @@ export default function BirthdayMoment({
     if (!day || !month) return;
     const now = new Date(); // the learner's own clock, so "today" is their today
     if (!isBirthday({ day, month }, now)) return;
-    celebrationEnd(userId, now.getFullYear()).then(setShowUntil);
+    // Not while the opening screen is up: the celebration would play out behind it.
+    whenOpeningDone()
+      .then(() => celebrationEnd(userId, now.getFullYear()))
+      .then(setShowUntil);
   }, [userId, day, month]);
 
   useEffect(() => {
