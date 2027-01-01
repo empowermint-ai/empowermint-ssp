@@ -795,6 +795,8 @@
     "highlightsTip": "التظليل",
     "removeHighlight": "إزالة التظليل",
     "nightPaper": "القراءة الليلية",
-    "closeNotice": "أغلق هذا التنبيه"
+    "closeNotice": "أغلق هذا التنبيه",
+    "eraser": "ممحاة",
+    "eraseHint": "اضغط على التظليل لإزالته."
   }
 }

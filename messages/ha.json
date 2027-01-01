@@ -795,6 +795,8 @@
     "highlightsTip": "Haskakawa",
     "removeHighlight": "Cire haske",
     "nightPaper": "Karatun dare",
-    "closeNotice": "Rufe wannan sanarwar"
+    "closeNotice": "Rufe wannan sanarwar",
+    "eraser": "Magogi",
+    "eraseHint": "Taɓa abin da aka haskaka don cire shi."
   }
 }

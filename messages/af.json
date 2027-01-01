@@ -795,6 +795,8 @@
     "highlightsTip": "Uitmerk",
     "removeHighlight": "Verwyder uitmerking",
     "nightPaper": "Naglees",
-    "closeNotice": "Maak hierdie kennisgewing toe"
+    "closeNotice": "Maak hierdie kennisgewing toe",
+    "eraser": "Uitveër",
+    "eraseHint": "Tik op ’n merk om dit te verwyder."
   }
 }

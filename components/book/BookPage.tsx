@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { snapToLines, contains, type Rect } from '@/lib/book/highlight';
+import { snapToLines, contains, overlaps, type Rect } from '@/lib/book/highlight';
 import { FIRST_PAGE, LAST_PAGE } from '@/lib/book/chapters';
 import { DIM_ONLY, NIGHT_PAGE, toNight } from '@/lib/book/night';
 
@@ -80,6 +80,8 @@ export default function BookPage({
   paper,
   highlights,
   marker,
+  erasing,
+  onErase,
   onHighlight,
   picked,
   onPick,
@@ -93,6 +95,9 @@ export default function BookPage({
   highlights: Highlight[];
   /** Set while the learner is highlighting. */
   marker: Colour | null;
+  /** Set while the learner is using the eraser. */
+  erasing: boolean;
+  onErase: (ids: string[]) => void;
   onHighlight: (page: number, rects: Rect[]) => void;
   /** Highlights the learner has tapped, outlined until removed or dismissed. */
   picked: string[];
@@ -201,14 +206,14 @@ export default function BookPage({
         role="img"
         aria-label={label}
         className="absolute inset-0 h-full w-full"
-        style={{ touchAction: marker ? 'none' : undefined, cursor: marker ? 'text' : undefined }}
+        style={{ touchAction: marker || erasing ? 'none' : undefined, cursor: marker ? 'text' : erasing ? 'pointer' : undefined }}
         onPointerDown={(e) => {
           pressed.current = [e.clientX, e.clientY];
-          if (!marker) return;
+          if (!marker && !erasing) return;
           from.current = point(e);
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
-        onPointerMove={(e) => from.current && setDraft(snapToLines(lines.current, from.current, point(e)))}
+        onPointerMove={(e) => marker && from.current && setDraft(snapToLines(lines.current, from.current, point(e)))}
         onPointerUp={(e) => {
           const down = pressed.current;
           const start = from.current;
@@ -218,7 +223,15 @@ export default function BookPage({
           if (!down) return;
           const end = point(e);
           // Barely moved: a tap, not a stroke or a page turn.
-          if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) {
+          const tapped = Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8;
+          if (erasing) {
+            // A tap rubs out what is under the finger; a drag rubs out everything it passes over.
+            const swept = !tapped && start ? snapToLines(lines.current, start, end) : [];
+            const ids = highlights.filter((h) => contains(h.range, end) || overlaps(h.range, swept)).map((h) => h.id);
+            if (ids.length) onErase(ids);
+            return;
+          }
+          if (tapped) {
             onPick(highlights.filter((h) => contains(h.range, end)).map((h) => h.id));
             return;
           }

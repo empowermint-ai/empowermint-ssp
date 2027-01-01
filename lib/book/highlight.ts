@@ -25,3 +25,7 @@ export function snapToLines(lines: Rect[], from: [number, number], to: [number, 
 export function contains(rects: Rect[], [px, py]: [number, number]): boolean {
   return rects.some(([x, y, w, h]) => px >= x && px <= x + w && py >= y && py <= y + h);
 }
+
+export function overlaps(a: Rect[], b: Rect[]): boolean {
+  return a.some(([x, y, w, h]) => b.some(([x2, y2, w2, h2]) => x < x2 + w2 && x2 < x + w && y < y2 + h2 && y2 < y + h));
+}

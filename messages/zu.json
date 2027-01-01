@@ -795,6 +795,8 @@
     "highlightsTip": "Okugqanyisiwe",
     "removeHighlight": "Susa ukugqamisa",
     "nightPaper": "Ukufunda ebusuku",
-    "closeNotice": "Vala lesi saziso"
+    "closeNotice": "Vala lesi saziso",
+    "eraser": "Isisulo",
+    "eraseHint": "Thepha okugqanyisiwe ukuze ukususe."
   }
 }

@@ -795,6 +795,8 @@
     "highlightsTip": "Surlignage",
     "removeHighlight": "Effacer le surlignage",
     "nightPaper": "Lecture de nuit",
-    "closeNotice": "Fermer ce message"
+    "closeNotice": "Fermer ce message",
+    "eraser": "Gomme",
+    "eraseHint": "Touchez un surlignage pour le retirer."
   }
 }

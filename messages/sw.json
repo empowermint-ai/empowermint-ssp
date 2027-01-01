@@ -795,6 +795,8 @@
     "highlightsTip": "Viangazio",
     "removeHighlight": "Ondoa mwangazio",
     "nightPaper": "Usomaji wa usiku",
-    "closeNotice": "Funga ilani hii"
+    "closeNotice": "Funga ilani hii",
+    "eraser": "Kifutio",
+    "eraseHint": "Gusa alama ili uiondoe."
   }
 }

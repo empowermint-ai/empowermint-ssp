@@ -795,6 +795,8 @@
     "highlightsTip": "हाइलाइट",
     "removeHighlight": "हाइलाइट हटाएँ",
     "nightPaper": "रात में पढ़ना",
-    "closeNotice": "यह सूचना बंद करें"
+    "closeNotice": "यह सूचना बंद करें",
+    "eraser": "इरेज़र",
+    "eraseHint": "हटाने के लिए किसी हाइलाइट पर टैप करें।"
   }
 }

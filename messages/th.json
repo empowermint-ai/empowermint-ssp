@@ -795,6 +795,8 @@
     "highlightsTip": "ไฮไลต์",
     "removeHighlight": "ลบไฮไลต์",
     "nightPaper": "อ่านตอนกลางคืน",
-    "closeNotice": "ปิดข้อความนี้"
+    "closeNotice": "ปิดข้อความนี้",
+    "eraser": "ยางลบ",
+    "eraseHint": "แตะไฮไลต์เพื่อลบออก"
   }
 }

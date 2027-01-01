@@ -795,6 +795,8 @@
     "highlightsTip": "Highlights",
     "removeHighlight": "Remove highlight",
     "nightPaper": "Night reading",
-    "closeNotice": "Close this notice"
+    "closeNotice": "Close this notice",
+    "eraser": "Eraser",
+    "eraseHint": "Tap a highlight to remove it."
   }
 }

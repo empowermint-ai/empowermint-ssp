@@ -52,6 +52,7 @@ export default function Reader({
   const [noticeClosed, setNoticeClosed] = useState(false);
   const [marker, setMarker] = useState<Colour | null>(null);
   const [highlights, setHighlights] = useState<Highlight[]>([]);
+  const [erasing, setErasing] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   const [bookmarks, setBookmarks] = useState<number[]>([]);
   const [listOpen, setListOpen] = useState(false);
@@ -180,12 +181,18 @@ export default function Reader({
     if (data) setHighlights((all) => [...all, data as Highlight]);
   }
 
-  async function removePicked() {
-    const { error } = await supabase.from('highlights').delete().in('id', picked);
+  async function removeHighlights(ids: string[]) {
+    const { error } = await supabase.from('highlights').delete().in('id', ids);
     setSaveFailed(!!error);
     if (error) return;
-    setHighlights((all) => all.filter((h) => !picked.includes(h.id)));
+    setHighlights((all) => all.filter((h) => !ids.includes(h.id)));
     setPicked([]);
+  }
+
+  // Like the highlighter, the eraser is put down after one go.
+  function erase(ids: string[]) {
+    setErasing(false);
+    removeHighlights(ids);
   }
 
   const marked = bookmarks.includes(page);
@@ -249,6 +256,8 @@ export default function Reader({
     paper,
     highlights: highlights.filter((h) => h.page === n),
     marker,
+    erasing,
+    onErase: erase,
     onHighlight: addHighlight,
     picked,
     onPick: setPicked,
@@ -258,7 +267,7 @@ export default function Reader({
     retryText: t('retry'),
   });
 
-  const tool = 'flex h-10 min-w-9 items-center justify-center rounded-full px-2 text-text-primary';
+  const tool = 'flex h-10 min-w-8 items-center justify-center rounded-full px-1 text-text-primary min-[360px]:min-w-9 min-[360px]:px-2';
   const pages = mode === 'swipe' ? [page] : Array.from({ length: last - first + 1 }, (_, i) => first + i);
 
   return (
@@ -310,7 +319,7 @@ export default function Reader({
           ref={scroller}
           dir="ltr"
           className="flex flex-col gap-3"
-          style={{ width: zoom ? '175%' : '100%', touchAction: marker ? 'none' : mode === 'swipe' && !zoom ? 'pan-y pinch-zoom' : undefined }}
+          style={{ width: zoom ? '175%' : '100%', touchAction: marker || erasing ? 'none' : mode === 'swipe' && !zoom ? 'pan-y pinch-zoom' : undefined }}
           onPointerDown={(e) => {
             // A second finger means pinching, not turning the page.
             swipe.current = e.isPrimary ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null;
@@ -318,7 +327,7 @@ export default function Reader({
           onPointerUp={(e) => {
             const start = swipe.current;
             swipe.current = null;
-            if (!start || start.id !== e.pointerId || mode !== 'swipe' || zoom || marker) return;
+            if (!start || start.id !== e.pointerId || mode !== 'swipe' || zoom || marker || erasing) return;
             if ((window.visualViewport?.scale ?? 1) > 1.05) return;
             const dx = e.clientX - start.x;
             if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.clientY - start.y) * 1.4) go(page + (dx < 0 ? 1 : -1));
@@ -350,9 +359,10 @@ export default function Reader({
 
       <nav className="relative z-20 shrink-0 bg-card pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-nav)]">
         {marker && <p className="px-4 pt-2 text-center font-body text-[11.5px] text-text-muted">{t('highlightHint')}</p>}
+        {erasing && <p className="px-4 pt-2 text-center font-body text-[11.5px] text-text-muted">{t('eraseHint')}</p>}
         {picked.length > 0 && (
           <div className="flex justify-center px-4 pt-3">
-            <button type="button" className="nm-raised rounded-full px-5 py-2.5 font-heading text-[13px] font-bold text-text-primary" onClick={removePicked}>
+            <button type="button" className="nm-raised rounded-full px-5 py-2.5 font-heading text-[13px] font-bold text-text-primary" onClick={() => removeHighlights(picked)}>
               {t('removeHighlight')}
             </button>
           </div>
@@ -398,7 +408,7 @@ export default function Reader({
             </div>
             <span aria-hidden className="mx-1 h-6 w-px bg-line" />
             <div className="relative flex items-center" {...tipProps('highlights')}>
-              {!marker && tipFor('highlights')}
+              {!marker && !erasing && tipFor('highlights')}
               {(['yellow', 'orange'] as const).map((c) => (
                 <button
                   key={c}
@@ -408,6 +418,7 @@ export default function Reader({
                   aria-pressed={marker === c}
                   onClick={() => {
                     setPicked([]);
+                    setErasing(false);
                     setMarker(marker === c ? null : c);
                   }}
                 >
@@ -417,9 +428,24 @@ export default function Reader({
                   />
                 </button>
               ))}
+              <button
+                type="button"
+                className={tool}
+                aria-label={t('eraser')}
+                aria-pressed={erasing}
+                onClick={() => {
+                  setPicked([]);
+                  setMarker(null);
+                  setErasing(!erasing);
+                }}
+              >
+                <span className={`flex h-7 w-7 items-center justify-center rounded-full ${erasing ? 'ring-2 ring-text-primary' : ''}`}>
+                  <Icon d="M8.5 19.5l-4.2-4.2a1.5 1.5 0 010-2.1l8.9-8.9a1.5 1.5 0 012.1 0l4.4 4.4a1.5 1.5 0 010 2.1l-8.7 8.7zM9 9l6.5 6.5M11 19.5h9" />
+                </span>
+              </button>
             </div>
           </div>
-          <span className="font-body text-[12px] tabular-nums text-text-muted">
+          <span className="whitespace-nowrap font-body text-[11px] tabular-nums text-text-muted min-[360px]:text-[12px]">
             {page} / {LAST_PAGE}
           </span>
           <div className="flex items-center">
