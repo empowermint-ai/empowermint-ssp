@@ -780,7 +780,7 @@
     "bookmarks": "العلامات",
     "noBookmarks": "لا توجد علامات بعد.",
     "highlight": "تظليل",
-    "highlightHint": "اسحب فوق الكلمات لتظليلها. المس التظليل لإزالته.",
+    "highlightHint": "اسحب فوق الكلمات لتظليلها.",
     "yellow": "أصفر",
     "orange": "برتقالي",
     "zoomIn": "كبّر الصفحة",
@@ -792,6 +792,7 @@
     "whitePaper": "خلفية بيضاء",
     "warmPaper": "خلفية دافئة",
     "backgroundTip": "الخلفية",
-    "highlightsTip": "التظليل"
+    "highlightsTip": "التظليل",
+    "removeHighlight": "إزالة التظليل"
   }
 }

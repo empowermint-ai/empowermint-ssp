@@ -780,7 +780,7 @@
     "bookmarks": "Boekmerke",
     "noBookmarks": "Nog geen boekmerke nie.",
     "highlight": "Merk uit",
-    "highlightHint": "Sleep oor die woorde om dit uit te merk. Tik op 'n merk om dit te verwyder.",
+    "highlightHint": "Sleep oor die woorde om dit uit te merk.",
     "yellow": "Geel",
     "orange": "Oranje",
     "zoomIn": "Maak die bladsy groter",
@@ -792,6 +792,7 @@
     "whitePaper": "Wit agtergrond",
     "warmPaper": "Warm agtergrond",
     "backgroundTip": "Agtergrond",
-    "highlightsTip": "Uitmerk"
+    "highlightsTip": "Uitmerk",
+    "removeHighlight": "Verwyder uitmerking"
   }
 }

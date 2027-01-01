@@ -780,7 +780,7 @@
     "bookmarks": "Izimpawu",
     "noBookmarks": "Azikabikho izimpawu.",
     "highlight": "Gqamisa",
-    "highlightHint": "Hudula phezu kwamagama ukuze uwagqamise. Thepha okugqanyisiwe ukuze ukususe.",
+    "highlightHint": "Hudula phezu kwamagama ukuze uwagqamise.",
     "yellow": "Okuphuzi",
     "orange": "Okuwolintshi",
     "zoomIn": "Khulisa ikhasi",
@@ -792,6 +792,7 @@
     "whitePaper": "Ingemuva elimhlophe",
     "warmPaper": "Ingemuva elifudumele",
     "backgroundTip": "Ingemuva",
-    "highlightsTip": "Okugqanyisiwe"
+    "highlightsTip": "Okugqanyisiwe",
+    "removeHighlight": "Susa ukugqamisa"
   }
 }

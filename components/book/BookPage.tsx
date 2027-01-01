@@ -54,7 +54,8 @@ export default function BookPage({
   highlights,
   marker,
   onHighlight,
-  onErase,
+  picked,
+  onPick,
   onRefused,
   label,
   errorText,
@@ -67,7 +68,10 @@ export default function BookPage({
   /** Set while the learner is highlighting. */
   marker: Colour | null;
   onHighlight: (page: number, rects: Rect[]) => void;
-  onErase: (id: string) => void;
+  /** Highlights the learner has tapped, outlined until removed or dismissed. */
+  picked: string[];
+  /** A tap on the page: the highlights under the finger, if any. */
+  onPick: (ids: string[]) => void;
   onRefused: () => void;
   label: string;
   errorText: string;
@@ -78,6 +82,7 @@ export default function BookPage({
   const picture = useRef<ImageBitmap | null>(null);
   const lines = useRef<Rect[]>([]);
   const from = useRef<[number, number] | null>(null);
+  const pressed = useRef<[number, number] | null>(null);
   const [near, setNear] = useState(false);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -142,7 +147,13 @@ export default function BookPage({
     };
     highlights.forEach((h) => paint(h.range, h.color));
     if (marker) paint(draft, marker);
-  }, [state, page, white, dark, highlights, draft, marker]);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = '#1A1A1A';
+    ctx.lineWidth = 4;
+    for (const h of highlights.filter((h) => picked.includes(h.id))) {
+      for (const [x, y, w, hh] of h.range) ctx.strokeRect(x * el.width, y * el.height, w * el.width, hh * el.height);
+    }
+  }, [state, page, white, dark, highlights, draft, marker, picked]);
 
   const point = useCallback((event: React.PointerEvent): [number, number] => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -163,26 +174,31 @@ export default function BookPage({
         className="absolute inset-0 h-full w-full"
         style={{ touchAction: marker ? 'none' : undefined, cursor: marker ? 'text' : undefined }}
         onPointerDown={(e) => {
+          pressed.current = [e.clientX, e.clientY];
           if (!marker) return;
           from.current = point(e);
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => from.current && setDraft(snapToLines(lines.current, from.current, point(e)))}
         onPointerUp={(e) => {
+          const down = pressed.current;
           const start = from.current;
-          if (!start) return;
+          pressed.current = null;
           from.current = null;
-          const end = point(e);
           setDraft([]);
-          if (Math.hypot(end[0] - start[0], end[1] - start[1]) < 0.015) {
-            const hit = highlights.find((h) => contains(h.range, end));
-            if (hit) onErase(hit.id);
+          if (!down) return;
+          const end = point(e);
+          // Barely moved: a tap, not a stroke or a page turn.
+          if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) {
+            onPick(highlights.filter((h) => contains(h.range, end)).map((h) => h.id));
             return;
           }
+          if (!start) return;
           const rects = snapToLines(lines.current, start, end);
           if (rects.length) onHighlight(page, rects);
         }}
         onPointerCancel={() => {
+          pressed.current = null;
           from.current = null;
           setDraft([]);
         }}

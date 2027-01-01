@@ -780,7 +780,7 @@
     "bookmarks": "Alamisho",
     "noBookmarks": "Bado hakuna alamisho.",
     "highlight": "Angazia",
-    "highlightHint": "Buruta juu ya maneno ili kuyaangazia. Gusa mwangazio ili kuuondoa.",
+    "highlightHint": "Buruta juu ya maneno ili kuyaangazia.",
     "yellow": "Manjano",
     "orange": "Machungwa",
     "zoomIn": "Kuza ukurasa",
@@ -792,6 +792,7 @@
     "whitePaper": "Mandharinyuma meupe",
     "warmPaper": "Mandharinyuma ya joto",
     "backgroundTip": "Mandharinyuma",
-    "highlightsTip": "Viangazio"
+    "highlightsTip": "Viangazio",
+    "removeHighlight": "Ondoa mwangazio"
   }
 }

@@ -780,7 +780,7 @@
     "bookmarks": "Marcadores",
     "noBookmarks": "Ainda não há marcadores.",
     "highlight": "Destacar",
-    "highlightHint": "Arrasta sobre as palavras para as destacar. Toca num destaque para o remover.",
+    "highlightHint": "Arrasta sobre as palavras para as destacar.",
     "yellow": "Amarelo",
     "orange": "Laranja",
     "zoomIn": "Aumentar a página",
@@ -792,6 +792,7 @@
     "whitePaper": "Fundo branco",
     "warmPaper": "Fundo quente",
     "backgroundTip": "Fundo",
-    "highlightsTip": "Destaques"
+    "highlightsTip": "Destaques",
+    "removeHighlight": "Remover destaque"
   }
 }

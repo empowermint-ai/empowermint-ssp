@@ -780,7 +780,7 @@
     "bookmarks": "Marque-pages",
     "noBookmarks": "Pas encore de marque-page.",
     "highlight": "Surligner",
-    "highlightHint": "Fais glisser le doigt sur les mots pour les surligner. Touche un surlignage pour l’effacer.",
+    "highlightHint": "Fais glisser le doigt sur les mots pour les surligner.",
     "yellow": "Jaune",
     "orange": "Orange",
     "zoomIn": "Agrandir la page",
@@ -792,6 +792,7 @@
     "whitePaper": "Fond blanc",
     "warmPaper": "Fond chaud",
     "backgroundTip": "Fond",
-    "highlightsTip": "Surlignage"
+    "highlightsTip": "Surlignage",
+    "removeHighlight": "Effacer le surlignage"
   }
 }

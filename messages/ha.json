@@ -780,7 +780,7 @@
     "bookmarks": "Alamomi",
     "noBookmarks": "Babu alamomi tukuna.",
     "highlight": "Haskaka",
-    "highlightHint": "Ja kan kalmomin don haskaka su. Taɓa haske don cire shi.",
+    "highlightHint": "Ja kan kalmomin don haskaka su.",
     "yellow": "Rawaya",
     "orange": "Lemu",
     "zoomIn": "Ƙara girman shafin",
@@ -792,6 +792,7 @@
     "whitePaper": "Farin bango",
     "warmPaper": "Bangon launi mai ɗumi",
     "backgroundTip": "Bango",
-    "highlightsTip": "Haskakawa"
+    "highlightsTip": "Haskakawa",
+    "removeHighlight": "Cire haske"
   }
 }

@@ -780,7 +780,7 @@
     "bookmarks": "Iimpawu",
     "noBookmarks": "Azikabikho iimpawu.",
     "highlight": "Qaqambisa",
-    "highlightHint": "Tsala phezu kwamagama ukuze uwaqaqambise. Cofa okuqaqanjisiweyo ukuze ukususe.",
+    "highlightHint": "Tsala phezu kwamagama ukuze uwaqaqambise.",
     "yellow": "Tyheli",
     "orange": "Orenji",
     "zoomIn": "Yenza iphepha libe likhulu",
@@ -792,6 +792,7 @@
     "whitePaper": "Imvelaphi emhlophe",
     "warmPaper": "Imvelaphi efudumeleyo",
     "backgroundTip": "Imvelaphi",
-    "highlightsTip": "Uqaqambiso"
+    "highlightsTip": "Uqaqambiso",
+    "removeHighlight": "Susa uqaqambiso"
   }
 }

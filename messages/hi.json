@@ -780,7 +780,7 @@
     "bookmarks": "बुकमार्क",
     "noBookmarks": "अभी कोई बुकमार्क नहीं।",
     "highlight": "हाइलाइट",
-    "highlightHint": "हाइलाइट करने के लिए शब्दों पर खींचें। हटाने के लिए हाइलाइट पर टैप करें।",
+    "highlightHint": "हाइलाइट करने के लिए शब्दों पर खींचें।",
     "yellow": "पीला",
     "orange": "नारंगी",
     "zoomIn": "पृष्ठ बड़ा करें",
@@ -792,6 +792,7 @@
     "whitePaper": "सफ़ेद पृष्ठभूमि",
     "warmPaper": "हल्की क्रीम पृष्ठभूमि",
     "backgroundTip": "पृष्ठभूमि",
-    "highlightsTip": "हाइलाइट"
+    "highlightsTip": "हाइलाइट",
+    "removeHighlight": "हाइलाइट हटाएँ"
   }
 }

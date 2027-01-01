@@ -780,7 +780,7 @@
     "bookmarks": "ที่คั่นหน้า",
     "noBookmarks": "ยังไม่มีที่คั่นหน้า",
     "highlight": "ไฮไลต์",
-    "highlightHint": "ลากผ่านข้อความเพื่อไฮไลต์ แตะไฮไลต์เพื่อลบ",
+    "highlightHint": "ลากผ่านข้อความเพื่อไฮไลต์",
     "yellow": "เหลือง",
     "orange": "ส้ม",
     "zoomIn": "ขยายหน้า",
@@ -792,6 +792,7 @@
     "whitePaper": "พื้นหลังสีขาว",
     "warmPaper": "พื้นหลังสีครีม",
     "backgroundTip": "พื้นหลัง",
-    "highlightsTip": "ไฮไลต์"
+    "highlightsTip": "ไฮไลต์",
+    "removeHighlight": "ลบไฮไลต์"
   }
 }

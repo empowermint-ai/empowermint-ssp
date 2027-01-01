@@ -780,7 +780,7 @@
     "bookmarks": "Bookmarks",
     "noBookmarks": "No bookmarks yet.",
     "highlight": "Highlight",
-    "highlightHint": "Drag over the words to highlight them. Tap a highlight to remove it.",
+    "highlightHint": "Drag over the words to highlight them.",
     "yellow": "Yellow",
     "orange": "Orange",
     "zoomIn": "Make the page bigger",
@@ -792,6 +792,7 @@
     "whitePaper": "White background",
     "warmPaper": "Warm background",
     "backgroundTip": "Background",
-    "highlightsTip": "Highlights"
+    "highlightsTip": "Highlights",
+    "removeHighlight": "Remove highlight"
   }
 }

@@ -44,6 +44,7 @@ export default function Reader({
   const [white, setWhite] = useState(false);
   const [marker, setMarker] = useState<Colour | null>(null);
   const [highlights, setHighlights] = useState<Highlight[]>([]);
+  const [picked, setPicked] = useState<string[]>([]);
   const [bookmarks, setBookmarks] = useState<number[]>([]);
   const [listOpen, setListOpen] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -106,6 +107,7 @@ export default function Reader({
   const go = useCallback(
     (next: number) => {
       setListOpen(false);
+      setPicked([]);
       if (next > lastOpen) {
         setPastEnd(lastOpen < LAST_PAGE);
         return;
@@ -155,20 +157,26 @@ export default function Reader({
     window.localStorage.setItem(MODE_KEY, next);
   }
 
+  // One stroke per press of a colour: the highlighter is put down as the finger lifts.
   async function addHighlight(on: number, range: Rect[]) {
+    const color = marker;
+    setMarker(null);
+    setPicked([]);
     const { data, error } = await supabase
       .from('highlights')
-      .insert({ learner_id: learnerId, chapter_id: chapterOfPage(chapters, on)!.id, page: on, range, color: marker })
+      .insert({ learner_id: learnerId, chapter_id: chapterOfPage(chapters, on)!.id, page: on, range, color })
       .select('id, page, range, color')
       .single();
     setSaveFailed(!!error);
     if (data) setHighlights((all) => [...all, data as Highlight]);
   }
 
-  async function erase(id: string) {
-    const { error } = await supabase.from('highlights').delete().eq('id', id);
+  async function removePicked() {
+    const { error } = await supabase.from('highlights').delete().in('id', picked);
     setSaveFailed(!!error);
-    if (!error) setHighlights((all) => all.filter((h) => h.id !== id));
+    if (error) return;
+    setHighlights((all) => all.filter((h) => !picked.includes(h.id)));
+    setPicked([]);
   }
 
   const marked = bookmarks.includes(page);
@@ -218,7 +226,8 @@ export default function Reader({
     highlights: highlights.filter((h) => h.page === n),
     marker,
     onHighlight: addHighlight,
-    onErase: erase,
+    picked,
+    onPick: setPicked,
     onRefused: refused,
     label: t('pageOf', { page: n, total: LAST_PAGE }),
     errorText: t('loadError'),
@@ -305,6 +314,13 @@ export default function Reader({
 
       <nav className="relative z-20 shrink-0 bg-card pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-nav)]">
         {marker && <p className="px-4 pt-2 text-center font-body text-[11.5px] text-text-muted">{t('highlightHint')}</p>}
+        {picked.length > 0 && (
+          <div className="flex justify-center px-4 pt-3">
+            <button type="button" className="nm-raised rounded-full px-5 py-2.5 font-heading text-[13px] font-bold text-text-primary" onClick={removePicked}>
+              {t('removeHighlight')}
+            </button>
+          </div>
+        )}
         {saveFailed && <p role="alert" className="px-4 pt-2 text-center font-body text-[12px] text-orange-text">{t('saveError')}</p>}
         {listOpen && (
           <div className="mx-auto flex max-h-[30dvh] max-w-[720px] flex-wrap justify-center gap-2 overflow-y-auto px-4 pt-3">
@@ -342,7 +358,10 @@ export default function Reader({
                   className={tool}
                   aria-label={`${t('highlight')}: ${t(c)}`}
                   aria-pressed={marker === c}
-                  onClick={() => setMarker(marker === c ? null : c)}
+                  onClick={() => {
+                    setPicked([]);
+                    setMarker(marker === c ? null : c);
+                  }}
                 >
                   <span
                     className={`h-6 w-6 rounded-full ${marker === c ? 'ring-2 ring-offset-2 ring-offset-card ring-text-primary' : ''}`}
