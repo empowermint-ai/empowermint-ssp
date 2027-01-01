@@ -788,6 +788,8 @@
     "scrollMode": "Skrola",
     "swipeMode": "Swayipha",
     "nextChapter": "Isahluko esilandelayo",
-    "saveError": "Akulondolozwanga. Sicela uzame futhi."
+    "saveError": "Akulondolozwanga. Sicela uzame futhi.",
+    "whitePaper": "Ingemuva elimhlophe",
+    "warmPaper": "Ingemuva elifudumele"
   }
 }

@@ -788,6 +788,8 @@
     "scrollMode": "Rol",
     "swipeMode": "Vee",
     "nextChapter": "Volgende hoofstuk",
-    "saveError": "Dit is nie gestoor nie. Probeer asseblief weer."
+    "saveError": "Dit is nie gestoor nie. Probeer asseblief weer.",
+    "whitePaper": "Wit agtergrond",
+    "warmPaper": "Warm agtergrond"
   }
 }

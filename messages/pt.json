@@ -788,6 +788,8 @@
     "scrollMode": "Deslocar",
     "swipeMode": "Deslizar",
     "nextChapter": "Capítulo seguinte",
-    "saveError": "Não foi guardado. Tenta novamente."
+    "saveError": "Não foi guardado. Tenta novamente.",
+    "whitePaper": "Fundo branco",
+    "warmPaper": "Fundo quente"
   }
 }

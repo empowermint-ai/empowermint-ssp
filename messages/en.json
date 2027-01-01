@@ -788,6 +788,8 @@
     "scrollMode": "Scroll",
     "swipeMode": "Swipe",
     "nextChapter": "Next chapter",
-    "saveError": "That did not save. Please try again."
+    "saveError": "That did not save. Please try again.",
+    "whitePaper": "White background",
+    "warmPaper": "Warm background"
   }
 }

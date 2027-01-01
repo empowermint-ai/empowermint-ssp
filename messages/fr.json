@@ -788,6 +788,8 @@
     "scrollMode": "Défiler",
     "swipeMode": "Balayer",
     "nextChapter": "Chapitre suivant",
-    "saveError": "L’enregistrement a échoué. Réessaie."
+    "saveError": "L’enregistrement a échoué. Réessaie.",
+    "whitePaper": "Fond blanc",
+    "warmPaper": "Fond chaud"
   }
 }

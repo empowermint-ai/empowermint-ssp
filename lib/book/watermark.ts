@@ -18,19 +18,21 @@ function loadFont(): Font {
 
 export async function watermark(image: Buffer, text: string): Promise<Buffer> {
   const { width = 0, height = 0 } = await sharp(image).metadata();
-  const size = width / 38;
   const face = loadFont();
-  const line = face.getPath(text, 0, 0, size).toPathData(1);
-  const step = face.getAdvanceWidth(text, size) + size * 3;
+  // Smaller for a long name, so that the whole line stays on the page.
+  const size = Math.min(width / 38, (width * 0.8) / face.getAdvanceWidth(text, 1));
+  const line = face.getPath(text, -face.getAdvanceWidth(text, size) / 2, 0, size).toPathData(1);
 
-  let marks = '';
-  for (let row = 0, y = -height * 0.3; y < height * 1.3; row++, y += height / 7) {
-    for (let x = -width * 0.5 + (row % 2) * (step / 2); x < width * 1.5; x += step) {
-      marks += `<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" d="${line}"/>`;
-    }
-  }
+  // Three times a page: any crop of useful size still carries one, without crowding the words.
+  const marks = [
+    [0.42, 0.22],
+    [0.58, 0.52],
+    [0.42, 0.82],
+  ]
+    .map(([x, y]) => `<path transform="translate(${(x * width).toFixed(0)} ${(y * height).toFixed(0)}) rotate(-28)" d="${line}"/>`)
+    .join('');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-    <g fill="#5a5a5a" fill-opacity="0.13" transform="rotate(-28 ${width / 2} ${height / 2})">${marks}</g></svg>`;
+    <g fill="#5a5a5a" fill-opacity="0.13">${marks}</g></svg>`;
 
   return sharp(image)
     .composite([{ input: Buffer.from(svg) }])

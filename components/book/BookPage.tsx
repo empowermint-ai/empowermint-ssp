@@ -50,6 +50,7 @@ export function loadPage(page: number): Promise<Loaded> {
 
 export default function BookPage({
   page,
+  white,
   highlights,
   marker,
   onHighlight,
@@ -60,6 +61,8 @@ export default function BookPage({
   retryText,
 }: {
   page: number;
+  /** The learner chose plain white paper. */
+  white: boolean;
   highlights: Highlight[];
   /** Set while the learner is highlighting. */
   marker: Colour | null;
@@ -127,7 +130,7 @@ export default function BookPage({
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(image, 0, 0);
     ctx.globalCompositeOperation = 'multiply';
-    if (page !== FIRST_PAGE && page !== LAST_PAGE) {
+    if (!white && page !== FIRST_PAGE && page !== LAST_PAGE) {
       ctx.fillStyle = dark ? PAPER.dark : PAPER.light;
       ctx.fillRect(0, 0, el.width, el.height);
     }
@@ -137,7 +140,7 @@ export default function BookPage({
     };
     highlights.forEach((h) => paint(h.range, h.color));
     if (marker) paint(draft, marker);
-  }, [state, page, dark, highlights, draft, marker]);
+  }, [state, page, white, dark, highlights, draft, marker]);
 
   const point = useCallback((event: React.PointerEvent): [number, number] => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -149,7 +152,7 @@ export default function BookPage({
       ref={box}
       data-page={page}
       className="relative w-full overflow-hidden rounded-[6px] shadow-[var(--shadow-card)]"
-      style={{ aspectRatio: `1 / ${RATIO}`, background: dark ? PAPER.dark : PAPER.light }}
+      style={{ aspectRatio: `1 / ${RATIO}`, background: white ? '#FFFFFF' : dark ? PAPER.dark : PAPER.light }}
     >
       <canvas
         ref={canvas}

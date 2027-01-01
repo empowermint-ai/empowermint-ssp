@@ -10,6 +10,7 @@ import type { Rect } from '@/lib/book/highlight';
 import { supabase } from '@/lib/supabaseClient';
 
 const MODE_KEY = 'ssp_book_mode';
+const WHITE_KEY = 'ssp_book_white';
 
 const Icon = ({ d, filled }: { d: string; filled?: boolean }) => (
   <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'}>
@@ -40,6 +41,7 @@ export default function Reader({
   const [pastEnd, setPastEnd] = useState(false);
   const [mode, setMode] = useState<'swipe' | 'scroll'>('swipe');
   const [zoom, setZoom] = useState(false);
+  const [white, setWhite] = useState(false);
   const [marker, setMarker] = useState<Colour | null>(null);
   const [highlights, setHighlights] = useState<Highlight[]>([]);
   const [bookmarks, setBookmarks] = useState<number[]>([]);
@@ -55,6 +57,7 @@ export default function Reader({
 
   useEffect(() => {
     if (window.localStorage.getItem(MODE_KEY) === 'scroll') setMode('scroll');
+    setWhite(window.localStorage.getItem(WHITE_KEY) === '1');
     supabase
       .from('highlights')
       .select('id, page, range, color')
@@ -69,14 +72,26 @@ export default function Reader({
 
   useEffect(() => {
     window.history.replaceState(null, '', `/learn/book?page=${page}`);
-    const timer = setTimeout(() => {
-      supabase
-        .from('reading_progress')
-        .upsert({ learner_id: learnerId, chapter_id: chapter.id, last_page: page, updated_at: new Date().toISOString() })
-        .then(({ error }) => error && console.warn('[book] progress not saved', error.message));
-    }, 600);
+    // Reaching the last page finishes the chapter. That is kept even if they page back later.
+    const finished = page === last;
+    const timer = setTimeout(
+      () => {
+        const now = new Date().toISOString();
+        supabase
+          .from('reading_progress')
+          .upsert({
+            learner_id: learnerId,
+            chapter_id: chapter.id,
+            last_page: page,
+            updated_at: now,
+            ...(finished && { completed_at: now }),
+          })
+          .then(({ error }) => error && console.warn('[book] progress not saved', error.message));
+      },
+      finished ? 0 : 600
+    );
     return () => clearTimeout(timer);
-  }, [learnerId, chapter.id, page]);
+  }, [learnerId, chapter.id, page, last]);
 
   // Fetch the next page while this one is being read.
   useEffect(() => {
@@ -164,8 +179,14 @@ export default function Reader({
     }
   }
 
+  function changePaper() {
+    window.localStorage.setItem(WHITE_KEY, white ? '0' : '1');
+    setWhite(!white);
+  }
+
   const pageProps = (n: number) => ({
     page: n,
+    white,
     highlights: highlights.filter((h) => h.page === n),
     marker,
     onHighlight: addHighlight,
@@ -181,7 +202,7 @@ export default function Reader({
 
   return (
     <main
-      className="book-reader min-h-dvh select-none bg-[#FBF7EE] pb-[calc(84px+env(safe-area-inset-bottom))] dark:bg-bg"
+      className={`book-reader min-h-dvh select-none pb-[calc(84px+env(safe-area-inset-bottom))] dark:bg-bg ${white ? 'bg-white' : 'bg-[#FBF7EE]'}`}
       style={{ WebkitTouchCallout: 'none' }}
       onContextMenu={(e) => e.preventDefault()}
       onCopy={(e) => e.preventDefault()}
@@ -197,6 +218,10 @@ export default function Reader({
           <p dir="ltr" className="min-w-0 flex-1 truncate font-heading text-[14px] font-bold text-text-primary">
             {chapter.order}. {chapter.title}
           </p>
+          {/* Shows the paper colour a tap will change to. */}
+          <button type="button" className={tool} aria-label={white ? t('warmPaper') : t('whitePaper')} onClick={changePaper}>
+            <span aria-hidden className="h-5 w-5 rounded-full border border-text-muted" style={{ background: white ? '#F4E9D2' : '#FFFFFF' }} />
+          </button>
           <button type="button" className={tool} aria-label={zoom ? t('zoomOut') : t('zoomIn')} aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
             <Icon d={zoom ? 'M11 4a7 7 0 100 14 7 7 0 000-14zM8 11h6M20 20l-4-4' : 'M11 4a7 7 0 100 14 7 7 0 000-14zM8 11h6M11 8v6M20 20l-4-4'} />
           </button>

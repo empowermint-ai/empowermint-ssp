@@ -12,6 +12,7 @@ interface Progress {
   chapter_id: number;
   last_page: number;
   updated_at: string;
+  completed_at: string | null;
 }
 
 /** Learn > Book: the chapter list. The server decides again, page by page, what may be read. */
@@ -35,7 +36,7 @@ export default function BookChapters({ learnerId }: { learnerId: string }) {
         .maybeSingle(),
       supabase
         .from('reading_progress')
-        .select('chapter_id, last_page, updated_at')
+        .select('chapter_id, last_page, updated_at, completed_at')
         .eq('learner_id', learnerId)
         .order('updated_at', { ascending: false }),
     ]);
@@ -83,8 +84,10 @@ export default function BookChapters({ learnerId }: { learnerId: string }) {
         {data.chapters.map((chapter) => {
           const open = isOpen(chapter, unlocked);
           const [first, last] = pageRange(chapter);
-          const at = data.progress.find((p) => p.chapter_id === chapter.id)?.last_page;
-          const done = at ? Math.round(((at - first + 1) / (last - first + 1)) * 100) : 0;
+          const read = data.progress.find((p) => p.chapter_id === chapter.id);
+          const at = read?.last_page;
+          const finished = !!read?.completed_at;
+          const done = finished ? 100 : at ? Math.round(((at - first + 1) / (last - first + 1)) * 100) : 0;
           const row = (
             <>
               <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-field text-text-muted">
@@ -107,7 +110,10 @@ export default function BookChapters({ learnerId }: { learnerId: string }) {
                 )}
                 {open && done > 0 && (
                   <span className="mt-2 block h-[3px] rounded-full bg-field">
-                    <span className="block h-full rounded-full bg-orange" style={{ width: `${done}%` }} />
+                    <span
+                      className={`block h-full rounded-full ${finished ? 'bg-[#00665E]' : 'bg-orange'}`}
+                      style={{ width: `${done}%` }}
+                    />
                   </span>
                 )}
               </span>
