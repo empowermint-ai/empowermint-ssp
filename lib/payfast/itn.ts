@@ -4,6 +4,7 @@ export interface SubscriptionRow {
   status: 'active' | 'cancelled' | 'past_due';
   payfast_token: string | null;
   started_at: string | null;
+  next_billing_date: string | null;
 }
 
 export type ItnAction =
@@ -33,6 +34,24 @@ export function oneMonthLater(now: Date): string {
   // `month` is 1-based, so as a 0-based index it already means "next month".
   const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
   return new Date(Date.UTC(year, month, Math.min(day, lastDay))).toISOString().slice(0, 10);
+}
+
+/**
+ * The start date to give someone who subscribes again. The book opens chapters by time since
+ * `started_at`, so it is set back by the months already paid for: the count carries on from
+ * where it stopped, and the time away does not count.
+ */
+function resumedStart(existing: SubscriptionRow | null, now: Date): string {
+  if (!existing?.started_at || !existing.next_billing_date) return now.toISOString();
+  const [fromYear, fromMonth] = existing.started_at.split('-').map(Number);
+  const [toYear, toMonth] = existing.next_billing_date.split('-').map(Number);
+  const paid = Math.max(0, (toYear - fromYear) * 12 + (toMonth - fromMonth));
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth() - paid;
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const start = new Date(now);
+  start.setUTCFullYear(year, month, Math.min(now.getUTCDate(), lastDay));
+  return start.toISOString();
 }
 
 /**
@@ -70,7 +89,9 @@ export function decideItn(
       status: 'active',
       plan,
       payfast_token: token,
-      started_at: (sameToken && existing?.started_at) || now.toISOString(),
+      // A renewal keeps its start date; coming back after cancelling picks up where it stopped.
+      started_at:
+        ((sameToken || existing?.status === 'active') && existing?.started_at) || resumedStart(existing, now),
       next_billing_date: oneMonthLater(now),
       cancelled_at: null,
     },

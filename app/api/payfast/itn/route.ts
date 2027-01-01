@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   const admin = createSupabaseAdminClient();
   const { data: existing, error: readError } = await admin
     .from('subscriptions')
-    .select('status, payfast_token, started_at')
+    .select('status, payfast_token, started_at, next_billing_date')
     .eq('learner_id', params.custom_str1 || '00000000-0000-0000-0000-000000000000')
     .maybeSingle();
   if (readError && params.payment_status === 'COMPLETE') {

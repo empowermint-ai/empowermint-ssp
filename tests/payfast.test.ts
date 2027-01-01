@@ -86,14 +86,22 @@ describe('what a notification does', () => {
   });
 
   it('keeps the start date on a monthly renewal', () => {
-    const row = { status: 'active' as const, payfast_token: 'tok-1', started_at: '2026-11-26T10:00:00Z' };
+    const row = { status: 'active' as const, payfast_token: 'tok-1', started_at: '2026-11-26T10:00:00Z', next_billing_date: '2026-12-26' };
     expect(decideItn(complete, row, 'learner_plus', now)).toMatchObject({ values: { started_at: row.started_at } });
   });
 
   it('never revives a cancelled token, but accepts a new one', () => {
-    const row = { status: 'cancelled' as const, payfast_token: 'tok-1', started_at: null };
+    const row = { status: 'cancelled' as const, payfast_token: 'tok-1', started_at: null, next_billing_date: null };
     expect(decideItn(complete, row, 'learner_plus', now).type).toBe('ignore');
     expect(decideItn({ ...complete, token: 'tok-2' }, row, 'learner_plus', now).type).toBe('activate');
+  });
+
+  it('carries the paid months over when someone subscribes again', () => {
+    // Paid for two months, left, and comes back much later.
+    const row = { status: 'cancelled' as const, payfast_token: 'tok-1', started_at: '2026-03-10T10:00:00Z', next_billing_date: '2026-05-10' };
+    expect(decideItn({ ...complete, token: 'tok-2' }, row, 'learner_plus', now)).toMatchObject({
+      values: { started_at: '2026-10-26T10:00:00.000Z' },
+    });
   });
 
   it('cancels by token and ignores anything else', () => {
