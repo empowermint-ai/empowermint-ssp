@@ -790,6 +790,8 @@
     "nextChapter": "Isahluko esilandelayo",
     "saveError": "Oko akugcinwanga. Nceda uzame kwakhona.",
     "whitePaper": "Imvelaphi emhlophe",
-    "warmPaper": "Imvelaphi efudumeleyo"
+    "warmPaper": "Imvelaphi efudumeleyo",
+    "backgroundTip": "Imvelaphi",
+    "highlightsTip": "Uqaqambiso"
   }
 }

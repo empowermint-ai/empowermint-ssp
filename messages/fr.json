@@ -790,6 +790,8 @@
     "nextChapter": "Chapitre suivant",
     "saveError": "L’enregistrement a échoué. Réessaie.",
     "whitePaper": "Fond blanc",
-    "warmPaper": "Fond chaud"
+    "warmPaper": "Fond chaud",
+    "backgroundTip": "Fond",
+    "highlightsTip": "Surlignage"
   }
 }

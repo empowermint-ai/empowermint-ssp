@@ -95,6 +95,8 @@ export default function BookPage({
   // Only fetch a page once it is nearly on screen (matters when scrolling a whole chapter).
   useEffect(() => {
     const watcher = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), {
+      // The reader's own scrolling area, so that pages just below the screen are fetched early.
+      root: box.current?.closest('[data-scroller]'),
       rootMargin: '800px',
     });
     if (box.current) watcher.observe(box.current);

@@ -790,6 +790,8 @@
     "nextChapter": "Isahluko esilandelayo",
     "saveError": "Akulondolozwanga. Sicela uzame futhi.",
     "whitePaper": "Ingemuva elimhlophe",
-    "warmPaper": "Ingemuva elifudumele"
+    "warmPaper": "Ingemuva elifudumele",
+    "backgroundTip": "Ingemuva",
+    "highlightsTip": "Okugqanyisiwe"
   }
 }

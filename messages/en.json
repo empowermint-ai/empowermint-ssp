@@ -790,6 +790,8 @@
     "nextChapter": "Next chapter",
     "saveError": "That did not save. Please try again.",
     "whitePaper": "White background",
-    "warmPaper": "Warm background"
+    "warmPaper": "Warm background",
+    "backgroundTip": "Background",
+    "highlightsTip": "Highlights"
   }
 }

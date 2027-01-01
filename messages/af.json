@@ -790,6 +790,8 @@
     "nextChapter": "Volgende hoofstuk",
     "saveError": "Dit is nie gestoor nie. Probeer asseblief weer.",
     "whitePaper": "Wit agtergrond",
-    "warmPaper": "Warm agtergrond"
+    "warmPaper": "Warm agtergrond",
+    "backgroundTip": "Agtergrond",
+    "highlightsTip": "Uitmerk"
   }
 }

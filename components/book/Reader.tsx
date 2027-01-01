@@ -49,6 +49,9 @@ export default function Reader({
   const [saveFailed, setSaveFailed] = useState(false);
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const area = useRef<HTMLDivElement>(null);
+  const [tip, setTip] = useState<'background' | 'highlights' | null>(null);
+  const tipTimer = useRef<ReturnType<typeof setTimeout>>();
   const chapter = chapterOfPage(chapters, page)!;
   const [first, last] = pageRange(chapter);
 
@@ -109,7 +112,7 @@ export default function Reader({
       }
       setPastEnd(false);
       setPage(Math.max(1, next));
-      window.scrollTo({ top: 0 });
+      area.current?.scrollTo({ top: 0 });
     },
     [lastOpen]
   );
@@ -133,7 +136,7 @@ export default function Reader({
           if (entry.isIntersecting) setPage(Number((entry.target as HTMLElement).dataset.page));
         }
       },
-      { rootMargin: '-50% 0px -50% 0px' }
+      { root: area.current, rootMargin: '-50% 0px -50% 0px' }
     );
     scroller.current.querySelectorAll('[data-page]').forEach((el) => watcher.observe(el));
     return () => watcher.disconnect();
@@ -184,6 +187,31 @@ export default function Reader({
     setWhite(!white);
   }
 
+  // A name over the colours: on hover with a mouse, and for a moment after a tap on a phone.
+  function tipProps(name: 'background' | 'highlights') {
+    const show = () => {
+      clearTimeout(tipTimer.current);
+      setTip(name);
+    };
+    return {
+      onPointerEnter: (e: React.PointerEvent) => e.pointerType === 'mouse' && show(),
+      onPointerLeave: (e: React.PointerEvent) => e.pointerType === 'mouse' && setTip(null),
+      onFocus: show,
+      onBlur: () => setTip(null),
+      onClick: () => {
+        show();
+        tipTimer.current = setTimeout(() => setTip(null), 1500);
+      },
+    };
+  }
+
+  const tipFor = (name: 'background' | 'highlights') =>
+    tip === name && (
+      <span role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-text-primary px-3 py-1 font-body text-[11.5px] text-bg shadow-[var(--shadow-card)]">
+        {name === 'background' ? t('backgroundTip') : t('highlightsTip')}
+      </span>
+    );
+
   const pageProps = (n: number) => ({
     page: n,
     white,
@@ -197,18 +225,18 @@ export default function Reader({
     retryText: t('retry'),
   });
 
-  const tool = 'flex h-10 min-w-10 items-center justify-center rounded-full px-2 text-text-primary';
+  const tool = 'flex h-10 min-w-9 items-center justify-center rounded-full px-2 text-text-primary';
   const pages = mode === 'swipe' ? [page] : Array.from({ length: last - first + 1 }, (_, i) => first + i);
 
   return (
     <main
-      className={`book-reader min-h-dvh select-none pb-[calc(84px+env(safe-area-inset-bottom))] dark:bg-bg ${white ? 'bg-white' : 'bg-[#FBF7EE]'}`}
+      className={`book-reader fixed inset-0 flex select-none flex-col dark:bg-bg ${white ? 'bg-white' : 'bg-[#FBF7EE]'}`}
       style={{ WebkitTouchCallout: 'none' }}
       onContextMenu={(e) => e.preventDefault()}
       onCopy={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
     >
-      <header className="mx-auto max-w-[720px] px-3 pt-[calc(10px+env(safe-area-inset-top))]">
+      <header className="mx-auto w-full max-w-[720px] shrink-0 px-3 pt-[calc(10px+env(safe-area-inset-top))]">
         <div className="flex items-center gap-1">
           <Link href="/learn?tab=book" aria-label={t('back')} className={tool}>
             <span className="rtl:rotate-180">
@@ -218,10 +246,6 @@ export default function Reader({
           <p dir="ltr" className="min-w-0 flex-1 truncate font-heading text-[14px] font-bold text-text-primary">
             {chapter.order}. {chapter.title}
           </p>
-          {/* Shows the paper colour a tap will change to. */}
-          <button type="button" className={tool} aria-label={white ? t('warmPaper') : t('whitePaper')} onClick={changePaper}>
-            <span aria-hidden className="h-5 w-5 rounded-full border border-text-muted" style={{ background: white ? '#F4E9D2' : '#FFFFFF' }} />
-          </button>
           <button type="button" className={tool} aria-label={zoom ? t('zoomOut') : t('zoomIn')} aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
             <Icon d={zoom ? 'M11 4a7 7 0 100 14 7 7 0 000-14zM8 11h6M20 20l-4-4' : 'M11 4a7 7 0 100 14 7 7 0 000-14zM8 11h6M11 8v6M20 20l-4-4'} />
           </button>
@@ -232,8 +256,9 @@ export default function Reader({
         <p className="mt-1 px-2 font-body text-[11.5px] leading-snug text-text-muted">{t('personalised')}</p>
       </header>
 
+      <div ref={area} data-scroller className="mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-4">
       <div
-        className="mx-auto mt-3 w-full overflow-x-auto px-3"
+        className="mx-auto w-full overflow-x-auto px-3"
         style={{ maxWidth: zoom ? 1100 : 'min(720px, max(360px, calc((100dvh - 230px) * 0.647)))' }}
       >
         <div
@@ -276,8 +301,9 @@ export default function Reader({
           </Link>
         </div>
       )}
+      </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-20 bg-card pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-nav)]">
+      <nav className="relative z-20 shrink-0 bg-card pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-nav)]">
         {marker && <p className="px-4 pt-2 text-center font-body text-[11.5px] text-text-muted">{t('highlightHint')}</p>}
         {saveFailed && <p role="alert" className="px-4 pt-2 text-center font-body text-[12px] text-orange-text">{t('saveError')}</p>}
         {listOpen && (
@@ -294,26 +320,37 @@ export default function Reader({
               ))}
           </div>
         )}
-        <div dir="ltr" className="mx-auto flex h-[64px] max-w-[720px] items-center justify-between px-2">
+        <div dir="ltr" className="mx-auto flex h-[64px] max-w-[720px] items-center justify-between px-1">
           <button type="button" className={`${tool} disabled:opacity-30`} aria-label={t('previous')} disabled={page === 1} onClick={() => go(page - 1)}>
             <Icon d="M15 5l-7 7 7 7" />
           </button>
-          <div className="flex items-center gap-1">
-            {(['yellow', 'orange'] as const).map((c) => (
-              <button
-                key={c}
-                type="button"
-                className={tool}
-                aria-label={`${t('highlight')}: ${t(c)}`}
-                aria-pressed={marker === c}
-                onClick={() => setMarker(marker === c ? null : c)}
-              >
-                <span
-                  className={`h-6 w-6 rounded-full ${marker === c ? 'ring-2 ring-offset-2 ring-offset-card ring-text-primary' : ''}`}
-                  style={{ background: c === 'yellow' ? '#FFE45C' : '#F9903F' }}
-                />
+          <div className="flex items-center">
+            <div className="relative" {...tipProps('background')}>
+              {tipFor('background')}
+              {/* Shows the paper colour a tap will change to. */}
+              <button type="button" className={tool} aria-label={white ? t('warmPaper') : t('whitePaper')} onClick={changePaper}>
+                <span aria-hidden className="h-6 w-6 rounded-full border border-text-muted" style={{ background: white ? '#F4E9D2' : '#FFFFFF' }} />
               </button>
-            ))}
+            </div>
+            <span aria-hidden className="mx-1 h-6 w-px bg-line" />
+            <div className="relative flex items-center" {...tipProps('highlights')}>
+              {tipFor('highlights')}
+              {(['yellow', 'orange'] as const).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={tool}
+                  aria-label={`${t('highlight')}: ${t(c)}`}
+                  aria-pressed={marker === c}
+                  onClick={() => setMarker(marker === c ? null : c)}
+                >
+                  <span
+                    className={`h-6 w-6 rounded-full ${marker === c ? 'ring-2 ring-offset-2 ring-offset-card ring-text-primary' : ''}`}
+                    style={{ background: c === 'yellow' ? '#FFE45C' : '#F9903F' }}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
           <span className="font-body text-[12px] tabular-nums text-text-muted">
             {page} / {LAST_PAGE}

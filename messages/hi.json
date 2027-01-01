@@ -790,6 +790,8 @@
     "nextChapter": "अगला अध्याय",
     "saveError": "सेव नहीं हुआ। कृपया फिर कोशिश करें।",
     "whitePaper": "सफ़ेद पृष्ठभूमि",
-    "warmPaper": "हल्की क्रीम पृष्ठभूमि"
+    "warmPaper": "हल्की क्रीम पृष्ठभूमि",
+    "backgroundTip": "पृष्ठभूमि",
+    "highlightsTip": "हाइलाइट"
   }
 }

@@ -790,6 +790,8 @@
     "nextChapter": "الفصل التالي",
     "saveError": "لم يتم الحفظ. يُرجى المحاولة مرة أخرى.",
     "whitePaper": "خلفية بيضاء",
-    "warmPaper": "خلفية دافئة"
+    "warmPaper": "خلفية دافئة",
+    "backgroundTip": "الخلفية",
+    "highlightsTip": "التظليل"
   }
 }

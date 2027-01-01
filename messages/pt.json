@@ -790,6 +790,8 @@
     "nextChapter": "Capítulo seguinte",
     "saveError": "Não foi guardado. Tenta novamente.",
     "whitePaper": "Fundo branco",
-    "warmPaper": "Fundo quente"
+    "warmPaper": "Fundo quente",
+    "backgroundTip": "Fundo",
+    "highlightsTip": "Destaques"
   }
 }

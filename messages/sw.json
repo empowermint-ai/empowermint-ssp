@@ -790,6 +790,8 @@
     "nextChapter": "Sura inayofuata",
     "saveError": "Haikuhifadhiwa. Tafadhali jaribu tena.",
     "whitePaper": "Mandharinyuma meupe",
-    "warmPaper": "Mandharinyuma ya joto"
+    "warmPaper": "Mandharinyuma ya joto",
+    "backgroundTip": "Mandharinyuma",
+    "highlightsTip": "Viangazio"
   }
 }
