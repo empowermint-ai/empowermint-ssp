@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import ExamTimerEntryCard from '@/components/ExamTimerEntryCard';
 import PastExamPapersCard from '@/components/PastExamPapersCard';
 import CalculatorEntryCard from '@/components/CalculatorEntryCard';
+import BookChapters from '@/components/book/BookChapters';
 import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import SegmentedTabs from '@/components/SegmentedTabs';
 
@@ -24,7 +25,7 @@ function SoonCard({ title, body }: { title: string; body: string }) {
   );
 }
 
-/** Learn: Exam Prep | Book | Career | Calculator. Book and Career are reserved until they are built. */
+/** Learn: Exam Prep | Book | Career | Calculator. Career is reserved until it is built. */
 export default function LearnTabs({
   learnerId,
   grade,
@@ -69,7 +70,7 @@ export default function LearnTabs({
             <PastExamPapersCard learnerId={learnerId} grade={grade} />
           </>
         )}
-        {tab === 'book' && <SoonCard title={t('bookSoonTitle')} body={t('bookSoonBody')} />}
+        {tab === 'book' && <BookChapters learnerId={learnerId} />}
         {tab === 'career' && <SoonCard title={t('careerSoonTitle')} body={t('careerSoonBody')} />}
         {tab === 'calculator' && (
           <>
