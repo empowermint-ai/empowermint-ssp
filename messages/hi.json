@@ -793,6 +793,8 @@
     "warmPaper": "हल्की क्रीम पृष्ठभूमि",
     "backgroundTip": "पृष्ठभूमि",
     "highlightsTip": "हाइलाइट",
-    "removeHighlight": "हाइलाइट हटाएँ"
+    "removeHighlight": "हाइलाइट हटाएँ",
+    "nightPaper": "रात में पढ़ना",
+    "closeNotice": "यह सूचना बंद करें"
   }
 }

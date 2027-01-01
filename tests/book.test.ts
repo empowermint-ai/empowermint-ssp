@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chapterOfPage, isOpen } from '@/lib/book/chapters';
 import { snapToLines, type Rect } from '@/lib/book/highlight';
+import { toNight } from '@/lib/book/night';
 import { monthsSince, unlockedChapters } from '@/lib/book/release';
 
 const at = (iso: string) => new Date(`${iso}T10:00:00+02:00`);
@@ -71,5 +72,20 @@ describe('highlighter', () => {
   });
   it('marks nothing on blank paper', () => {
     expect(snapToLines(lines, [0.2, 0.5], [0.6, 0.6])).toEqual([]);
+  });
+});
+
+describe('night page', () => {
+  const night = (r: number, g: number, b: number) => {
+    const pixel = new Uint8ClampedArray([r, g, b, 255]);
+    toNight(pixel);
+    return Array.from(pixel);
+  };
+  it('swaps paper and ink but keeps the orange orange', () => {
+    expect(night(255, 255, 255)).toEqual([18, 18, 18, 255]);
+    expect(night(0, 0, 0)).toEqual([214, 214, 214, 255]);
+    const [r, g, b] = night(243, 112, 33);
+    expect(r).toBeGreaterThan(g);
+    expect(g).toBeGreaterThan(b);
   });
 });

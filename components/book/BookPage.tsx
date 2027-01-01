@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { snapToLines, contains, type Rect } from '@/lib/book/highlight';
 import { FIRST_PAGE, LAST_PAGE } from '@/lib/book/chapters';
+import { DIM_ONLY, NIGHT_PAGE, toNight } from '@/lib/book/night';
 
 export type Colour = 'yellow' | 'orange';
+export type Paper = 'warm' | 'white' | 'night';
 export interface Highlight {
   id: string;
   page: number;
@@ -13,6 +15,31 @@ export interface Highlight {
 }
 
 const INK: Record<Colour, string> = { yellow: '#FFE45C', orange: '#FFB067' };
+/** The page as it will be shown on the chosen paper, drawn once and reused while highlighting. */
+function prepare(image: ImageBitmap, page: number, paper: Paper, dark: boolean): HTMLCanvasElement {
+  const base = document.createElement('canvas');
+  base.width = image.width;
+  base.height = image.height;
+  const ctx = base.getContext('2d')!;
+  ctx.drawImage(image, 0, 0);
+  if (paper === 'night') {
+    if (DIM_ONLY.includes(page)) {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = '#8A8A8A';
+      ctx.fillRect(0, 0, base.width, base.height);
+    } else {
+      const data = ctx.getImageData(0, 0, base.width, base.height);
+      toNight(data.data);
+      ctx.putImageData(data, 0, 0);
+    }
+  } else if (paper === 'warm' && page !== FIRST_PAGE && page !== LAST_PAGE) {
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = dark ? PAPER.dark : PAPER.light;
+    ctx.fillRect(0, 0, base.width, base.height);
+  }
+  return base;
+}
+
 /** The paper is warmed to spare the eyes. The two covers are left exactly as printed. */
 const PAPER = { light: '#FAF4E6', dark: '#DDD3BF' };
 const RATIO = 612 / 396;
@@ -50,7 +77,7 @@ export function loadPage(page: number): Promise<Loaded> {
 
 export default function BookPage({
   page,
-  white,
+  paper,
   highlights,
   marker,
   onHighlight,
@@ -62,8 +89,7 @@ export default function BookPage({
   retryText,
 }: {
   page: number;
-  /** The learner chose plain white paper. */
-  white: boolean;
+  paper: Paper;
   highlights: Highlight[];
   /** Set while the learner is highlighting. */
   marker: Colour | null;
@@ -81,6 +107,7 @@ export default function BookPage({
   const canvas = useRef<HTMLCanvasElement>(null);
   const picture = useRef<ImageBitmap | null>(null);
   const lines = useRef<Rect[]>([]);
+  const drawn = useRef<{ key: string; image: ImageBitmap; base: HTMLCanvasElement } | null>(null);
   const from = useRef<[number, number] | null>(null);
   const pressed = useRef<[number, number] | null>(null);
   const [near, setNear] = useState(false);
@@ -132,28 +159,30 @@ export default function BookPage({
     const image = picture.current;
     const ctx = el?.getContext('2d');
     if (state !== 'ready' || !el || !image || !ctx) return;
+    const key = `${page}-${paper}-${dark}`;
+    if (drawn.current?.key !== key || drawn.current.image !== image) {
+      drawn.current = { key, image, base: prepare(image, page, paper, dark) };
+    }
     el.width = image.width;
     el.height = image.height;
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(image, 0, 0);
-    ctx.globalCompositeOperation = 'multiply';
-    if (!white && page !== FIRST_PAGE && page !== LAST_PAGE) {
-      ctx.fillStyle = dark ? PAPER.dark : PAPER.light;
-      ctx.fillRect(0, 0, el.width, el.height);
-    }
+    ctx.drawImage(drawn.current.base, 0, 0);
+    // At night the marker is a see-through wash; on paper it darkens like real ink.
+    ctx.globalCompositeOperation = paper === 'night' ? 'source-over' : 'multiply';
     const paint = (rects: Rect[], colour: Colour) => {
+      ctx.globalAlpha = paper === 'night' ? 0.36 : 1;
       ctx.fillStyle = INK[colour];
       for (const [x, y, w, h] of rects) ctx.fillRect(x * el.width, y * el.height, w * el.width, h * el.height);
+      ctx.globalAlpha = 1;
     };
     highlights.forEach((h) => paint(h.range, h.color));
     if (marker) paint(draft, marker);
     ctx.globalCompositeOperation = 'source-over';
-    ctx.strokeStyle = '#1A1A1A';
+    ctx.strokeStyle = paper === 'night' ? '#FFFFFF' : '#1A1A1A';
     ctx.lineWidth = 4;
     for (const h of highlights.filter((h) => picked.includes(h.id))) {
       for (const [x, y, w, hh] of h.range) ctx.strokeRect(x * el.width, y * el.height, w * el.width, hh * el.height);
     }
-  }, [state, page, white, dark, highlights, draft, marker, picked]);
+  }, [state, page, paper, dark, highlights, draft, marker, picked]);
 
   const point = useCallback((event: React.PointerEvent): [number, number] => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -165,7 +194,7 @@ export default function BookPage({
       ref={box}
       data-page={page}
       className="relative w-full overflow-hidden rounded-[6px] shadow-[var(--shadow-card)]"
-      style={{ aspectRatio: `1 / ${RATIO}`, background: white ? '#FFFFFF' : dark ? PAPER.dark : PAPER.light }}
+      style={{ aspectRatio: `1 / ${RATIO}`, background: paper === 'night' ? NIGHT_PAGE : paper === 'white' ? '#FFFFFF' : dark ? PAPER.dark : PAPER.light }}
     >
       <canvas
         ref={canvas}

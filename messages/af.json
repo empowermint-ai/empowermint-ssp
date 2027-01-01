@@ -793,6 +793,8 @@
     "warmPaper": "Warm agtergrond",
     "backgroundTip": "Agtergrond",
     "highlightsTip": "Uitmerk",
-    "removeHighlight": "Verwyder uitmerking"
+    "removeHighlight": "Verwyder uitmerking",
+    "nightPaper": "Naglees",
+    "closeNotice": "Maak hierdie kennisgewing toe"
   }
 }

@@ -4,13 +4,19 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import BookPage, { loadPage, type Colour, type Highlight } from '@/components/book/BookPage';
+import BookPage, { loadPage, type Colour, type Highlight, type Paper } from '@/components/book/BookPage';
 import { LAST_PAGE, chapterOfPage, isOpen, pageRange, type Chapter } from '@/lib/book/chapters';
 import type { Rect } from '@/lib/book/highlight';
 import { supabase } from '@/lib/supabaseClient';
 
 const MODE_KEY = 'ssp_book_mode';
-const WHITE_KEY = 'ssp_book_white';
+const PAPER_KEY = 'ssp_book_paper';
+
+const PAPERS: Record<Paper, { swatch: string; screen: string; label: 'warmPaper' | 'whitePaper' | 'nightPaper' }> = {
+  warm: { swatch: '#F4E9D2', screen: '#FBF7EE', label: 'warmPaper' },
+  white: { swatch: '#FFFFFF', screen: '#FFFFFF', label: 'whitePaper' },
+  night: { swatch: '#121212', screen: '#121212', label: 'nightPaper' },
+};
 
 const Icon = ({ d, filled }: { d: string; filled?: boolean }) => (
   <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'}>
@@ -41,7 +47,9 @@ export default function Reader({
   const [pastEnd, setPastEnd] = useState(false);
   const [mode, setMode] = useState<'swipe' | 'scroll'>('swipe');
   const [zoom, setZoom] = useState(false);
-  const [white, setWhite] = useState(false);
+  const [paper, setPaper] = useState<Paper>('warm');
+  const [choosing, setChoosing] = useState(false);
+  const [noticeClosed, setNoticeClosed] = useState(false);
   const [marker, setMarker] = useState<Colour | null>(null);
   const [highlights, setHighlights] = useState<Highlight[]>([]);
   const [picked, setPicked] = useState<string[]>([]);
@@ -61,7 +69,8 @@ export default function Reader({
 
   useEffect(() => {
     if (window.localStorage.getItem(MODE_KEY) === 'scroll') setMode('scroll');
-    setWhite(window.localStorage.getItem(WHITE_KEY) === '1');
+    const saved = window.localStorage.getItem(PAPER_KEY);
+    if (saved && saved in PAPERS) setPaper(saved as Paper);
     supabase
       .from('highlights')
       .select('id, page, range, color')
@@ -190,10 +199,25 @@ export default function Reader({
     }
   }
 
-  function changePaper() {
-    window.localStorage.setItem(WHITE_KEY, white ? '0' : '1');
-    setWhite(!white);
+  function choosePaper(next: Paper) {
+    window.localStorage.setItem(PAPER_KEY, next);
+    setPaper(next);
+    setChoosing(false);
   }
+
+  // The iPhone paints the strip behind the clock from the page colour, so match it to the paper.
+  useEffect(() => {
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const colour = dark && paper !== 'night' ? '#0A0A0B' : PAPERS[paper].screen;
+    const metas = Array.from(document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'));
+    const before = metas.map((m) => m.content);
+    metas.forEach((m) => (m.content = colour));
+    document.body.style.backgroundColor = colour;
+    return () => {
+      metas.forEach((m, i) => (m.content = before[i]));
+      document.body.style.backgroundColor = '';
+    };
+  }, [paper]);
 
   // A name over the colours: on hover with a mouse, and for a moment after a tap on a phone.
   function tipProps(name: 'background' | 'highlights') {
@@ -222,7 +246,7 @@ export default function Reader({
 
   const pageProps = (n: number) => ({
     page: n,
-    white,
+    paper,
     highlights: highlights.filter((h) => h.page === n),
     marker,
     onHighlight: addHighlight,
@@ -239,7 +263,9 @@ export default function Reader({
 
   return (
     <main
-      className={`book-reader fixed inset-0 flex select-none flex-col dark:bg-bg ${white ? 'bg-white' : 'bg-[#FBF7EE]'}`}
+      className={`book-reader fixed inset-0 flex select-none flex-col dark:bg-bg ${
+        paper === 'night' ? 'book-night' : paper === 'white' ? 'bg-white' : 'bg-[#FBF7EE]'
+      }`}
       style={{ WebkitTouchCallout: 'none' }}
       onContextMenu={(e) => e.preventDefault()}
       onCopy={(e) => e.preventDefault()}
@@ -262,7 +288,17 @@ export default function Reader({
             {mode === 'swipe' ? t('scrollMode') : t('swipeMode')}
           </button>
         </div>
-        <p className="mt-1 px-2 font-body text-[11.5px] leading-snug text-text-muted">{t('personalised')}</p>
+        {!noticeClosed && (
+          <div className="mt-1 flex items-start gap-1">
+            <p className="flex-1 px-2 font-body text-[11.5px] leading-snug text-text-muted">{t('personalised')}</p>
+            {/* Closed for this visit only; it is back the next time the book is opened. */}
+            <button type="button" aria-label={t('closeNotice')} className="shrink-0 p-2 text-text-muted" onClick={() => setNoticeClosed(true)}>
+              <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+        )}
       </header>
 
       <div ref={area} data-scroller className="mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-4">
@@ -342,15 +378,27 @@ export default function Reader({
           </button>
           <div className="flex items-center">
             <div className="relative" {...tipProps('background')}>
-              {tipFor('background')}
-              {/* Shows the paper colour a tap will change to. */}
-              <button type="button" className={tool} aria-label={white ? t('warmPaper') : t('whitePaper')} onClick={changePaper}>
-                <span aria-hidden className="h-6 w-6 rounded-full border border-text-muted" style={{ background: white ? '#F4E9D2' : '#FFFFFF' }} />
+              {!choosing && tipFor('background')}
+              {choosing && (
+                <div className="absolute bottom-full left-1/2 mb-2 flex -translate-x-1/3 gap-1 rounded-full bg-card p-1.5 shadow-[var(--shadow-card)]">
+                  {(Object.keys(PAPERS) as Paper[]).map((id) => (
+                    <button key={id} type="button" className={tool} aria-label={t(PAPERS[id].label)} aria-pressed={paper === id} onClick={() => choosePaper(id)}>
+                      <span
+                        aria-hidden
+                        className={`h-6 w-6 rounded-full border border-text-muted ${paper === id ? 'ring-2 ring-offset-2 ring-offset-card ring-text-primary' : ''}`}
+                        style={{ background: PAPERS[id].swatch }}
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+              <button type="button" className={tool} aria-label={t('backgroundTip')} aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>
+                <span aria-hidden className="h-6 w-6 rounded-full border border-text-muted" style={{ background: PAPERS[paper].swatch }} />
               </button>
             </div>
             <span aria-hidden className="mx-1 h-6 w-px bg-line" />
             <div className="relative flex items-center" {...tipProps('highlights')}>
-              {tipFor('highlights')}
+              {!marker && tipFor('highlights')}
               {(['yellow', 'orange'] as const).map((c) => (
                 <button
                   key={c}

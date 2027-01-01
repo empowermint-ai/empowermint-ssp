@@ -793,6 +793,8 @@
     "warmPaper": "Mandharinyuma ya joto",
     "backgroundTip": "Mandharinyuma",
     "highlightsTip": "Viangazio",
-    "removeHighlight": "Ondoa mwangazio"
+    "removeHighlight": "Ondoa mwangazio",
+    "nightPaper": "Usomaji wa usiku",
+    "closeNotice": "Funga ilani hii"
   }
 }

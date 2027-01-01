@@ -793,6 +793,8 @@
     "warmPaper": "Fond chaud",
     "backgroundTip": "Fond",
     "highlightsTip": "Surlignage",
-    "removeHighlight": "Effacer le surlignage"
+    "removeHighlight": "Effacer le surlignage",
+    "nightPaper": "Lecture de nuit",
+    "closeNotice": "Fermer ce message"
   }
 }

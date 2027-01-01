@@ -680,3 +680,21 @@ html:lang(th) h3 {
 @media print {
   .book-reader { display: none !important; }
 }
+
+/* Night reading: the reader goes dark whatever the phone is set to. */
+.book-night {
+  background: #121212;
+  color-scheme: dark;
+  --color-bg: #121212;
+  --color-card: #1A1A1D;
+  --color-line: #2A2A2E;
+  --color-field: #26262B;
+  --color-text-primary: #EDEDED;
+  --color-text-muted: #A3A3A3;
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-nav: 0 -2px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --nm-fill: #212125;
+  --nm-add-fill: #212125;
+  --nm-hi: rgba(255, 255, 255, 0.08);
+  --nm-shade: rgba(0, 0, 0, 0.7);
+}

@@ -793,6 +793,8 @@
     "warmPaper": "Warm background",
     "backgroundTip": "Background",
     "highlightsTip": "Highlights",
-    "removeHighlight": "Remove highlight"
+    "removeHighlight": "Remove highlight",
+    "nightPaper": "Night reading",
+    "closeNotice": "Close this notice"
   }
 }

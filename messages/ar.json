@@ -793,6 +793,8 @@
     "warmPaper": "خلفية دافئة",
     "backgroundTip": "الخلفية",
     "highlightsTip": "التظليل",
-    "removeHighlight": "إزالة التظليل"
+    "removeHighlight": "إزالة التظليل",
+    "nightPaper": "القراءة الليلية",
+    "closeNotice": "أغلق هذا التنبيه"
   }
 }

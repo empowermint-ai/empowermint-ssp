@@ -793,6 +793,8 @@
     "warmPaper": "พื้นหลังสีครีม",
     "backgroundTip": "พื้นหลัง",
     "highlightsTip": "ไฮไลต์",
-    "removeHighlight": "ลบไฮไลต์"
+    "removeHighlight": "ลบไฮไลต์",
+    "nightPaper": "อ่านตอนกลางคืน",
+    "closeNotice": "ปิดข้อความนี้"
   }
 }

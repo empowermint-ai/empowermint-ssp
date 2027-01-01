@@ -793,6 +793,8 @@
     "warmPaper": "Imvelaphi efudumeleyo",
     "backgroundTip": "Imvelaphi",
     "highlightsTip": "Uqaqambiso",
-    "removeHighlight": "Susa uqaqambiso"
+    "removeHighlight": "Susa uqaqambiso",
+    "nightPaper": "Ukufunda ebusuku",
+    "closeNotice": "Vala esi saziso"
   }
 }
