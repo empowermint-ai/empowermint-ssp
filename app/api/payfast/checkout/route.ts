@@ -86,6 +86,7 @@ export async function POST(request: Request) {
   const html = `<!doctype html><html lang="${await getLocale()}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>PayFast</title></head>
 <body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 24px">
+<img src="/brand/logo-em-power-black.png" alt="empower" width="96" style="margin-bottom:24px;height:auto">
 <form id="payfast" method="post" action="${escapeHtml(config.processUrl)}">${inputs}
 <p>${escapeHtml(t('redirecting'))}</p><button type="submit">${escapeHtml(t('continue'))}</button></form>
 <script>document.getElementById('payfast').submit()</script></body></html>`;

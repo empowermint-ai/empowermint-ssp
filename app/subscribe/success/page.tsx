@@ -1,3 +1,4 @@
+import Logo from '@/components/learnerPlus/Logo';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -18,6 +19,7 @@ export default async function SubscribeSuccessPage() {
   return (
     <main className="min-h-dvh flex flex-col items-center justify-center px-[38px] text-center bg-bg">
       <BirthdayBalloons />
+      <Logo />
       <div className="mb-4">
         <BirthdayCluster />
       </div>

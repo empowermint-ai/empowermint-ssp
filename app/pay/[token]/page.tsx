@@ -1,3 +1,4 @@
+import Logo from '@/components/learnerPlus/Logo';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import PlanPicker from '@/components/learnerPlus/PlanPicker';
@@ -28,6 +29,7 @@ export default async function ParentPayPage({ params }: { params: { token: strin
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-[480px] bg-bg px-[22px] pb-10 pt-[38px] text-center">
+      <Logo />
       {!name ? (
         <p className="font-body text-[14px] text-text-muted">{t('linkExpired')}</p>
       ) : hasLearnerPlus(subscription?.data ?? null) ? (
