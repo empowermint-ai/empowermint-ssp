@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import UpgradeDialog from '@/components/learnerPlus/UpgradeDialog';
 import BookPage, { loadPage, type Colour, type Highlight, type Paper } from '@/components/book/BookPage';
 import { LAST_PAGE, chapterOfPage, isOpen, pageRange, type Chapter } from '@/lib/book/chapters';
 import type { Rect } from '@/lib/book/highlight';
+import { PLAN_HREF } from '@/lib/learnerPlus';
 import { supabase } from '@/lib/supabaseClient';
 
 const MODE_KEY = 'ssp_book_mode';
@@ -45,6 +47,7 @@ export default function Reader({
 
   const [page, setPage] = useState(Math.min(Math.max(1, startPage), lastOpen));
   const [pastEnd, setPastEnd] = useState(false);
+  const [upgrading, setUpgrading] = useState(false);
   const [mode, setMode] = useState<'swipe' | 'scroll'>('swipe');
   const [zoom, setZoom] = useState(false);
   const [paper, setPaper] = useState<Paper>('warm');
@@ -119,14 +122,16 @@ export default function Reader({
       setListOpen(false);
       setPicked([]);
       if (next > lastOpen) {
-        setPastEnd(lastOpen < LAST_PAGE);
+        // Turning past the free pages offers Learner Plus; subscribers are told more is coming.
+        if (!subscribed) setUpgrading(true);
+        else setPastEnd(lastOpen < LAST_PAGE);
         return;
       }
       setPastEnd(false);
       setPage(Math.max(1, next));
       area.current?.scrollTo({ top: 0 });
     },
-    [lastOpen]
+    [lastOpen, subscribed]
   );
 
   useEffect(() => {
@@ -339,7 +344,7 @@ export default function Reader({
         </div>
       </div>
 
-      {mode === 'scroll' && last < LAST_PAGE && !pastEnd && (
+      {mode === 'scroll' && last < lastOpen && !pastEnd && (
         <button type="button" className="mx-auto mt-4 block font-heading text-[13px] font-bold text-orange-text" onClick={() => go(last + 1)}>
           {t('nextChapter')}
         </button>
@@ -347,9 +352,7 @@ export default function Reader({
 
       {pastEnd && (
         <div role="status" className="neu-raised mx-auto mt-4 max-w-[420px] rounded-neu-md px-5 py-5 text-center">
-          <p className="font-heading text-[14px] font-bold text-text-primary">
-            {subscribed ? t('monthly') : t('unlockPlus')}
-          </p>
+          <p className="font-heading text-[14px] font-bold text-text-primary">{t('monthly')}</p>
           <Link href="/learn?tab=book" className="mt-2 inline-block font-body text-[13px] text-orange-text underline">
             {t('back')}
           </Link>
@@ -357,7 +360,19 @@ export default function Reader({
       )}
       </div>
 
+      {upgrading && <UpgradeDialog onClose={() => setUpgrading(false)} />}
+
       <nav className="relative z-20 shrink-0 bg-card pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-nav)]">
+        {/* The offer stays in view on the last free page. */}
+        {!subscribed && lastOpen < LAST_PAGE && page === lastOpen && (
+          <div className="mx-auto max-w-[420px] px-4 pt-3 text-center">
+            <p className="font-heading text-[14px] font-bold text-text-primary">{t('finishedFreeTitle')}</p>
+            <p className="mt-1 font-body text-[12px] leading-snug text-text-muted">{t('finishedFreeBody')}</p>
+            <Link href={PLAN_HREF} className="neu-raised-accent mt-2 block rounded-full py-3 font-heading text-[14px] font-bold text-black">
+              {t('upgradeCta')}
+            </Link>
+          </div>
+        )}
         {marker && <p className="px-4 pt-2 text-center font-body text-[11.5px] text-text-muted">{t('highlightHint')}</p>}
         {erasing && <p className="px-4 pt-2 text-center font-body text-[11.5px] text-text-muted">{t('eraseHint')}</p>}
         {picked.length > 0 && (

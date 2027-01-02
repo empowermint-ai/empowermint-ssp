@@ -699,7 +699,7 @@
     "planFree": "Plano gratuito",
     "planPriceFree": "R0 / mês",
     "planBody": "O teu planeador, temporizador, lista de tarefas e calculadora são gratuitos. O primeiro capítulo do livro também.",
-    "planSoon": "O Learner Plus está a caminho: o livro completo, um explorador de carreiras e novos capítulos a cada trimestre.",
+    "planSoon": "O Learner Plus está a caminho: o livro completo, um explorador de carreiras e novos capítulos todos os meses.",
     "paymentTitle": "Método de pagamento",
     "paymentNone": "Nenhum cartão guardado",
     "paymentBody": "Só adicionas um se escolheres subscrever.",
@@ -797,6 +797,12 @@
     "nightPaper": "Leitura noturna",
     "closeNotice": "Fechar este aviso",
     "eraser": "Borracha",
-    "eraseHint": "Toque num destaque para o remover."
+    "eraseHint": "Toque num destaque para o remover.",
+    "upgradeTitle": "Este capítulo faz parte do Learner Plus",
+    "upgradeBody": "Passe para o Learner Plus para o ler e ter acesso ao resto do livro. Há novos capítulos todos os meses.",
+    "upgradeCta": "Obter o Learner Plus",
+    "upgradeLater": "Agora não",
+    "finishedFreeTitle": "Terminou o capítulo gratuito",
+    "finishedFreeBody": "Passe para o Learner Plus para ter acesso ao resto do livro. Há novos capítulos todos os meses."
   }
 }

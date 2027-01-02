@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import UpgradeDialog from '@/components/learnerPlus/UpgradeDialog';
 import { isOpen, pageRange, type Chapter } from '@/lib/book/chapters';
 import { unlockedChapters, type BookSubscription } from '@/lib/book/release';
 import { hasLearnerPlus } from '@/lib/learnerPlus';
@@ -24,6 +25,7 @@ export default function BookChapters({ learnerId }: { learnerId: string }) {
     progress: Progress[];
   } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [upgrading, setUpgrading] = useState(false);
 
   const load = useCallback(async () => {
     setFailed(false);
@@ -131,13 +133,18 @@ export default function BookChapters({ learnerId }: { learnerId: string }) {
                 <Link href={`/learn/book?page=${at ?? (chapter.order === 1 ? 1 : first)}`} className={shape}>
                   {row}
                 </Link>
-              ) : (
+              ) : subscribed ? (
                 <div className={shape}>{row}</div>
+              ) : (
+                <button type="button" className={`${shape} w-full text-left rtl:text-right`} aria-haspopup="dialog" onClick={() => setUpgrading(true)}>
+                  {row}
+                </button>
               )}
             </li>
           );
         })}
       </ol>
+      {upgrading && <UpgradeDialog onClose={() => setUpgrading(false)} />}
     </>
   );
 }

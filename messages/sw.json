@@ -699,7 +699,7 @@
     "planFree": "Mpango wa bure",
     "planPriceFree": "R0 / mwezi",
     "planBody": "Mpangaji wako, kipima muda, orodha ya kazi na kikokotoo ni bure. Sura ya kwanza ya kitabu pia ni bure.",
-    "planSoon": "Learner Plus inakuja: kitabu kizima, mchunguzi wa kazi na sura mpya kila muhula.",
+    "planSoon": "Learner Plus inakuja: kitabu kizima, mchunguzi wa kazi na sura mpya kila mwezi.",
     "paymentTitle": "Njia ya malipo",
     "paymentNone": "Hakuna kadi iliyohifadhiwa",
     "paymentBody": "Utaongeza moja tu ukichagua kujisajili.",
@@ -797,6 +797,12 @@
     "nightPaper": "Usomaji wa usiku",
     "closeNotice": "Funga ilani hii",
     "eraser": "Kifutio",
-    "eraseHint": "Gusa alama ili uiondoe."
+    "eraseHint": "Gusa alama ili uiondoe.",
+    "upgradeTitle": "Sura hii ni sehemu ya Learner Plus",
+    "upgradeBody": "Jiunge na Learner Plus ili uisome na upate sehemu iliyobaki ya kitabu. Sura mpya hufunguka kila mwezi.",
+    "upgradeCta": "Pata Learner Plus",
+    "upgradeLater": "Si sasa",
+    "finishedFreeTitle": "Umemaliza sura ya bila malipo",
+    "finishedFreeBody": "Jiunge na Learner Plus ili upate sehemu iliyobaki ya kitabu. Sura mpya hufunguka kila mwezi."
   }
 }

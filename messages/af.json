@@ -699,7 +699,7 @@
     "planFree": "Gratis plan",
     "planPriceFree": "R0 / maand",
     "planBody": "Jou planner, timer, taaklys en sakrekenaar is gratis. Die eerste boekhoofstuk is ook gratis.",
-    "planSoon": "Learner Plus is op pad: die volledige boek, ’n loopbaanverkenner en nuwe hoofstukke elke kwartaal.",
+    "planSoon": "Learner Plus is op pad: die volledige boek, ’n loopbaanverkenner en nuwe hoofstukke elke maand.",
     "paymentTitle": "Betaalmetode",
     "paymentNone": "Geen kaart op lêer nie",
     "paymentBody": "Jy sal net een byvoeg as jy kies om in te teken.",
@@ -797,6 +797,12 @@
     "nightPaper": "Naglees",
     "closeNotice": "Maak hierdie kennisgewing toe",
     "eraser": "Uitveër",
-    "eraseHint": "Tik op ’n merk om dit te verwyder."
+    "eraseHint": "Tik op ’n merk om dit te verwyder.",
+    "upgradeTitle": "Hierdie hoofstuk is deel van Learner Plus",
+    "upgradeBody": "Gradeer op na Learner Plus om dit te lees en toegang tot die res van die boek te kry. Nuwe hoofstukke word elke maand oopgemaak.",
+    "upgradeCta": "Kry Learner Plus",
+    "upgradeLater": "Nie nou nie",
+    "finishedFreeTitle": "Jy het die gratis hoofstuk klaar gelees",
+    "finishedFreeBody": "Gradeer op na Learner Plus om toegang tot die res van die boek te kry. Nuwe hoofstukke word elke maand oopgemaak."
   }
 }

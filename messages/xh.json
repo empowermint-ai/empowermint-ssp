@@ -699,7 +699,7 @@
     "planFree": "Isicwangciso samahala",
     "planPriceFree": "R0 / inyanga",
     "planBody": "Isicwangciso sakho, isibali-xesha, uluhlu lwemisebenzi nekhalkhuleyitha zimahala. Isahluko sokuqala sencwadi simahala naso.",
-    "planSoon": "I-Learner Plus iyeza: incwadi epheleleyo, umphandi wemisebenzi neesahluko ezintsha kwikota nganye.",
+    "planSoon": "I-Learner Plus iyeza: incwadi epheleleyo, umphandi wemisebenzi neesahluko ezintsha rhoqo ngenyanga.",
     "paymentTitle": "Indlela yokuhlawula",
     "paymentNone": "Akukho khadi igciniweyo",
     "paymentBody": "Uya kongeza elinye kuphela ukuba ukhetha ukubhalisela.",
@@ -797,6 +797,12 @@
     "nightPaper": "Ukufunda ebusuku",
     "closeNotice": "Vala esi saziso",
     "eraser": "Isicimi",
-    "eraseHint": "Cofa okuphawulweyo ukuze ukususe."
+    "eraseHint": "Cofa okuphawulweyo ukuze ukususe.",
+    "upgradeTitle": "Esi sahluko siyinxalenye ye-Learner Plus",
+    "upgradeBody": "Phucula uye kwi-Learner Plus ukuze usifunde kwaye ufumane nayo yonke incwadi. Izahluko ezitsha zivuleka rhoqo ngenyanga.",
+    "upgradeCta": "Fumana i-Learner Plus",
+    "upgradeLater": "Hayi ngoku",
+    "finishedFreeTitle": "Usigqibile isahluko sasimahla",
+    "finishedFreeBody": "Phucula uye kwi-Learner Plus ukuze ufumane yonke incwadi. Izahluko ezitsha zivuleka rhoqo ngenyanga."
   }
 }

@@ -229,7 +229,7 @@ export default function ProfileClient({
         )}
       </div>
 
-      <section className="neu-raised mt-6 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="plan-heading">
+      <section id="plan" className="neu-raised mt-6 scroll-mt-4 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="plan-heading">
         <h2 id="plan-heading" className="font-body text-[12px] font-bold uppercase tracking-[0.5px] text-text-muted">
           {t('planTitle')}
         </h2>

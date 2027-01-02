@@ -699,7 +699,7 @@
     "planFree": "Free plan",
     "planPriceFree": "R0 / month",
     "planBody": "Your planner, timer, to-do list and calculator are free. The first book chapter is free too.",
-    "planSoon": "Learner Plus is on its way: the full book, a career explorer and new chapters every term.",
+    "planSoon": "Learner Plus is on its way: the full book, a career explorer and new chapters every month.",
     "paymentTitle": "Payment method",
     "paymentNone": "No card on file",
     "paymentBody": "You will only add one if you choose to subscribe.",
@@ -797,6 +797,12 @@
     "nightPaper": "Night reading",
     "closeNotice": "Close this notice",
     "eraser": "Eraser",
-    "eraseHint": "Tap a highlight to remove it."
+    "eraseHint": "Tap a highlight to remove it.",
+    "upgradeTitle": "This chapter is part of Learner Plus",
+    "upgradeBody": "Upgrade to Learner Plus to read it and get access to the rest of the book. New chapters open every month.",
+    "upgradeCta": "Get Learner Plus",
+    "upgradeLater": "Not now",
+    "finishedFreeTitle": "You have finished the free chapter",
+    "finishedFreeBody": "Upgrade to Learner Plus to get access to the rest of the book. New chapters open every month."
   }
 }

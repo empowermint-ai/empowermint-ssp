@@ -699,7 +699,7 @@
     "planFree": "Shirin kyauta",
     "planPriceFree": "R0 / wata",
     "planBody": "Mai tsarinka, mai ƙidayar lokaci, jerin ayyuka da lissafi kyauta ne. Babin farko na littafin ma kyauta ne.",
-    "planSoon": "Learner Plus yana zuwa: cikakken littafi, mai binciken sana’a da sababbin babi kowane zangon karatu.",
+    "planSoon": "Learner Plus yana zuwa: cikakken littafi, mai binciken sana’a da sababbin babi kowane wata.",
     "paymentTitle": "Hanyar biya",
     "paymentNone": "Babu kati da aka adana",
     "paymentBody": "Za ka ƙara ɗaya ne kawai idan ka zaɓi yin rajista.",
@@ -797,6 +797,12 @@
     "nightPaper": "Karatun dare",
     "closeNotice": "Rufe wannan sanarwar",
     "eraser": "Magogi",
-    "eraseHint": "Taɓa abin da aka haskaka don cire shi."
+    "eraseHint": "Taɓa abin da aka haskaka don cire shi.",
+    "upgradeTitle": "Wannan babin yana cikin Learner Plus",
+    "upgradeBody": "Haɓaka zuwa Learner Plus don karanta shi da samun sauran littafin. Sababbin babuka suna buɗewa kowane wata.",
+    "upgradeCta": "Samu Learner Plus",
+    "upgradeLater": "Ba yanzu ba",
+    "finishedFreeTitle": "Ka gama babin kyauta",
+    "finishedFreeBody": "Haɓaka zuwa Learner Plus don samun sauran littafin. Sababbin babuka suna buɗewa kowane wata."
   }
 }
