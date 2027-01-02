@@ -4,10 +4,6 @@ import { createSupabaseServerClient } from '@/lib/supabaseServerClient';
 import NavArrows from '@/components/NavArrows';
 import ManageSubjectsForm from '@/components/ManageSubjectsForm';
 import BottomNav from '@/components/BottomNav';
-import LearnerPlusCard from '@/components/learnerPlus/LearnerPlusCard';
-import { dateWords } from '@/lib/birthday';
-import { getIntlTag } from '@/lib/i18n/intlServer';
-import { payfastConfig } from '@/lib/payfast/config';
 import { NAV_HEIGHT } from '@/lib/layout';
 
 export default async function ManageSubjectsPage() {
@@ -32,16 +28,6 @@ export default async function ManageSubjectsPage() {
     redirect('/subjects');
   }
 
-  // Learner Plus is hidden wherever PayFast is not set up (see lib/payfast/config.ts).
-  const learnerPlus = payfastConfig()
-    ? {
-        initial: (
-          await supabase.from('subscriptions').select('status, next_billing_date').eq('learner_id', user.id).maybeSingle()
-        ).data,
-        words: dateWords(await getIntlTag()),
-      }
-    : null;
-
   return (
     <main
       className="min-h-dvh flex flex-col px-[38px] pt-8 bg-bg"
@@ -57,7 +43,6 @@ export default async function ManageSubjectsPage() {
       </h1>
 
       <ManageSubjectsForm userId={user.id} initialSubjects={subjects} />
-      {learnerPlus && <LearnerPlusCard userId={user.id} {...learnerPlus} />}
 
       <BottomNav />
     </main>

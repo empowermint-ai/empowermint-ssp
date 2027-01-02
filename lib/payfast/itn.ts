@@ -12,7 +12,7 @@ export type ItnAction =
       type: 'activate';
       values: {
         learner_id: string;
-        status: 'active';
+        status: 'active' | 'cancelled';
         plan: string;
         payfast_token: string;
         started_at: string;
@@ -54,6 +54,16 @@ function resumedStart(existing: SubscriptionRow | null, now: Date): string {
   return start.toISOString();
 }
 
+/** The same day next year in South Africa (29 February gives the 28th). */
+export function oneYearLater(now: Date): string {
+  const [year, month, day] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' })
+    .format(now)
+    .split('-')
+    .map(Number);
+  const lastDay = new Date(Date.UTC(year + 1, month, 0)).getUTCDate();
+  return new Date(Date.UTC(year + 1, month - 1, Math.min(day, lastDay))).toISOString().slice(0, 10);
+}
+
 /**
  * `existing` is the learner's current row, if any. A cancelled token is finished for good, so a
  * late or repeated "complete" for it must not switch the subscription back on.
@@ -65,6 +75,7 @@ export function decideItn(
   now: Date
 ): ItnAction {
   const token = params.token;
+  if (!token && params.custom_str3 === 'year') return decideYear(params, existing, plan, now);
   if (!token) return { type: 'ignore', reason: 'no subscription token' };
 
   if (params.payment_status === 'CANCELLED') {
@@ -93,6 +104,38 @@ export function decideItn(
       started_at:
         ((sameToken || existing?.status === 'active') && existing?.started_at) || resumedStart(existing, now),
       next_billing_date: oneMonthLater(now),
+      cancelled_at: null,
+    },
+  };
+}
+
+/**
+ * A year is one payment with nothing to renew. It is stored as already cancelled with an end date
+ * a year away, which `hasLearnerPlus` treats as paid up until then.
+ */
+function decideYear(
+  params: Record<string, string>,
+  existing: SubscriptionRow | null,
+  plan: string,
+  now: Date
+): ItnAction {
+  if (params.payment_status !== 'COMPLETE') return { type: 'ignore', reason: `status ${params.payment_status}` };
+  const learnerId = params.custom_str1 ?? '';
+  if (!UUID.test(learnerId)) return { type: 'ignore', reason: 'no learner id' };
+  const token = `once:${params.pf_payment_id}`;
+  if (existing?.payfast_token === token) return { type: 'ignore', reason: 'already counted' };
+  // Replacing a live monthly subscription would lose the token needed to stop it billing.
+  if (existing?.status === 'active') return { type: 'ignore', reason: 'monthly subscription still running: refund due' };
+
+  return {
+    type: 'activate',
+    values: {
+      learner_id: learnerId,
+      status: 'cancelled',
+      plan: `${plan}_year`,
+      payfast_token: token,
+      started_at: resumedStart(existing, now),
+      next_billing_date: oneYearLater(now),
       cancelled_at: null,
     },
   };

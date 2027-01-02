@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { isCancelledAtPayfast } from '@/lib/payfast/api';
-import { PLAN, PRICE, payfastConfig } from '@/lib/payfast/config';
+import { PLAN, PRICE, YEAR_PRICE, payfastConfig } from '@/lib/payfast/config';
 import { decideItn } from '@/lib/payfast/itn';
+import { sendReceipt } from '@/lib/payfast/receipt';
 import { isPayfastAddress } from '@/lib/payfast/source';
 import { itnParamString, validItnSignature, type Fields } from '@/lib/payfast/signature';
 import { createSupabaseAdminClient } from '@/lib/supabaseAdminClient';
@@ -29,7 +30,8 @@ export async function POST(request: Request) {
   const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim();
   if (!(await isPayfastAddress(ip))) return reject(`sender ${ip || 'unknown'} is not PayFast`);
 
-  if (params.payment_status === 'COMPLETE' && Math.abs(Number(params.amount_gross) - Number(PRICE)) > 0.01) {
+  const price = params.custom_str3 === 'year' && !params.token ? YEAR_PRICE : PRICE;
+  if (params.payment_status === 'COMPLETE' && Math.abs(Number(params.amount_gross) - Number(price)) > 0.01) {
     return reject(`amount ${params.amount_gross}`);
   }
 
@@ -81,6 +83,8 @@ export async function POST(request: Request) {
     console.error(`[payfast itn] could not ${action.type}`, error.message);
     return new NextResponse(null, { status: 500 });
   }
+
+  if (action.type === 'activate') await sendReceipt(params);
 
   console.log(`[payfast itn] ${action.type} done (pf_payment_id ${params.pf_payment_id ?? 'none'})`);
   return new NextResponse(null, { status: 200 });

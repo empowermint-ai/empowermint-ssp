@@ -5,6 +5,7 @@ import BottomNav from '@/components/BottomNav';
 import { NAV_HEIGHT } from '@/lib/layout';
 import { dateWords, toBirthday } from '@/lib/birthday';
 import { getIntlTag } from '@/lib/i18n/intlServer';
+import { payfastConfig } from '@/lib/payfast/config';
 
 export default async function ProfilePage() {
   const supabase = createSupabaseServerClient();
@@ -38,6 +39,16 @@ export default async function ProfilePage() {
     .eq('id', user.id)
     .maybeSingle();
 
+  // Learner Plus can only be bought where PayFast is set up (see lib/payfast/config.ts).
+  const learnerPlus = payfastConfig()
+    ? {
+        initial: (
+          await supabase.from('subscriptions').select('status, plan, next_billing_date').eq('learner_id', user.id).maybeSingle()
+        ).data,
+        words: dateWords(await getIntlTag()),
+      }
+    : null;
+
   return (
     <main
       className="min-h-dvh flex flex-col px-[22px] pt-[38px] bg-bg"
@@ -54,6 +65,7 @@ export default async function ProfilePage() {
         city={birthdayRow?.city ?? null}
         renderedAt={Date.now()}
         dateWords={dateWords(await getIntlTag())}
+        learnerPlus={learnerPlus}
       />
       <BottomNav />
     </main>

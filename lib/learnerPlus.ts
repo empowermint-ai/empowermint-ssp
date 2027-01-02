@@ -14,3 +14,6 @@ export function hasLearnerPlus(subscription: Subscription | null, now = new Date
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(now);
   return today < subscription.next_billing_date;
 }
+
+/** Where every "get Learner Plus" link goes. It falls back to the profile where payments are off. */
+export const PLAN_HREF = '/upgrade';

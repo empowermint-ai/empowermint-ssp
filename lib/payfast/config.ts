@@ -2,6 +2,8 @@ import 'server-only';
 
 export const PLAN = 'learner_plus';
 export const PRICE = '50.00';
+/** One payment for a year, two months free. */
+export const YEAR_PRICE = '500.00';
 
 export interface PayfastConfig {
   merchantId: string;

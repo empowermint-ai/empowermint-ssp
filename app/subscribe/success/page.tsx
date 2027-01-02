@@ -26,9 +26,12 @@ export default async function SubscribeSuccessPage() {
       </h1>
       <p className="font-body text-[14px] text-balance text-text-muted mt-3">{t('welcomeBody')}</p>
       <Link
-        href="/dashboard"
+        href="/learn?tab=book"
         className="neu-raised-accent mt-8 w-full max-w-[320px] rounded-full py-4 font-heading font-bold text-[14px] text-black"
       >
+        {t('readBook')}
+      </Link>
+      <Link href="/profile#plan" className="mt-3 px-4 py-2 font-heading text-[13px] font-bold text-text-muted">
         {t('toPlan')}
       </Link>
     </main>

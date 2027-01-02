@@ -1,3 +1,4 @@
+import { makePayLink, readPayLink } from '@/lib/payfast/link';
 import { createHash } from 'node:crypto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -210,5 +211,36 @@ describe('the webhook', () => {
     vi.stubEnv('VERCEL_ENV', 'production');
     expect(await notify()).toBe(404);
     expect(db.writes).toEqual([]);
+  });
+});
+
+describe('paying for a year', () => {
+  const learner = '11111111-1111-4111-8111-111111111111';
+  const now = new Date('2027-01-31T10:00:00Z');
+  const notice = { payment_status: 'COMPLETE', custom_str1: learner, custom_str3: 'year', pf_payment_id: '77' };
+
+  it('opens a year that does not renew, once', () => {
+    const action = decideItn(notice, null, 'learner_plus', now);
+    expect(action).toMatchObject({
+      type: 'activate',
+      values: { status: 'cancelled', plan: 'learner_plus_year', next_billing_date: '2028-01-31' },
+    });
+    const row = { status: 'cancelled' as const, payfast_token: 'once:77', started_at: now.toISOString(), next_billing_date: '2028-01-31' };
+    expect(decideItn(notice, row, 'learner_plus', now).type).toBe('ignore');
+  });
+
+  it('never replaces a running monthly subscription', () => {
+    const row = { status: 'active' as const, payfast_token: 'abc', started_at: now.toISOString(), next_billing_date: '2027-02-28' };
+    expect(decideItn(notice, row, 'learner_plus', now).type).toBe('ignore');
+  });
+});
+
+describe('the link a parent pays with', () => {
+  it('names the learner until it expires and cannot be altered', () => {
+    const link = makePayLink('abc', 'secret', 0);
+    expect(readPayLink(link, 'secret', 1000)).toBe('abc');
+    expect(readPayLink(link.replace('abc', 'abd'), 'secret', 1000)).toBeNull();
+    expect(readPayLink(link, 'other', 1000)).toBeNull();
+    expect(readPayLink(link, 'secret', 15 * 86_400_000)).toBeNull();
   });
 });

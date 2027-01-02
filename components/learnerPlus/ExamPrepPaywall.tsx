@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import Button from '@/components/Button';
+import { PLAN_HREF } from '@/lib/learnerPlus';
 
 /** Shown in place of Exam Prep to learners without Learner Plus. */
 export default function ExamPrepPaywall({ grade }: { grade: string | null }) {
@@ -14,10 +15,9 @@ export default function ExamPrepPaywall({ grade }: { grade: string | null }) {
       <p className="mt-2 font-body text-[13px] leading-relaxed text-text-muted">
         {t(grade === 'Grade 12' ? 'examPrepBody' : 'examPrepBodyTimer')}
       </p>
-      <p className="mt-2 mb-4 font-body text-[13px] text-text-primary">{t('price')}</p>
-      <form method="post" action="/api/payfast/checkout">
-        <Button type="submit">{t('subscribe')}</Button>
-      </form>
+      <Link href={PLAN_HREF} className="neu-raised-accent mt-4 block rounded-full py-3.5 font-heading text-[14px] font-bold text-black">
+        {t('subscribe')}
+      </Link>
     </section>
   );
 }

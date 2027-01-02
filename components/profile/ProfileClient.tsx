@@ -9,6 +9,7 @@ import LanguageSheet from '@/components/i18n/LanguageSheet';
 import ReminderSheet from '@/components/push/ReminderSheet';
 import InstallInstructionsModal from '@/components/InstallInstructionsModal';
 import NavArrows from '@/components/NavArrows';
+import PlanCard, { type LearnerPlusProps } from '@/components/learnerPlus/PlanCard';
 import AboutYouSheet from '@/components/profile/AboutYouSheet';
 import { formatBirthday, type Birthday, type DateWords } from '@/lib/birthday';
 import { useAboutYou } from '@/lib/useAboutYou';
@@ -65,7 +66,7 @@ function Row({
   );
 }
 
-/** Profile: your plan, payment method, and the app's settings in one place. */
+/** Profile: your plan and the app's settings in one place. */
 export default function ProfileClient({
   userId,
   name,
@@ -77,6 +78,7 @@ export default function ProfileClient({
   city: savedCity,
   renderedAt,
   dateWords,
+  learnerPlus,
 }: {
   userId: string;
   name: string;
@@ -88,6 +90,8 @@ export default function ProfileClient({
   city: string | null;
   renderedAt: number;
   dateWords: DateWords;
+  /** Null where payments are switched off. */
+  learnerPlus: LearnerPlusProps | null;
 }) {
   const router = useRouter();
   const t = useTranslations('profile');
@@ -229,27 +233,7 @@ export default function ProfileClient({
         )}
       </div>
 
-      <section className="neu-raised mt-6 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="plan-heading">
-        <h2 id="plan-heading" className="font-body text-[12px] font-bold uppercase tracking-[0.5px] text-text-muted">
-          {t('planTitle')}
-        </h2>
-        <div className="mt-2 flex items-baseline justify-between gap-3">
-          <p className="font-heading text-[20px] font-bold text-text-primary">{t('planFree')}</p>
-          <p className="font-body text-[13px] text-text-muted">{t('planPriceFree')}</p>
-        </div>
-        <p className="mt-2 font-body text-[13px] leading-relaxed text-text-body">{t('planBody')}</p>
-        <p className="mt-3 rounded-neu-sm bg-orange/10 px-3 py-2 font-body text-[12.5px] font-medium text-orange-text">
-          {t('planSoon')}
-        </p>
-      </section>
-
-      <section className="neu-raised mt-4 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="pay-heading">
-        <h2 id="pay-heading" className="font-body text-[12px] font-bold uppercase tracking-[0.5px] text-text-muted">
-          {t('paymentTitle')}
-        </h2>
-        <p className="mt-2 font-body text-[14px] text-text-primary">{t('paymentNone')}</p>
-        <p className="mt-1 font-body text-[12.5px] text-text-muted">{t('paymentBody')}</p>
-      </section>
+      <PlanCard userId={userId} learnerPlus={learnerPlus} />
 
       <section className="neu-raised mt-4 overflow-hidden rounded-neu-md">
         {enabled.length > 1 && (
