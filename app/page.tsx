@@ -27,7 +27,7 @@ export default async function Home({
   }
 
   return (
-    <main className="min-h-dvh bg-bg flex flex-col items-center px-10 text-center">
+    <main className="welcome-arial min-h-dvh bg-bg flex flex-col items-center px-10 text-center">
       {hasMultipleLanguages() && (
         <div className="w-full pt-[max(16px,env(safe-area-inset-top))]">
           <LanguageControl source="welcome" />

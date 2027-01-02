@@ -698,3 +698,11 @@ html:lang(th) h3 {
   --nm-hi: rgba(255, 255, 255, 0.08);
   --nm-shade: rgba(0, 0, 0, 0.7);
 }
+
+/* Home (welcome) screen only: Arial for every word, sizes and colours unchanged.
+   Redefining the two font variables covers headings, buttons and the language sheet. */
+.welcome-arial {
+  --font-heading: Arial, Helvetica, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
