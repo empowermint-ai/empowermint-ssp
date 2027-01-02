@@ -65,7 +65,7 @@ function Row({
   );
 }
 
-/** Profile: your plan, payment method, and the app's settings in one place. */
+/** Profile: your plan and the app's settings in one place. */
 export default function ProfileClient({
   userId,
   name,
@@ -241,14 +241,6 @@ export default function ProfileClient({
         <p className="mt-3 rounded-neu-sm bg-orange/10 px-3 py-2 font-body text-[12.5px] font-medium text-orange-text">
           {t('planSoon')}
         </p>
-      </section>
-
-      <section className="neu-raised mt-4 rounded-neu-md px-[18px] py-[16px]" aria-labelledby="pay-heading">
-        <h2 id="pay-heading" className="font-body text-[12px] font-bold uppercase tracking-[0.5px] text-text-muted">
-          {t('paymentTitle')}
-        </h2>
-        <p className="mt-2 font-body text-[14px] text-text-primary">{t('paymentNone')}</p>
-        <p className="mt-1 font-body text-[12.5px] text-text-muted">{t('paymentBody')}</p>
       </section>
 
       <section className="neu-raised mt-4 overflow-hidden rounded-neu-md">
